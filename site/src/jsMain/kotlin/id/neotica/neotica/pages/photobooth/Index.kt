@@ -1,9 +1,9 @@
 package id.neotica.neotica.pages.photobooth
 
 import androidx.compose.runtime.*
-import com.varabyte.kobweb.compose.css.Cursor
-import com.varabyte.kobweb.compose.css.ObjectFit
+import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.css.Overflow
+import com.varabyte.kobweb.compose.css.TextAlign
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
@@ -11,8 +11,6 @@ import com.varabyte.kobweb.compose.foundation.layout.Row
 import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.modifiers.*
-import com.varabyte.kobweb.compose.ui.styleModifier
-import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.core.Page
 import com.varabyte.kobweb.core.data.add
 import com.varabyte.kobweb.core.init.InitRoute
@@ -21,32 +19,23 @@ import com.varabyte.kobweb.core.layout.Layout
 import com.varabyte.kobweb.silk.components.text.SpanText
 import id.neotica.neotica.components.NeoColor
 import id.neotica.neotica.components.layouts.NeoLayoutData
-import id.neotica.neotica.pages.photobooth.res.PhotoBoothResources.BG_PINK1
-import id.neotica.neotica.pages.photobooth.res.PhotoBoothResources.BG_STARS1
-import id.neotica.neotica.pages.photobooth.res.PhotoBoothResources.BG_STARS2
+import id.neotica.neotica.components.retro.RainbowDivider
+import id.neotica.neotica.components.retro.RetroColor
+import id.neotica.neotica.components.retro.StarfieldStars
+import id.neotica.neotica.components.retro.retroBevel
 import id.neotica.neotica.pages.photobooth.res.pbBackgroundList
-import kotlinx.browser.document
-import kotlinx.browser.window
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import org.jetbrains.compose.web.css.*
-import org.jetbrains.compose.web.dom.Button
-import org.jetbrains.compose.web.dom.Img
-import org.jetbrains.compose.web.dom.Video
-import org.w3c.dom.CanvasRenderingContext2D
-import org.w3c.dom.HTMLCanvasElement
+import org.jetbrains.compose.web.css.FlexWrap
+import org.jetbrains.compose.web.css.LineStyle
+import org.jetbrains.compose.web.css.cssRem
+import org.jetbrains.compose.web.css.px
 import org.w3c.dom.HTMLVideoElement
-import org.w3c.dom.HTMLImageElement
-import org.w3c.dom.HTMLAnchorElement
-import kotlin.js.json
-import kotlin.math.min
 
-@InitRoute()
+@InitRoute
 fun initPhotoboothPage(ctx: InitRouteContext) {
-    ctx.data.add(NeoLayoutData("NeoBooth - Neotica.id", "/photobooth"))
+    ctx.data.add(NeoLayoutData("NeoBooth \u2014 Photobooth | Neotica.id", "/photobooth"))
 }
 
-@Page
+@Page(routeOverride = "/photobooth")
 @Composable
 @Layout(".components.layouts.NeoPageLayout")
 fun PhotoboothPage() {
@@ -92,17 +81,42 @@ fun PhotoboothPage() {
 
     Column(
         modifier = Modifier
-            .backgroundColor(NeoColor.backgroundPrimary)
+            .background {
+                color(NeoColor.backgroundPrimary)
+                image(StarfieldStars)
+            }
             .fillMaxSize()
-            .padding(leftRight = 2.cssRem, topBottom = 2.cssRem)
+            .padding(leftRight = 1.5.cssRem, topBottom = 1.2.cssRem)
             .overflow(Overflow.Auto)
-            .gap(1.5.cssRem),
+            .gap(1.4.cssRem)
+            .fontFamily("VT323", "monospace"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        SpanText(
-            text = "NeoBooth",
-            modifier = Modifier.color(NeoColor.colorPrimary).fontSize(2.5.cssRem)
-        )
+        Column(
+            modifier = Modifier.fillMaxWidth().gap(0.35.cssRem),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            SpanText(
+                text = "\u2726  NeoBooth  \u2726",
+                modifier = Modifier
+                    .fontSize(2.6.cssRem)
+                    .fontWeight(FontWeight.Bold)
+                    .color(RetroColor.babyBlue)
+                    .textAlign(TextAlign.Center)
+                    .textShadow(3.px, 3.px, color = RetroColor.navy.copy(alpha = 200))
+            )
+            SpanText(
+                text = "Retro Browser Photobooth \u00B7 Snap, Stick & Save",
+                modifier = Modifier
+                    .fontSize(1.1.cssRem)
+                    .color(RetroColor.cyan)
+                    .textAlign(TextAlign.Center)
+            )
+        }
+
+        StageStepper(currentStage)
+
+        RainbowDivider()
 
         when (currentStage) {
             0 -> SetupStage(
@@ -136,9 +150,9 @@ fun PhotoboothPage() {
                 placedStickers = placedStickers,
                 backgroundOptions = backgroundOptions,
                 selectedBackground = selectedBackground,
-                filterOptions = filterOptions,         // Pass options
-                selectedFilter = selectedFilter,       // Pass state
-                onSelectFilter = { selectedFilter = it }, // Update state
+                filterOptions = filterOptions,
+                selectedFilter = selectedFilter,
+                onSelectFilter = { selectedFilter = it },
                 onSelectBackground = { selectedBackground = it },
                 onSelectSticker = { selectedSticker = it },
                 onPlaceSticker = { x, y ->
@@ -149,6 +163,51 @@ fun PhotoboothPage() {
                 },
                 onReset = { currentStage = 0 }
             )
+        }
+    }
+}
+
+@Composable
+private fun StageStepper(currentStage: Int) {
+    val steps = listOf("1. Setup", "2. Capture", "3. Decorate")
+    Row(
+        modifier = Modifier.gap(0.6.cssRem).flexWrap(FlexWrap.Wrap),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        steps.forEachIndexed { index, label ->
+            val active = index == currentStage
+            val completed = index < currentStage
+            val chipModifier = if (active) {
+                Modifier
+                    .retroBevel(RetroColor.babyBlue)
+                    .padding(leftRight = 0.8.cssRem, topBottom = 0.25.cssRem)
+            } else {
+                Modifier
+                    .backgroundColor(NeoColor.backgroundPrimaryTransparent)
+                    .border(
+                        2.px,
+                        LineStyle.Solid,
+                        if (completed) RetroColor.skyBlue.copy(alpha = 140) else RetroColor.steelBlue.copy(alpha = 80)
+                    )
+                    .borderRadius(4.px)
+                    .padding(leftRight = 0.8.cssRem, topBottom = 0.25.cssRem)
+            }
+            Box(modifier = chipModifier) {
+                SpanText(
+                    text = if (completed) "\u2713 $label" else label,
+                    modifier = Modifier
+                        .fontSize(0.95.cssRem)
+                        .fontWeight(FontWeight.Bold)
+                        .color(
+                            when {
+                                active -> NeoColor.backgroundPrimary
+                                completed -> RetroColor.skyBlue
+                                else -> RetroColor.cream.copy(alpha = 180)
+                            }
+                        )
+                )
+            }
         }
     }
 }
