@@ -17,6 +17,10 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://neotica.id/minidroid</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://neotica.id/contact</loc>
     <changefreq>yearly</changefreq>
   </url>

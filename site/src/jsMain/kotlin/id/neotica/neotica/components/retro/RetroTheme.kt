@@ -51,7 +51,7 @@ fun isRetroRoute(path: String = window.location.pathname): Boolean {
     val normalized = path.removeSuffix("/").ifEmpty { "/" }
     return normalized == "/" || normalized.startsWith("/holomarket") ||
             normalized == "/contact" || normalized.startsWith("/orpheum") ||
-            normalized == "/auth/reset-password"
+            normalized == "/auth/reset-password" || normalized.startsWith("/minidroid")
 }
 
 @Composable
