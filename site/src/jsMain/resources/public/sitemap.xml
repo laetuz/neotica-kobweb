@@ -21,6 +21,14 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://neotica.id/ecosystem</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/neoverse</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://neotica.id/contact</loc>
     <changefreq>yearly</changefreq>
   </url>
