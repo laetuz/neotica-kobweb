@@ -37,7 +37,6 @@ import id.neotica.neotica.utils.Constants
 import id.neotica.neotica.utils.encodeQueryComponent
 import kotlinx.browser.window
 import kotlinx.coroutines.await
-import kotlinx.serialization.json.Json
 import org.jetbrains.compose.web.attributes.placeholder
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.FlexWrap
@@ -68,12 +67,11 @@ fun initAppsPage(ctx: InitRouteContext) {
 @Composable
 fun HoloMarketAppsPage() {
     val ctx = rememberPageContext()
-    val jsonParser = remember { Json { ignoreUnknownKeys = true } }
-
     val initialPage = ctx.route.queryParams["page"]?.toIntOrNull() ?: 1
     var page by remember { mutableStateOf(initialPage) }
     var searchInput by remember { mutableStateOf("") }
     var appliedSearch by remember { mutableStateOf("") }
+    var retryTick by remember { mutableStateOf(0) }
 
     var items by remember { mutableStateOf<List<PublicFeedItem>>(emptyList()) }
     var totalPages by remember { mutableStateOf(1) }
@@ -105,7 +103,7 @@ fun HoloMarketAppsPage() {
         })
     }
 
-    LaunchedEffect(page, appliedSearch) {
+    LaunchedEffect(page, appliedSearch, retryTick) {
         isLoading = true
         errorMessage = null
         if (window.location.search != "?page=$page") {
@@ -117,10 +115,16 @@ fun HoloMarketAppsPage() {
             val response = window.fetch(url).await()
             when {
                 response.ok -> {
-                    val feed = jsonParser.decodeFromString<PublicFeedResponse>(response.text().await())
-                    items = feed.data
-                    totalPages = feed.totalPages.coerceAtLeast(1)
-                    totalItems = feed.totalItems
+                    val body = response.text().await()
+                    try {
+                        val feed = publicApiJson.decodeFromString<PublicFeedResponse>(body)
+                        items = feed.data
+                        totalPages = feed.totalPages.coerceAtLeast(1)
+                        totalItems = feed.totalItems
+                    } catch (e: Throwable) {
+                        console.error("Failed to parse feed response: ${e.message}", e)
+                        errorMessage = "Failed to parse apps response: ${e.message ?: "invalid JSON"}"
+                    }
                 }
                 response.status.toInt() == 429 -> {
                     val seconds = response.headers.get("Retry-After")?.toIntOrNull() ?: 60
@@ -129,7 +133,7 @@ fun HoloMarketAppsPage() {
                 else -> errorMessage = "Failed to load apps (HTTP ${response.status})."
             }
         } catch (e: Throwable) {
-            console.error("Failed to load feed: ${e.message}")
+            console.error("Failed to load feed: ${e.message}", e)
             errorMessage = "Network error. Please try again."
         }
         isLoading = false
@@ -257,7 +261,7 @@ fun HoloMarketAppsPage() {
                         .retroBevel(RetroColor.babyBlue)
                         .padding(leftRight = 1.2.cssRem, topBottom = 0.5.cssRem)
                         .cursor(Cursor.Pointer)
-                        .onClick { appliedSearch = appliedSearch }
+                        .onClick { retryTick++ }
                 ) {
                     SpanText("TRY AGAIN", Modifier.fontSize(1.05.cssRem).fontWeight(FontWeight.Bold).color(NeoColor.backgroundPrimary))
                 }

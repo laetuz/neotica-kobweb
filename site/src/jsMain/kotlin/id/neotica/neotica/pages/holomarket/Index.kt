@@ -45,7 +45,7 @@ import kotlinx.coroutines.await
 import kotlinx.coroutines.delay
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.color
 import org.jetbrains.compose.web.css.cssRem
@@ -66,7 +66,7 @@ private data class HoloMarketLatest(
     @SerialName("changelog") val changelog: String = "",
     @SerialName("min_sdk") val minSdk: Int = 0,
     @SerialName("max_sdk") val maxSdk: Int = 0,
-    @SerialName("created_at") val createdAt: Long = 0,
+    @SerialName("created_at") val createdAt: JsonElement? = null,
 )
 
 val FeatureCardStyle = CssStyle.base {
@@ -92,7 +92,6 @@ fun HoloMarketLandingPage() {
     var downloadUrl by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var fetchAttempt by remember { mutableStateOf(0) }
-    val jsonParser = remember { Json { ignoreUnknownKeys = true } }
 
     LaunchedEffect(fetchAttempt) {
         errorMessage = null
@@ -100,7 +99,7 @@ fun HoloMarketLandingPage() {
             val response = window.fetch("${Constants.PUBLIC_API_URL}/holomarket/latest").await()
             if (response.ok) {
                 val text = response.text().await()
-                val release = jsonParser.decodeFromString<HoloMarketLatest>(text)
+                val release = publicApiJson.decodeFromString<HoloMarketLatest>(text)
                 release.versionName.takeIf { it.isNotBlank() }?.let { latestVersion = it }
                 resolvePublicUrl(release.fileUrl)?.let { downloadUrl = it }
             } else if (response.status.toInt() == 429) {
@@ -110,7 +109,7 @@ fun HoloMarketLandingPage() {
                 errorMessage = "Sorry, try again in 60 seconds"
             }
         } catch (e: Throwable) {
-            console.error("Failed to fetch latest release: ${e.message}")
+            console.error("Failed to fetch latest release: ${e.message}", e)
             errorMessage = "Sorry, try again in 60 seconds"
         }
     }

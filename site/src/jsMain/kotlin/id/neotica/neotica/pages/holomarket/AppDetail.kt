@@ -33,7 +33,6 @@ import id.neotica.neotica.utils.encodeQueryComponent
 import kotlin.math.roundToInt
 import kotlinx.browser.window
 import kotlinx.coroutines.await
-import kotlinx.serialization.json.Json
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.css.px
@@ -49,7 +48,6 @@ fun initAppDetailPage(ctx: InitRouteContext) {
 fun HoloMarketAppDetailPage() {
     val ctx = rememberPageContext()
     val packageName = ctx.route.params["package"] ?: ""
-    val jsonParser = remember { Json { ignoreUnknownKeys = true } }
 
     var detail by remember { mutableStateOf<PublicAppDetail?>(null) }
     var isLoading by remember { mutableStateOf(true) }
@@ -69,9 +67,15 @@ fun HoloMarketAppDetailPage() {
             val response = window.fetch(url).await()
             when {
                 response.ok -> {
-                    val app = jsonParser.decodeFromString<PublicAppDetail>(response.text().await())
-                    detail = app
-                    injectAppHead(app, packageName)
+                    val body = response.text().await()
+                    try {
+                        val app = publicApiJson.decodeFromString<PublicAppDetail>(body)
+                        detail = app
+                        injectAppHead(app, packageName)
+                    } catch (e: Throwable) {
+                        console.error("Failed to parse app detail: ${e.message}", e)
+                        errorMessage = "Failed to parse app details: ${e.message ?: "invalid JSON"}"
+                    }
                 }
                 response.status.toInt() == 404 -> errorMessage = "App not found."
                 response.status.toInt() == 429 -> {
@@ -81,7 +85,7 @@ fun HoloMarketAppDetailPage() {
                 else -> errorMessage = "Failed to load app (HTTP ${response.status})."
             }
         } catch (e: Throwable) {
-            console.error("Failed to load app detail: ${e.message}")
+            console.error("Failed to load app detail: ${e.message}", e)
             errorMessage = "Network error. Please try again."
         }
         isLoading = false
