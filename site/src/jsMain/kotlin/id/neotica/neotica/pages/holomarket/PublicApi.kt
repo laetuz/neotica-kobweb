@@ -3,6 +3,14 @@ package id.neotica.neotica.pages.holomarket
 import id.neotica.neotica.utils.Constants
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
+
+val publicApiJson = Json {
+    ignoreUnknownKeys = true
+    coerceInputValues = true
+    isLenient = true
+}
 
 @Serializable
 data class PublicFeedItem(
@@ -32,7 +40,7 @@ data class PublicAppVersion(
     val changelog: String = "",
     @SerialName("min_sdk") val minSdk: Int? = null,
     @SerialName("max_sdk") val maxSdk: Int? = null,
-    @SerialName("created_at") val createdAt: Long = 0,
+    @SerialName("created_at") val createdAt: JsonElement? = null,
 )
 
 @Serializable
@@ -44,7 +52,7 @@ data class PublicAppDetail(
     val categories: List<String> = emptyList(),
     val developer: String = "",
     @SerialName("icon_url") val iconUrl: String? = null,
-    @SerialName("created_at") val createdAt: Long = 0,
+    @SerialName("created_at") val createdAt: JsonElement? = null,
     val screenshots: List<String> = emptyList(),
     @SerialName("download_url") val downloadUrl: String = "",
     @SerialName("version_name") val versionName: String = "",
