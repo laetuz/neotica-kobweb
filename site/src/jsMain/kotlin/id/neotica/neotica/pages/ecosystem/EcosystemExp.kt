@@ -16,13 +16,16 @@ import com.varabyte.kobweb.compose.ui.modifiers.*
 import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.core.Page
+import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.components.layout.SimpleGrid
 import com.varabyte.kobweb.silk.components.layout.numColumns
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.components.navigation.UncoloredLinkVariant
 import com.varabyte.kobweb.silk.components.navigation.UndecoratedLinkVariant
 import com.varabyte.kobweb.silk.components.text.SpanText
+import id.neotica.neotica.components.retro.RetroColor
 import kotlinx.browser.document
+import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.FlexWrap
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.px
@@ -38,9 +41,9 @@ import org.jetbrains.compose.web.dom.Text
  * glossy green Web 2.0 CTA button, crisp bordered product cards, green-tinted Neoserver strip,
  * and OEM press-style corporate timeline.
  */
-@Page(routeOverride = "/ecosystem-htc")
+@Page(routeOverride = "/ecosystem-exp")
 @Composable
-fun EcosystemHtcPage() {
+fun EcosystemExpPage() {
     LaunchedEffect(Unit) {
         document.title = EcosystemContent.META_TITLE
     }
@@ -89,24 +92,31 @@ private fun HtcHeaderBar() {
             modifier = Modifier
                 .fillMaxWidth()
                 .maxWidth(960.px)
-                .padding(top = 12.px, bottom = 12.px, left = 20.px, right = 20.px)
-                .gap(16.px)
-                .flexWrap(FlexWrap.Wrap),
-            horizontalArrangement = Arrangement.SpaceBetween,
+                .padding(top = 12.px, bottom = 12.px, left = 20.px, right = 20.px),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Link(
-                path = "/ecosystem-htc",
+                path = "/ecosystem-exp",
                 variant = UndecoratedLinkVariant.then(UncoloredLinkVariant)
             ) {
                 Row(modifier = Modifier.gap(8.px), verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        "/neotica-logo.png",
+                        "Neotica Logo",
+                        Modifier
+                            .height(30.px)
+                            .display(DisplayStyle.Block)
+                    )
                     SpanText(
-                        text = "neotica",
+                        text = "neotica.id",
                         modifier = Modifier
                             .fontSize(24.px)
                             .fontWeight(FontWeight.Bold)
-                            .color(Color.rgb(0x69, 0xB4, 0x0F))
-                            .styleModifier { property("letter-spacing", "-0.03em") }
+                            .color(RetroColor.babyBlue)
+                            .styleModifier {
+                                property("letter-spacing", "-0.02em")
+                                property("text-shadow", "0 1px 2px rgba(20, 0, 71, 0.35)")
+                            }
                     )
                     SpanText(
                         text = "Android Consumer Division",
@@ -118,43 +128,8 @@ private fun HtcHeaderBar() {
                     )
                 }
             }
-
-            Row(modifier = Modifier.gap(16.px).flexWrap(FlexWrap.Wrap), verticalAlignment = Alignment.CenterVertically) {
-                HtcNavLink("HoloMarket", "/holomarket")
-                HtcNavLink("Neoverse", "/neoverse")
-                HtcNavLink("Orpheum", "/orpheum")
-                HtcNavLink("MiniDroid", "/minidroid")
-                A(
-                    href = "#heritage",
-                    attrs = Modifier
-                        .fontSize(13.px)
-                        .fontWeight(FontWeight.Bold)
-                        .color(Color.rgb(0x46, 0x4D, 0x53))
-                        .textDecorationLine(TextDecorationLine.None)
-                        .toAttrs()
-                ) { Text("Heritage") }
-                Link(
-                    path = "https://neotica.id",
-                    text = "neotica.id \u00BB",
-                    variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-                    modifier = Modifier.fontSize(12.px).color(Color.rgb(0x5A, 0x9A, 0x0C))
-                )
-            }
         }
     }
-}
-
-@Composable
-private fun HtcNavLink(label: String, path: String) {
-    Link(
-        path = path,
-        text = label,
-        variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-        modifier = Modifier
-            .fontSize(13.px)
-            .fontWeight(FontWeight.Bold)
-            .color(Color.rgb(0x46, 0x4D, 0x53))
-    )
 }
 
 @Composable
