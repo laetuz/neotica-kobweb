@@ -35,11 +35,23 @@ import org.jetbrains.compose.web.dom.Div
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 
+private object ExpTheme {
+    val primary = Color.rgb(0x5D, 0x6E, 0xE0)       // #5D6EE0
+    val primaryBright = Color.rgb(0x94, 0xA2, 0xFF) // High-contrast tint for links/labels on #232850
+    val background = Color.rgb(0x23, 0x28, 0x50)    // #232850
+    val surface = Color.rgb(0x1C, 0x20, 0x42)       // Card surface
+    val surfaceSubtle = Color.rgb(0x17, 0x1B, 0x38) // Lore sub-box & footer
+    val surfaceAccent = Color.rgb(0x2A, 0x31, 0x63) // Callout banner
+    val border = Color.rgb(0x3A, 0x42, 0x7A)
+    val borderSubtle = Color.rgb(0x31, 0x38, 0x6A)
+    val textPrimary = Color.rgb(0xF0, 0xF4, 0xFF)
+    val textSecondary = Color.rgb(0xC6, 0xCE, 0xEA)
+    val textMuted = Color.rgb(0x98, 0xA3, 0xCC)
+}
+
 /**
- * Early-2010s HTC / Android OEM (2010–2011) brushed-silver & Android-green corporate portal prototype.
- * Clean white/silver header with signature #69B40F lime-green accents, soft sky-silver hero stage,
- * glossy green Web 2.0 CTA button, crisp bordered product cards, green-tinted Neoserver strip,
- * and OEM press-style corporate timeline.
+ * Early-2010s HTC / Android OEM-inspired Neotica portal at /ecosystem-exp
+ * using Neotica brand primary (#5D6EE0) and secondary/background (#232850).
  */
 @Page(routeOverride = "/ecosystem-exp")
 @Composable
@@ -52,8 +64,8 @@ fun EcosystemExpPage() {
         modifier = Modifier
             .fillMaxWidth()
             .minHeight(100.vh)
-            .backgroundColor(Color.rgb(0xFF, 0xFF, 0xFF))
-            .color(Color.rgb(0x33, 0x33, 0x33))
+            .backgroundColor(ExpTheme.background)
+            .color(ExpTheme.textPrimary)
             .fontFamily("Trebuchet MS", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -82,9 +94,9 @@ private fun HtcHeaderBar() {
         modifier = Modifier
             .fillMaxWidth()
             .styleModifier {
-                property("background", "linear-gradient(to bottom, #FFFFFF 0%, #F1F3F5 100%)")
-                property("border-bottom", "2px solid #69B40F")
-                property("box-shadow", "0 1px 3px rgba(0,0,0,0.08)")
+                property("background", "linear-gradient(to bottom, #2D3366 0%, #232850 100%)")
+                property("border-bottom", "2px solid #5D6EE0")
+                property("box-shadow", "0 2px 6px rgba(0,0,0,0.28)")
             },
         contentAlignment = Alignment.Center
     ) {
@@ -115,16 +127,15 @@ private fun HtcHeaderBar() {
                             .color(RetroColor.babyBlue)
                             .styleModifier {
                                 property("letter-spacing", "-0.02em")
-                                property("text-shadow", "0 1px 2px rgba(20, 0, 71, 0.35)")
                             }
                     )
                     SpanText(
                         text = "Android Consumer Division",
                         modifier = Modifier
                             .fontSize(12.px)
-                            .color(Color.rgb(0x6B, 0x72, 0x78))
+                            .color(ExpTheme.textMuted)
                             .padding(left = 8.px)
-                            .styleModifier { property("border-left", "1px solid #D0D5DA") }
+                            .styleModifier { property("border-left", "1px solid #3D4580") }
                     )
                 }
             }
@@ -138,8 +149,8 @@ private fun HtcHeroStage() {
         modifier = Modifier
             .fillMaxWidth()
             .styleModifier {
-                property("background", "linear-gradient(to bottom, #F5F8FA 0%, #E7EEF3 100%)")
-                property("border-bottom", "1px solid #D1DAE0")
+                property("background", "linear-gradient(to bottom, #2B3162 0%, #1E2348 100%)")
+                property("border-bottom", "1px solid #394178")
             },
         contentAlignment = Alignment.Center
     ) {
@@ -152,7 +163,7 @@ private fun HtcHeroStage() {
         ) {
             SpanText(
                 text = "Neotica Corporation \u00B7 Palo Alto, California (2009\u20132015)",
-                modifier = Modifier.fontSize(12.px).fontWeight(FontWeight.Bold).color(Color.rgb(0x5A, 0x9A, 0x0C))
+                modifier = Modifier.fontSize(12.px).fontWeight(FontWeight.Bold).color(ExpTheme.primaryBright)
             )
 
             SpanText(
@@ -161,7 +172,7 @@ private fun HtcHeroStage() {
                     .fontSize(34.px)
                     .fontWeight(FontWeight.Bold)
                     .lineHeight(1.15)
-                    .color(Color.rgb(0x23, 0x28, 0x2D))
+                    .color(ExpTheme.textPrimary)
             )
 
             SpanText(
@@ -169,7 +180,7 @@ private fun HtcHeroStage() {
                 modifier = Modifier
                     .fontSize(15.px)
                     .lineHeight(1.55)
-                    .color(Color.rgb(0x4F, 0x58, 0x60))
+                    .color(ExpTheme.textSecondary)
                     .maxWidth(680.px)
             )
 
@@ -185,10 +196,10 @@ private fun HtcHeroStage() {
                         .textDecorationLine(TextDecorationLine.None)
                         .cursor(Cursor.Pointer)
                         .styleModifier {
-                            property("background", "linear-gradient(to bottom, #8AC628 0%, #64A40E 100%)")
-                            property("border", "1px solid #4E8309")
-                            property("box-shadow", "inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.14)")
-                            property("text-shadow", "0 -1px 0 rgba(0,0,0,0.28)")
+                            property("background", "linear-gradient(to bottom, #7383EE 0%, #5D6EE0 55%, #4A5AC9 100%)")
+                            property("border", "1px solid #3D4CB5")
+                            property("box-shadow", "inset 0 1px 0 rgba(255,255,255,0.35), 0 1px 3px rgba(0,0,0,0.3)")
+                            property("text-shadow", "0 -1px 0 rgba(0,0,0,0.32)")
                         }
                         .toAttrs()
                 ) { Text("Explore Products") }
@@ -200,13 +211,13 @@ private fun HtcHeroStage() {
                         .borderRadius(4.px)
                         .fontSize(13.px)
                         .fontWeight(FontWeight.Bold)
-                        .color(Color.rgb(0x3D, 0x44, 0x4A))
+                        .color(ExpTheme.textPrimary)
                         .textDecorationLine(TextDecorationLine.None)
                         .cursor(Cursor.Pointer)
                         .styleModifier {
-                            property("background", "linear-gradient(to bottom, #FFFFFF 0%, #E3E7EA 100%)")
-                            property("border", "1px solid #BFC6CC")
-                            property("box-shadow", "inset 0 1px 0 #FFFFFF")
+                            property("background", "linear-gradient(to bottom, #353D73 0%, #262C58 100%)")
+                            property("border", "1px solid #4C5699")
+                            property("box-shadow", "inset 0 1px 0 rgba(255,255,255,0.16)")
                         }
                         .toAttrs()
                 ) { Text("Corporate Heritage") }
@@ -227,7 +238,7 @@ private fun HtcProductCards() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 8.px)
-                    .styleModifier { property("border-bottom", "1px solid #D7DFE5") },
+                    .styleModifier { property("border-bottom", "1px solid #3A427A") },
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -236,11 +247,11 @@ private fun HtcProductCards() {
                     modifier = Modifier
                         .fontSize(20.px)
                         .fontWeight(FontWeight.Bold)
-                        .color(Color.rgb(0x28, 0x2E, 0x33))
+                        .color(ExpTheme.textPrimary)
                 )
                 SpanText(
                     text = "Designed for modern & classic Android hardware",
-                    modifier = Modifier.fontSize(12.px).color(Color.rgb(0x73, 0x7C, 0x84))
+                    modifier = Modifier.fontSize(12.px).color(ExpTheme.textMuted)
                 )
             }
 
@@ -252,14 +263,14 @@ private fun HtcProductCards() {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .backgroundColor(Color.rgb(0xFF, 0xFF, 0xFF))
-                            .border(1.px, LineStyle.Solid, Color.rgb(0xD3, 0xDA, 0xE0))
+                            .backgroundColor(ExpTheme.surface)
+                            .border(1.px, LineStyle.Solid, ExpTheme.border)
                             .borderRadius(4.px)
                             .padding(16.px)
                             .gap(8.px)
                             .styleModifier {
-                                property("border-top", "3px solid #69B40F")
-                                property("box-shadow", "0 1px 3px rgba(0,0,0,0.06)")
+                                property("border-top", "3px solid #5D6EE0")
+                                property("box-shadow", "0 2px 6px rgba(0,0,0,0.24)")
                             },
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -274,14 +285,14 @@ private fun HtcProductCards() {
                                     modifier = Modifier
                                         .fontSize(18.px)
                                         .fontWeight(FontWeight.Bold)
-                                        .color(Color.rgb(0x23, 0x28, 0x2D))
+                                        .color(ExpTheme.textPrimary)
                                 )
                                 SpanText(
                                     text = product.category + if (product.unifiedLogin) " \u00B7 Neoserver" else "",
                                     modifier = Modifier
                                         .fontSize(11.px)
                                         .fontWeight(FontWeight.Bold)
-                                        .color(Color.rgb(0x5A, 0x9A, 0x0C))
+                                        .color(ExpTheme.primaryBright)
                                 )
                             }
 
@@ -290,7 +301,7 @@ private fun HtcProductCards() {
                                 modifier = Modifier
                                     .fontSize(13.px)
                                     .fontWeight(FontWeight.Bold)
-                                    .color(Color.rgb(0x3A, 0x41, 0x48))
+                                    .color(RetroColor.babyBlue)
                             )
 
                             SpanText(
@@ -298,12 +309,12 @@ private fun HtcProductCards() {
                                 modifier = Modifier
                                     .fontSize(12.px)
                                     .lineHeight(1.55)
-                                    .color(Color.rgb(0x57, 0x60, 0x68))
+                                    .color(ExpTheme.textSecondary)
                             )
 
                             SpanText(
                                 text = "Platforms: ${product.platforms.joinToString(" \u00B7 ")}",
-                                modifier = Modifier.fontSize(11.px).color(Color.rgb(0x6D, 0x76, 0x7E))
+                                modifier = Modifier.fontSize(11.px).color(ExpTheme.textMuted)
                             )
 
                             // Strictly respect lore: null on MiniDroid
@@ -312,19 +323,19 @@ private fun HtcProductCards() {
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .margin(top = 4.px)
-                                        .backgroundColor(Color.rgb(0xF7, 0xF9, 0xFA))
-                                        .border(1.px, LineStyle.Solid, Color.rgb(0xE1, 0xE7, 0xEC))
+                                        .backgroundColor(ExpTheme.surfaceSubtle)
+                                        .border(1.px, LineStyle.Solid, ExpTheme.borderSubtle)
                                         .borderRadius(3.px)
                                         .padding(8.px)
                                         .gap(2.px)
                                 ) {
                                     SpanText(
                                         text = "${lore.division} (${lore.introduced}) \u00B7 ${lore.archiveCode} \u00B7 Rival: ${lore.historicalRival}",
-                                        modifier = Modifier.fontSize(11.px).fontWeight(FontWeight.Bold).color(Color.rgb(0x45, 0x4E, 0x56))
+                                        modifier = Modifier.fontSize(11.px).fontWeight(FontWeight.Bold).color(ExpTheme.textPrimary)
                                     )
                                     SpanText(
                                         text = lore.note,
-                                        modifier = Modifier.fontSize(11.px).lineHeight(1.45).color(Color.rgb(0x64, 0x6E, 0x76))
+                                        modifier = Modifier.fontSize(11.px).lineHeight(1.45).color(ExpTheme.textMuted)
                                     )
                                 }
                             }
@@ -337,7 +348,7 @@ private fun HtcProductCards() {
                                 .padding(top = 8.px)
                                 .gap(12.px)
                                 .flexWrap(FlexWrap.Wrap)
-                                .styleModifier { property("border-top", "1px solid #EAEFF2") },
+                                .styleModifier { property("border-top", "1px solid #31386A") },
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Link(
@@ -347,14 +358,14 @@ private fun HtcProductCards() {
                                 modifier = Modifier
                                     .fontSize(12.px)
                                     .fontWeight(FontWeight.Bold)
-                                    .color(Color.rgb(0x55, 0x94, 0x0B))
+                                    .color(ExpTheme.primaryBright)
                             )
                             product.secondaryLinks.forEach { link ->
                                 Link(
                                     path = link.url,
                                     text = link.label,
                                     variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-                                    modifier = Modifier.fontSize(12.px).color(Color.rgb(0x5E, 0x67, 0x70))
+                                    modifier = Modifier.fontSize(12.px).color(ExpTheme.textMuted)
                                 )
                             }
                         }
@@ -370,23 +381,26 @@ private fun HtcNeoserverCallout() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .backgroundColor(Color.rgb(0xF1, 0xF8, 0xE8))
-            .border(1.px, LineStyle.Solid, Color.rgb(0xC3, 0xDD, 0x9E))
+            .backgroundColor(ExpTheme.surfaceAccent)
+            .border(1.px, LineStyle.Solid, ExpTheme.primary)
             .borderRadius(4.px)
             .padding(16.px)
             .gap(16.px)
-            .flexWrap(FlexWrap.Wrap),
+            .flexWrap(FlexWrap.Wrap)
+            .styleModifier {
+                property("box-shadow", "inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(0,0,0,0.22)")
+            },
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f).minWidth(260.px).gap(4.px)) {
             SpanText(
                 text = EcosystemContent.NEOSERVER_HEADLINE,
-                modifier = Modifier.fontSize(16.px).fontWeight(FontWeight.Bold).color(Color.rgb(0x2D, 0x4A, 0x07))
+                modifier = Modifier.fontSize(16.px).fontWeight(FontWeight.Bold).color(ExpTheme.textPrimary)
             )
             SpanText(
                 text = EcosystemContent.NEOSERVER_DESC,
-                modifier = Modifier.fontSize(12.px).lineHeight(1.5).color(Color.rgb(0x4A, 0x58, 0x3D))
+                modifier = Modifier.fontSize(12.px).lineHeight(1.5).color(ExpTheme.textSecondary)
             )
         }
 
@@ -409,10 +423,11 @@ private fun HtcServiceChip(label: String, path: String) {
             .borderRadius(3.px)
             .fontSize(12.px)
             .fontWeight(FontWeight.Bold)
-            .color(Color.rgb(0x3B, 0x5E, 0x0A))
+            .color(ExpTheme.textPrimary)
             .styleModifier {
-                property("background", "linear-gradient(to bottom, #FFFFFF 0%, #E7F3D7 100%)")
-                property("border", "1px solid #B5D28B")
+                property("background", "linear-gradient(to bottom, #6D7DE8 0%, #5D6EE0 100%)")
+                property("border", "1px solid #4757C8")
+                property("box-shadow", "inset 0 1px 0 rgba(255,255,255,0.28)")
             }
     )
 }
@@ -429,17 +444,17 @@ private fun HtcCorporateHistory() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 8.px)
-                    .styleModifier { property("border-bottom", "1px solid #D7DFE5") },
+                    .styleModifier { property("border-bottom", "1px solid #3A427A") },
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 SpanText(
                     text = "Corporate Heritage",
-                    modifier = Modifier.fontSize(20.px).fontWeight(FontWeight.Bold).color(Color.rgb(0x28, 0x2E, 0x33))
+                    modifier = Modifier.fontSize(20.px).fontWeight(FontWeight.Bold).color(ExpTheme.textPrimary)
                 )
                 SpanText(
                     text = "Founded 2005 by Joe Kenzo \u00B7 Acquirers (2015): Google, Amazon, Samsung",
-                    modifier = Modifier.fontSize(11.px).color(Color.rgb(0x73, 0x7C, 0x84))
+                    modifier = Modifier.fontSize(11.px).color(ExpTheme.textMuted)
                 )
             }
 
@@ -451,7 +466,7 @@ private fun HtcCorporateHistory() {
                             .padding(top = 9.px, bottom = 9.px)
                             .gap(16.px)
                             .flexWrap(FlexWrap.Wrap)
-                            .styleModifier { property("border-bottom", "1px solid #E5EAEE") },
+                            .styleModifier { property("border-bottom", "1px solid #31386A") },
                         verticalAlignment = Alignment.Top
                     ) {
                         SpanText(
@@ -460,16 +475,16 @@ private fun HtcCorporateHistory() {
                                 .width(155.px)
                                 .fontSize(12.px)
                                 .fontWeight(FontWeight.Bold)
-                                .color(Color.rgb(0x55, 0x94, 0x0B))
+                                .color(ExpTheme.primaryBright)
                         )
                         Column(modifier = Modifier.weight(1f).minWidth(240.px).gap(2.px)) {
                             SpanText(
                                 text = item.title,
-                                modifier = Modifier.fontSize(13.px).fontWeight(FontWeight.Bold).color(Color.rgb(0x28, 0x2E, 0x33))
+                                modifier = Modifier.fontSize(13.px).fontWeight(FontWeight.Bold).color(ExpTheme.textPrimary)
                             )
                             SpanText(
                                 text = item.summary,
-                                modifier = Modifier.fontSize(12.px).lineHeight(1.5).color(Color.rgb(0x57, 0x60, 0x68))
+                                modifier = Modifier.fontSize(12.px).lineHeight(1.5).color(ExpTheme.textSecondary)
                             )
                         }
                     }
@@ -484,8 +499,8 @@ private fun HtcFooter() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .backgroundColor(Color.rgb(0xEF, 0xF2, 0xF4))
-            .styleModifier { property("border-top", "2px solid #69B40F") },
+            .backgroundColor(ExpTheme.surfaceSubtle)
+            .styleModifier { property("border-top", "2px solid #5D6EE0") },
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -497,13 +512,13 @@ private fun HtcFooter() {
         ) {
             SpanText(
                 text = EcosystemContent.SEPARATION_NOTICE,
-                modifier = Modifier.fontSize(11.px).lineHeight(1.45).color(Color.rgb(0x73, 0x7C, 0x84))
+                modifier = Modifier.fontSize(11.px).lineHeight(1.45).color(ExpTheme.textMuted)
             )
             Span(
                 attrs = Modifier
                     .fontSize(11.px)
                     .lineHeight(1.45)
-                    .color(Color.rgb(0x5A, 0x63, 0x6B))
+                    .color(ExpTheme.textSecondary)
                     .toAttrs()
             ) {
                 Text(EcosystemContent.FOOTER_NOTICE_PREFIX)
@@ -511,7 +526,7 @@ private fun HtcFooter() {
                     text = "neotica.id",
                     path = "https://neotica.id",
                     variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-                    modifier = Modifier.color(Color.rgb(0x55, 0x94, 0x0B))
+                    modifier = Modifier.color(ExpTheme.primaryBright)
                 )
                 Text(".")
             }
