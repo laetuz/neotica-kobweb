@@ -1,12 +1,7 @@
 package id.neotica.neotica.components.layouts
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.FontWeight
-import com.varabyte.kobweb.compose.css.TextAlign
-import com.varabyte.kobweb.compose.css.TextDecorationLine
-import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
 import com.varabyte.kobweb.compose.foundation.layout.Row
@@ -16,172 +11,85 @@ import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
 import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.ui.toAttrs
-import com.varabyte.kobweb.core.PageContext
-import com.varabyte.kobweb.core.data.getValue
-import com.varabyte.kobweb.core.layout.Layout
+import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.components.navigation.UncoloredLinkVariant
 import com.varabyte.kobweb.silk.components.navigation.UndecoratedLinkVariant
 import com.varabyte.kobweb.silk.components.text.SpanText
-import kotlinx.browser.document
+import id.neotica.neotica.components.retro.RetroColor
 import kotlinx.browser.window
-import org.jetbrains.compose.web.css.FlexWrap
-import org.jetbrains.compose.web.css.LineStyle
-import org.jetbrains.compose.web.css.cssRem
+import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.px
-import org.jetbrains.compose.web.css.vh
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 
-class EcosystemLayoutData(val title: String, val activeRoute: String = "/ecosystem")
-
-object EcosystemPalette {
-    val surface = Color.rgb(0xFF, 0xFF, 0xFF)
-    val surfaceAlt = Color.rgb(0xF5, 0xF5, 0xF7)
-    val surfaceSubtle = Color.rgb(0xFB, 0xFB, 0xFD)
-    val border = Color.rgb(0xD2, 0xD2, 0xD7)
-    val borderLight = Color.rgb(0xE8, 0xE8, 0xED)
-
-    val textPrimary = Color.rgb(0x1D, 0x1D, 0x1F)
-    val textSecondary = Color.rgb(0x6E, 0x6E, 0x73)
-    val textMuted = Color.rgb(0x86, 0x86, 0x8B)
-
-    val accent = Color.rgb(0x00, 0x71, 0xE3)
-    val accentDark = Color.rgb(0x00, 0x66, 0xCC)
-    val accentTint = Color.rgb(0xE8, 0xF2, 0xFC)
-
-    val darkSurface = Color.rgb(0x1D, 0x1D, 0x1F)
-    val darkSurfaceAlt = Color.rgb(0x2C, 0x2C, 0x2E)
-    val darkBorder = Color.rgb(0x3A, 0x3A, 0x3C)
-    val darkText = Color.rgb(0xF5, 0xF5, 0xF7)
-    val darkMuted = Color.rgb(0xA1, 0xA1, 0xA6)
-    val darkAccent = Color.rgb(0x29, 0x97, 0xFF)
-}
-
-@Layout
-@Composable
-fun EcosystemLayout(ctx: PageContext, content: @Composable () -> Unit) {
-    val data = ctx.data.getValue<EcosystemLayoutData>()
-
-    LaunchedEffect(data.title) {
-        document.title = data.title
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .minHeight(100.vh)
-            .backgroundColor(EcosystemPalette.surface)
-            .color(EcosystemPalette.textPrimary)
-            .fontFamily("Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif")
-            .styleModifier {
-                property("-webkit-font-smoothing", "antialiased")
-                property("-moz-osx-font-smoothing", "grayscale")
-            },
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        EcosystemHeader(activeRoute = data.activeRoute)
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.TopCenter
-        ) {
-            content()
-        }
-
-        EcosystemFooter()
-    }
+/**
+ * Shared palette and early-2010s OEM corporate portal chrome for Neotica Ecosystem pages
+ * (/ecosystem, /neoverse). Styled with Neotica primary (#5D6EE0) and background (#232850).
+ */
+object EcosystemTheme {
+    val primary = Color.rgb(0x5D, 0x6E, 0xE0)       // #5D6EE0
+    val primaryBright = Color.rgb(0x94, 0xA2, 0xFF) // High-contrast tint for links/labels on #232850
+    val background = Color.rgb(0x23, 0x28, 0x50)    // #232850
+    val surface = Color.rgb(0x1C, 0x20, 0x42)       // Card surface
+    val surfaceSubtle = Color.rgb(0x17, 0x1B, 0x38) // Lore sub-box & footer
+    val surfaceAccent = Color.rgb(0x2A, 0x31, 0x63) // Callout banner
+    val border = Color.rgb(0x3A, 0x42, 0x7A)
+    val borderSubtle = Color.rgb(0x31, 0x38, 0x6A)
+    val textPrimary = Color.rgb(0xF0, 0xF4, 0xFF)
+    val textSecondary = Color.rgb(0xC6, 0xCE, 0xEA)
+    val textMuted = Color.rgb(0x98, 0xA3, 0xCC)
 }
 
 @Composable
-private fun EcosystemHeader(activeRoute: String) {
+fun EcosystemHeaderBar() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .backgroundColor(Color.rgba(0xFF, 0xFF, 0xFF, 0xEB))
             .styleModifier {
-                property("position", "sticky")
-                property("top", "0")
-                property("z-index", "50")
-                property("backdrop-filter", "saturate(180%) blur(20px)")
-                property("-webkit-backdrop-filter", "saturate(180%) blur(20px)")
-                property("border-bottom", "1px solid #E8E8ED")
+                property("background", "linear-gradient(to bottom, #2D3366 0%, #232850 100%)")
+                property("border-bottom", "2px solid #5D6EE0")
+                property("box-shadow", "0 2px 6px rgba(0,0,0,0.28)")
             },
         contentAlignment = Alignment.Center
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .maxWidth(1080.px)
-                .padding(leftRight = 1.5.cssRem, topBottom = 0.85.cssRem)
-                .gap(1.cssRem)
-                .flexWrap(FlexWrap.Wrap),
-            horizontalArrangement = Arrangement.SpaceBetween,
+                .maxWidth(960.px)
+                .padding(top = 12.px, bottom = 12.px, left = 20.px, right = 20.px),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Link(
                 path = "/ecosystem",
-                variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-                modifier = Modifier.cursor(Cursor.Pointer)
+                variant = UndecoratedLinkVariant.then(UncoloredLinkVariant)
             ) {
-                Row(
-                    modifier = Modifier.gap(0.55.cssRem),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    SpanText(
-                        text = "Neotica",
-                        modifier = Modifier
-                            .fontSize(1.05.cssRem)
-                            .fontWeight(FontWeight.SemiBold)
-                            .color(EcosystemPalette.textPrimary)
-                            .styleModifier { property("letter-spacing", "-0.02em") }
+                Row(modifier = Modifier.gap(8.px), verticalAlignment = Alignment.CenterVertically) {
+                    Image(
+                        "/neotica-logo.png",
+                        "Neotica Logo",
+                        Modifier
+                            .height(30.px)
+                            .display(DisplayStyle.Block)
                     )
-                    Box(
+                    SpanText(
+                        text = "neotica.id",
                         modifier = Modifier
-                            .backgroundColor(EcosystemPalette.surfaceAlt)
-                            .border(1.px, LineStyle.Solid, EcosystemPalette.borderLight)
-                            .borderRadius(999.px)
-                            .padding(leftRight = 0.55.cssRem, topBottom = 0.12.cssRem)
-                    ) {
-                        SpanText(
-                            text = "Ecosystem",
-                            modifier = Modifier
-                                .fontSize(0.72.cssRem)
-                                .fontWeight(FontWeight.Medium)
-                                .color(EcosystemPalette.textSecondary)
-                        )
-                    }
-                }
-            }
-
-            Row(
-                modifier = Modifier.gap(1.25.cssRem).flexWrap(FlexWrap.Wrap),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                HeaderNavLink("Overview", "/ecosystem", active = activeRoute == "/ecosystem")
-                HeaderNavLink("HoloMarket", "/holomarket", active = false)
-                HeaderNavLink("Neoverse", "/neoverse", active = activeRoute == "/neoverse")
-                HeaderNavLink("Orpheum", "/orpheum", active = false)
-                HeaderNavLink("MiniDroid", "/minidroid", active = false)
-
-                Box(
-                    modifier = Modifier
-                        .width(1.px)
-                        .height(14.px)
-                        .backgroundColor(EcosystemPalette.border)
-                )
-
-                Link(
-                    path = "https://neotica.id",
-                    variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
-                    modifier = Modifier
-                        .fontSize(0.82.cssRem)
-                        .fontWeight(FontWeight.Medium)
-                        .color(EcosystemPalette.textMuted)
-                ) {
-                    SpanText("neotica.id \u2197")
+                            .fontSize(24.px)
+                            .fontWeight(FontWeight.Bold)
+                            .color(RetroColor.babyBlue)
+                            .styleModifier {
+                                property("letter-spacing", "-0.02em")
+                            }
+                    )
+                    SpanText(
+                        text = "Android Consumer Division",
+                        modifier = Modifier
+                            .fontSize(12.px)
+                            .color(EcosystemTheme.textMuted)
+                            .padding(left = 8.px)
+                            .styleModifier { property("border-left", "1px solid #3D4580") }
+                    )
                 }
             }
         }
@@ -189,85 +97,63 @@ private fun EcosystemHeader(activeRoute: String) {
 }
 
 @Composable
-private fun HeaderNavLink(label: String, path: String, active: Boolean) {
+fun EcosystemServiceChip(label: String, path: String) {
     Link(
         path = path,
-        text = label,
+        text = "$label \u00BB",
         variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
         modifier = Modifier
-            .fontSize(0.85.cssRem)
-            .fontWeight(if (active) FontWeight.SemiBold else FontWeight.Normal)
-            .color(if (active) EcosystemPalette.textPrimary else EcosystemPalette.textSecondary)
+            .padding(top = 5.px, bottom = 5.px, left = 12.px, right = 12.px)
+            .borderRadius(3.px)
+            .fontSize(12.px)
+            .fontWeight(FontWeight.Bold)
+            .color(EcosystemTheme.textPrimary)
+            .styleModifier {
+                property("background", "linear-gradient(to bottom, #6D7DE8 0%, #5D6EE0 100%)")
+                property("border", "1px solid #4757C8")
+                property("box-shadow", "inset 0 1px 0 rgba(255,255,255,0.28)")
+            }
     )
 }
 
 @Composable
-private fun EcosystemFooter() {
+fun EcosystemPortalFooter() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .backgroundColor(EcosystemPalette.surfaceAlt)
-            .styleModifier { property("border-top", "1px solid #D2D2D7") },
+            .backgroundColor(EcosystemTheme.surfaceSubtle)
+            .styleModifier { property("border-top", "2px solid #5D6EE0") },
         contentAlignment = Alignment.Center
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .maxWidth(1080.px)
-                .padding(leftRight = 1.5.cssRem, topBottom = 2.cssRem)
-                .gap(0.75.cssRem)
+                .maxWidth(960.px)
+                .padding(top = 16.px, bottom = 20.px, left = 20.px, right = 20.px)
+                .gap(6.px)
         ) {
             SpanText(
                 text = "The present-day Indonesian B2B entity operates independently and maintains no formal operational ties to the defunct Neotica Corporation consumer division.",
-                modifier = Modifier
-                    .fontSize(0.78.cssRem)
-                    .lineHeight(1.55)
-                    .color(EcosystemPalette.textMuted)
+                modifier = Modifier.fontSize(11.px).lineHeight(1.45).color(EcosystemTheme.textMuted)
             )
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(1.px)
-                    .backgroundColor(EcosystemPalette.borderLight)
-            )
-
             Span(
                 attrs = Modifier
-                    .fontSize(0.78.cssRem)
-                    .lineHeight(1.55)
-                    .color(EcosystemPalette.textSecondary)
+                    .fontSize(11.px)
+                    .lineHeight(1.45)
+                    .color(EcosystemTheme.textSecondary)
                     .toAttrs()
             ) {
                 Text("\u00A9 2005\u20132015 Neotica Corporation (Palo Alto, CA). Archival Consumer Ecosystem Portal. For enterprise software inquiries, visit ")
                 Link(
                     text = "neotica.id",
                     path = "https://neotica.id",
-                    modifier = Modifier
-                        .color(EcosystemPalette.accentDark)
-                        .fontWeight(FontWeight.Medium)
-                        .textDecorationLine(TextDecorationLine.None)
+                    variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+                    modifier = Modifier.color(EcosystemTheme.primaryBright)
                 )
                 Text(".")
             }
         }
     }
-}
-
-@Composable
-fun EcosystemEyebrow(text: String, dark: Boolean = false, centered: Boolean = false) {
-    SpanText(
-        text = text,
-        modifier = Modifier
-            .fontSize(0.74.cssRem)
-            .fontWeight(FontWeight.SemiBold)
-            .color(if (dark) EcosystemPalette.darkAccent else EcosystemPalette.accent)
-            .textAlign(if (centered) TextAlign.Center else TextAlign.Start)
-            .styleModifier {
-                property("letter-spacing", "0.08em")
-                property("text-transform", "uppercase")
-            }
-    )
 }
 
 fun injectEcosystemHead(title: String, description: String, canonicalUrl: String) {
