@@ -13,6 +13,7 @@ This website is built using [Kotlin](https://kotlinlang.org/), [Kobweb](https://
 - `docs/DESIGN.md` — the retro design system
 - `docs/public-endpoints.md` — public API guide
 - `docs/knowledge.md` — project journal / working notes
+- `docs/ss/` — timestamped visual screen previews captured per UI commit
 - `AGENTS.md` — commands, routes, and conventions
 
 ## Running the Project
@@ -32,6 +33,7 @@ This will start a local server, and you can view the website in your browser, ty
   - `id/neotica/neotica/components`: Contains reusable UI components.
   - `id/neotica/neotica/AppEntry.kt`: The main entry point for the Kobweb application.
 - `site/src/jsMain/resources`: Contains static resources like images and fonts.
+- `docs/`: Repository documentation and visual screen snapshots (`docs/ss/`). Kept outside `:site` so it is ignored by Kobweb builds and static exports.
 - `build.gradle.kts` and `settings.gradle.kts`: Gradle build configuration files.
 
 ## Deploying the Project
