@@ -29,6 +29,14 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://neotica.id/neoverse/terms-of-service</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/neoverse/privacy-policy</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
     <loc>https://neotica.id/contact</loc>
     <changefreq>yearly</changefreq>
   </url>
