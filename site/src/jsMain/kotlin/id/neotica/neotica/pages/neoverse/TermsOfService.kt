@@ -39,7 +39,7 @@ import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 
 private const val TOS_META_TITLE = "Terms of Service \u2014 Neoverse"
-private const val CONTACT_EMAIL = "laetuzg@gmail.com"
+private const val CONTACT_EMAIL = "martin@neotica.id"
 
 private sealed interface TosBlock {
     data class Paragraph(val text: String) : TosBlock

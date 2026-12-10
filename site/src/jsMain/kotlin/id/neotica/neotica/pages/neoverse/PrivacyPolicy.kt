@@ -35,14 +35,17 @@ import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.css.vh
 import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.Div
+import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 
 private const val PRIVACY_META_TITLE = "Privacy Policy \u2014 Neoverse"
+private const val PRIVACY_CONTACT_EMAIL = "martin@neotica.id"
 
 private sealed interface PolicyBlock {
     data class Subheading(val text: String) : PolicyBlock
     data class Paragraph(val text: String) : PolicyBlock
     data class BulletList(val items: List<String>) : PolicyBlock
+    data object ContactWithEmail : PolicyBlock
 }
 
 private data class PolicySection(
@@ -240,6 +243,12 @@ private val PolicySections = listOf(
             PolicyBlock.Paragraph("We will let You know via email and/or a prominent notice on Our Service, prior to the change becoming effective and update the \"Last updated\" date at the top of this Privacy Policy."),
             PolicyBlock.Paragraph("You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.")
         )
+    ),
+    PolicySection(
+        number = 12,
+        id = "contact-us",
+        title = "Contact Us",
+        blocks = listOf(PolicyBlock.ContactWithEmail)
     ),
 )
 
@@ -536,6 +545,27 @@ private fun PrivacyDocumentCard() {
                                             )
                                         }
                                     }
+                                }
+                            }
+
+                            PolicyBlock.ContactWithEmail -> {
+                                Span(
+                                    attrs = Modifier
+                                        .fontSize(13.px)
+                                        .lineHeight(1.65)
+                                        .color(EcosystemTheme.textSecondary)
+                                        .toAttrs()
+                                ) {
+                                    Text("If you have any questions about this Privacy Policy, You can contact us by email at ")
+                                    A(
+                                        href = "mailto:$PRIVACY_CONTACT_EMAIL",
+                                        attrs = Modifier
+                                            .fontWeight(FontWeight.Bold)
+                                            .color(EcosystemTheme.primaryBright)
+                                            .textDecorationLine(TextDecorationLine.None)
+                                            .toAttrs()
+                                    ) { Text(PRIVACY_CONTACT_EMAIL) }
+                                    Text(".")
                                 }
                             }
                         }
