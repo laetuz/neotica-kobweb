@@ -632,6 +632,8 @@ private fun SpecificationsSection() {
             SpecRow("Legacy Package", "id.neotica.neoverse.legacy (HoloMarket)", monospace = true, divider = true)
             SpecRow("Authentication", "Unified Login via Neoserver", divider = true)
             SpecLinkRow("Source Code", "github.com/neotica/Neoverse", GITHUB_REPO_URL, divider = true)
+            SpecLinkRow("Terms of Service", "neotica.id/neoverse/terms-of-service", "/neoverse/terms-of-service", divider = true, external = false)
+            SpecLinkRow("Privacy Policy", "neotica.id/neoverse/privacy-policy", "/neoverse/privacy-policy", divider = true, external = false)
             SpecRow("Division", "Neotica Communications (Est. 2010)", divider = true)
             SpecRow("Archive Code", "NTC-COMM-10", monospace = true, divider = false)
         }
@@ -675,7 +677,13 @@ private fun SpecRow(label: String, value: String, monospace: Boolean = false, di
 }
 
 @Composable
-private fun SpecLinkRow(label: String, linkText: String, url: String, divider: Boolean) {
+private fun SpecLinkRow(
+    label: String,
+    linkText: String,
+    url: String,
+    divider: Boolean,
+    external: Boolean = true,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -694,7 +702,7 @@ private fun SpecLinkRow(label: String, linkText: String, url: String, divider: B
         )
         Link(
             path = url,
-            text = "$linkText \u2197",
+            text = "$linkText ${if (external) "\u2197" else "\u00BB"}",
             variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
             modifier = Modifier
                 .fontSize(12.px)
