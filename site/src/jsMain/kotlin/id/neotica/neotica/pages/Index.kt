@@ -108,16 +108,22 @@ fun HomePage() {
 //                background = RetroColor.babyBlue
 //            )
             BevelButtonLink(
+                emoji = "\uD83C\uDF10",
+                label = " Ecosystem",
+                path = "/ecosystem",
+                background = RetroColor.babyBlue
+            )
+            BevelButtonLink(
+                emoji = "\uD83D\uDCAC",
+                label = " Neoverse",
+                path = "/neoverse",
+                background = RetroColor.skyBlue
+            )
+            BevelButtonLink(
                 emoji = "\uD83C\uDFB5",
                 label = " Stream Orpheum",
                 path = "/orpheum",
                 background = RetroColor.steelBlue
-            )
-            BevelButtonLink(
-                emoji = "\uD83D\uDCF7",
-                label = " NeoBooth",
-                path = "/photobooth",
-                background = RetroColor.skyBlue
             )
             BevelButtonLink(
                 emoji = "\uD83E\uDD16",

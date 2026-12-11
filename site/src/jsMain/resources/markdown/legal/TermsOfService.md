@@ -32,7 +32,7 @@ These terms of service ("Terms") apply to your access and use of Neoverse (the "
 ---
 
 #### Accepting these Terms
-If you access or use the Service, it means you agree to be bound by all of the terms below. So, before you use the Service, please read all of the terms. If you don't agree to all of the terms below, please do not use the Service. Also, if a term does not make sense to you, please let us know by e-mailing **laetuzg@gmail.com**.
+If you access or use the Service, it means you agree to be bound by all of the terms below. So, before you use the Service, please read all of the terms. If you don't agree to all of the terms below, please do not use the Service. Also, if a term does not make sense to you, please let us know by e-mailing **martin@neotica.id**.
 
 #### Changes to these Terms
 We reserve the right to modify these Terms at any time. For instance, we may need to change these Terms if we come out with a new feature or for some other reason.
@@ -143,4 +143,4 @@ These Terms constitute the entire agreement between you and PT Neotica Digital S
 Please let us know what you think of the Service, these Terms and, in general, NEOVERSE. When you provide us with any feedback, comments or suggestions about the Service, these Terms and, in general, NEOVERSE, you irrevocably assign to us all of your right, title and interest in and to your feedback, comments and suggestions.
 
 #### Questions & Contact Information
-Questions or comments about the Service may be directed to us at the email address laetuzg@gmail.com.
+Questions or comments about the Service may be directed to us at the email address martin@neotica.id.
