@@ -27,7 +27,7 @@ import id.neotica.neotica.components.icons.NeoIcons
 import id.neotica.neotica.components.layouts.NeoLayoutData
 import id.neotica.neotica.components.retro.RainbowDivider
 import id.neotica.neotica.components.retro.RetroColor
-import id.neotica.neotica.components.retro.StarfieldStars
+import id.neotica.neotica.components.retro.retroStarfield
 import id.neotica.neotica.domain.model.TechStacks
 import id.neotica.neotica.utils.Constants.HOME_DESC
 import org.jetbrains.compose.web.css.FlexWrap
@@ -46,10 +46,7 @@ fun initHomePage(ctx: InitRouteContext) {
 fun HomePage() {
     Column(
         modifier = Modifier
-            .background {
-                color(NeoColor.backgroundPrimary)
-                image(StarfieldStars)
-            }
+            .retroStarfield()
             .fillMaxSize()
             .padding(leftRight = 1.5.cssRem, topBottom = 1.2.cssRem)
             .overflow(Overflow.Auto)

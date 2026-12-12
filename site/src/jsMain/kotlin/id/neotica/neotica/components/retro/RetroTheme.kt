@@ -3,13 +3,12 @@ package id.neotica.neotica.components.retro
 import androidx.compose.runtime.Composable
 import com.varabyte.kobweb.compose.css.BoxShadow
 import com.varabyte.kobweb.compose.css.functions.LinearGradient
-import com.varabyte.kobweb.compose.css.functions.RadialGradient
 import com.varabyte.kobweb.compose.css.functions.linearGradient
-import com.varabyte.kobweb.compose.css.functions.repeatingRadialGradient
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.compose.ui.styleModifier
 import id.neotica.neotica.components.NeoColor
 import kotlinx.browser.window
 import org.jetbrains.compose.web.css.LineStyle
@@ -42,10 +41,13 @@ val RainbowStrip = linearGradient(LinearGradient.Direction.ToRight) {
     add(RetroColor.cream)
 }
 
-val StarfieldStars = repeatingRadialGradient(RadialGradient.Shape.Circle) {
-    add(NeoColor.white.copy(alpha = 40), 1.px)
-    add(NeoColor.transparent, 24.px)
-}
+/** Subtle dotted starfield wallpaper tiled cleanly at 28px intervals on the retro navy base. */
+fun Modifier.retroStarfield(): Modifier = this
+    .backgroundColor(NeoColor.backgroundPrimary)
+    .styleModifier {
+        property("background-image", "radial-gradient(circle, rgba(173, 216, 230, 0.22) 1px, transparent 1.5px)")
+        property("background-size", "28px 28px")
+    }
 
 fun isRetroRoute(path: String = window.location.pathname): Boolean {
     val normalized = path.removeSuffix("/").ifEmpty { "/" }

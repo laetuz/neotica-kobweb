@@ -37,7 +37,7 @@ import id.neotica.neotica.components.others.NeoText
 import id.neotica.neotica.components.resources.NeoResources
 import id.neotica.neotica.components.retro.RainbowDivider
 import id.neotica.neotica.components.retro.RetroColor
-import id.neotica.neotica.components.retro.StarfieldStars
+import id.neotica.neotica.components.retro.retroStarfield
 import id.neotica.neotica.components.retro.retroBevel
 import id.neotica.neotica.utils.Constants
 import kotlinx.browser.window
@@ -147,10 +147,7 @@ fun HoloMarketLandingPage() {
 
     Column(
         modifier = Modifier
-            .background {
-                color(NeoColor.backgroundPrimary)
-                image(StarfieldStars)
-            }
+            .retroStarfield()
             .fillMaxSize()
             .padding(leftRight = 2.cssRem, topBottom = 1.cssRem)
             .overflow(Overflow.Auto)
