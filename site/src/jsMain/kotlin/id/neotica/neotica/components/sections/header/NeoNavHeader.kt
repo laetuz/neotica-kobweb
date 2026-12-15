@@ -47,7 +47,7 @@ fun NeoNavHeader(currentRoute: String? = "", retro: Boolean = false) {
                 // Block display overrides inline display of the <img> tag, so it calculates centering better
                 Image(
                     "/neotica-logo.png",
-                    "Kobweb Logo",
+                    "Neotica Logo",
                     Modifier
                         .padding(right = 0.5.cssRem)
                         .height(2.cssRem)

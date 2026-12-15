@@ -66,7 +66,7 @@ fun EcosystemHeaderBar() {
             ) {
                 Row(modifier = Modifier.gap(8.px), verticalAlignment = Alignment.CenterVertically) {
                     Image(
-                        "/neotica-logo.png",
+                        "/neotica-logo-legacy.png",
                         "Neotica Logo",
                         Modifier
                             .height(30.px)
