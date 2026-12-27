@@ -685,6 +685,16 @@ private fun DownloadSection(tag: String, apkUrl: String) {
                     .textAlign(TextAlign.Center)
                     .fillMaxWidth()
             )
+
+            Link(
+                text = "\u2726  Join the Neotica Discord community  \u2726",
+                path = Constants.DISCORD_INVITE_URL,
+                modifier = Modifier
+                    .fontSize(0.85.cssRem)
+                    .color(RetroColor.skyBlue)
+                    .textAlign(TextAlign.Center)
+                    .fillMaxWidth()
+            )
         }
     }
 }

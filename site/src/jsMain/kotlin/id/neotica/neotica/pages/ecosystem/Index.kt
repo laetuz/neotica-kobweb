@@ -31,6 +31,7 @@ import id.neotica.neotica.components.layouts.EcosystemServiceChip
 import id.neotica.neotica.components.layouts.EcosystemTheme
 import id.neotica.neotica.components.layouts.injectEcosystemHead
 import id.neotica.neotica.components.retro.RetroColor
+import id.neotica.neotica.utils.Constants
 import kotlinx.browser.document
 import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.FlexWrap
@@ -146,6 +147,24 @@ private fun EcosystemHeroStage() {
                         }
                         .toAttrs()
                 ) { Text("Explore Products") }
+
+                Link(
+                    path = Constants.DISCORD_INVITE_URL,
+                    text = "Join Discord Community \u00BB",
+                    variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+                    modifier = Modifier
+                        .padding(top = 8.px, bottom = 8.px, left = 18.px, right = 18.px)
+                        .borderRadius(4.px)
+                        .fontSize(13.px)
+                        .fontWeight(FontWeight.Bold)
+                        .color(EcosystemTheme.textPrimary)
+                        .cursor(Cursor.Pointer)
+                        .styleModifier {
+                            property("background", "linear-gradient(to bottom, #353D73 0%, #262C58 100%)")
+                            property("border", "1px solid #4C5699")
+                            property("box-shadow", "inset 0 1px 0 rgba(255,255,255,0.12), 0 1px 3px rgba(0,0,0,0.28)")
+                        }
+                )
             }
         }
     }

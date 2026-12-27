@@ -36,4 +36,5 @@ object NeoIcons {
     const val LINKEDIN = "/projects/others/linkedin.svg"
     const val GITHUB = "/projects/others/github.svg"
     const val EMAIL = "/projects/others/email-icon.png"
+    const val DISCORD = "/projects/others/discord.svg"
 }
