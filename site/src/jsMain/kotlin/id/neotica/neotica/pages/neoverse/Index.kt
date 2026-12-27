@@ -29,6 +29,7 @@ import id.neotica.neotica.components.layouts.EcosystemServiceChip
 import id.neotica.neotica.components.layouts.EcosystemTheme
 import id.neotica.neotica.components.layouts.injectEcosystemHead
 import id.neotica.neotica.components.retro.RetroColor
+import id.neotica.neotica.utils.Constants
 import kotlinx.browser.document
 import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.FlexWrap
@@ -632,6 +633,7 @@ private fun SpecificationsSection() {
             SpecRow("Legacy Package", "id.neotica.neoverse.legacy (HoloMarket)", monospace = true, divider = true)
             SpecRow("Authentication", "Unified Login via Neoserver", divider = true)
             SpecLinkRow("Source Code", "github.com/neotica/Neoverse", GITHUB_REPO_URL, divider = true)
+            SpecLinkRow("Community", "discord.gg/42k7e4HPj", Constants.DISCORD_INVITE_URL, divider = true)
             SpecLinkRow("Terms of Service", "neotica.id/neoverse/terms-of-service", "/neoverse/terms-of-service", divider = true, external = false)
             SpecLinkRow("Privacy Policy", "neotica.id/neoverse/privacy-policy", "/neoverse/privacy-policy", divider = true, external = false)
             SpecRow("Division", "Neotica Communications (Est. 2010)", divider = true)

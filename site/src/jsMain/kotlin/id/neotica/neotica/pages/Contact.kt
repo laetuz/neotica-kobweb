@@ -31,6 +31,7 @@ import id.neotica.neotica.components.layouts.NeoLayoutData
 import id.neotica.neotica.components.retro.RainbowDivider
 import id.neotica.neotica.components.retro.RetroColor
 import id.neotica.neotica.components.retro.retroStarfield
+import id.neotica.neotica.utils.Constants
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.css.px
@@ -101,6 +102,7 @@ fun ContactPage() {
                         horizontalArrangement = Arrangement.spacedBy(1.5.cssRem),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
+                        RetroSocialLink("Discord", Constants.DISCORD_INVITE_URL)
                         RetroSocialLink("LinkedIn", "https://www.linkedin.com/company/neotica")
                         RetroSocialLink("Instagram", "https://instagram.com/neotica.id")
                     }
@@ -111,6 +113,12 @@ fun ContactPage() {
                     verticalArrangement = Arrangement.spacedBy(1.cssRem),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
+                    RetroBevelButtonLink(
+                        label = "Join our Discord community!",
+                        url = Constants.DISCORD_INVITE_URL,
+                        iconSrc = NeoIcons.DISCORD,
+                        background = RetroColor.skyBlue
+                    )
                     RetroBevelButtonLink(
                         label = "Chat with us on WhatsApp!",
                         url = "https://wa.me/6289512971217",

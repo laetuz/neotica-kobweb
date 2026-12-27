@@ -19,4 +19,5 @@ object Constants {
     const val KOBWEB_DEV_URL = "http://localhost:8080"
 
     const val ORPHEUM_DEV_URL = "https://dev.neotica.id"
+    const val DISCORD_INVITE_URL = "https://discord.gg/42k7e4HPj"
 }

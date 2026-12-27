@@ -17,6 +17,7 @@ import com.varabyte.kobweb.silk.components.navigation.UncoloredLinkVariant
 import com.varabyte.kobweb.silk.components.navigation.UndecoratedLinkVariant
 import com.varabyte.kobweb.silk.components.text.SpanText
 import id.neotica.neotica.components.retro.RetroColor
+import id.neotica.neotica.utils.Constants
 import kotlinx.browser.window
 import org.jetbrains.compose.web.css.DisplayStyle
 import org.jetbrains.compose.web.css.px
@@ -147,6 +148,13 @@ fun EcosystemPortalFooter() {
                 Link(
                     text = "neotica.id",
                     path = "https://neotica.id",
+                    variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+                    modifier = Modifier.color(EcosystemTheme.primaryBright)
+                )
+                Text(" \u00B7 Join the community on ")
+                Link(
+                    text = "Discord",
+                    path = Constants.DISCORD_INVITE_URL,
                     variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
                     modifier = Modifier.color(EcosystemTheme.primaryBright)
                 )
