@@ -20,6 +20,7 @@ import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.core.Page
 import com.varabyte.kobweb.core.data.add
 import com.varabyte.kobweb.core.init.InitRoute
@@ -54,6 +55,8 @@ import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.css.textAlign
 import org.jetbrains.compose.web.css.width
+import org.jetbrains.compose.web.dom.H1
+import org.jetbrains.compose.web.dom.H2
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 import kotlin.time.Duration.Companion.milliseconds
@@ -81,7 +84,7 @@ val FeatureCardStyle = CssStyle.base {
 
 @InitRoute
 fun initHoloMarketLanding(ctx: InitRouteContext) {
-    ctx.data.add(NeoLayoutData("HoloMarket \u00B7 Android App Store"))
+    ctx.data.add(NeoLayoutData("HoloMarket \u2014 Official Android App Store for Legacy Devices | Neotica"))
 }
 
 @Page(routeOverride = "/holomarket")
@@ -116,6 +119,18 @@ fun HoloMarketLandingPage() {
 
     LaunchedEffect(Unit) {
         val head = window.document.head ?: return@LaunchedEffect
+        val seoTitle = "HoloMarket \u2014 Official Android App Store for Legacy Devices | Neotica"
+        val seoDescription = "HoloMarket is Neotica's free, open-source Android app store for legacy and modern devices (Android 1.5+). Browse and download curated Android APKs."
+
+        val existingDesc = head.querySelector("meta[name='description']")
+        if (existingDesc != null) {
+            existingDesc.setAttribute("content", seoDescription)
+        } else {
+            head.appendChild(window.document.createElement("meta").apply {
+                setAttribute("name", "description")
+                setAttribute("content", seoDescription)
+            })
+        }
 
         val existing = head.querySelectorAll("meta[property^='og:']")
         for (i in 0 until existing.length) {
@@ -129,8 +144,8 @@ fun HoloMarketLandingPage() {
             }
             head.appendChild(el)
         }
-        injectMeta("og:title", "HoloMarket - Android App Store for Legacy Devices")
-        injectMeta("og:description", "A third-party marketplace featuring a curated collection of Android applications, games, and tools for Android 1.5+ devices.")
+        injectMeta("og:title", seoTitle)
+        injectMeta("og:description", seoDescription)
         injectMeta("og:type", "website")
         injectMeta("og:url", "https://neotica.id/holomarket")
         injectMeta("og:image", "https://neotica.id/projects/holomarket/ss-holomarket-1.png")
@@ -141,6 +156,41 @@ fun HoloMarketLandingPage() {
             window.document.createElement("link").apply {
                 setAttribute("rel", "canonical")
                 setAttribute("href", "https://neotica.id/holomarket")
+            }
+        )
+
+        head.querySelector("script#holomarket-jsonld")?.let { head.removeChild(it) }
+        head.appendChild(
+            window.document.createElement("script").apply {
+                setAttribute("type", "application/ld+json")
+                setAttribute("id", "holomarket-jsonld")
+                textContent = """
+                    {
+                      "@context": "https://schema.org",
+                      "@type": "SoftwareApplication",
+                      "name": "HoloMarket",
+                      "alternateName": "HoloMarket by Neotica",
+                      "url": "https://neotica.id/holomarket",
+                      "image": "https://neotica.id/projects/holomarket/icon.png",
+                      "screenshot": "https://neotica.id/projects/holomarket/ss-holomarket-1.png",
+                      "applicationCategory": "UtilitiesApplication",
+                      "operatingSystem": "Android 1.5+",
+                      "description": "HoloMarket is Neotica's free, open-source Android app store for legacy and modern devices (Android 1.5+). Browse and download curated Android APKs.",
+                      "offers": {
+                        "@type": "Offer",
+                        "price": "0",
+                        "priceCurrency": "USD"
+                      },
+                      "author": {
+                        "@type": "Organization",
+                        "name": "Neotica",
+                        "url": "https://neotica.id"
+                      },
+                      "sameAs": [
+                        "https://github.com/neotica/HoloMarket"
+                      ]
+                    }
+                """.trimIndent()
             }
         )
     }
@@ -288,20 +338,24 @@ private fun HeroSection() {
 //                .boxShadow(4.px, 4.px, color = Color.rgb(0, 0, 0).copy(alpha = 127))
         ) {
             Image(
-                src = NeoResources.HOLOMARKET_ICON,
-                modifier = Modifier.fillMaxSize()
+                NeoResources.HOLOMARKET_ICON,
+                "HoloMarket Android app store icon",
+                Modifier.fillMaxSize()
             )
         }
 
-        SpanText(
-            text = "\u2726  HoloMarket  \u2726",
-            modifier = Modifier
+        H1(
+            attrs = Modifier
+                .margin(top = 0.5.cssRem, right = 0.cssRem, bottom = 0.cssRem, left = 0.cssRem)
                 .fontSize(3.cssRem)
                 .fontWeight(FontWeight.Bold)
                 .color(RetroColor.babyBlue)
-                .margin(top = 0.5.cssRem)
+                .textAlign(TextAlign.Center)
                 .textShadow(3.px, 3.px, color = RetroColor.navy.copy(alpha = 200))
-        )
+                .toAttrs()
+        ) {
+            Text("\u2726  HoloMarket  \u2726")
+        }
 
         SpanText(
             text = "Discover great apps for your Android device",
@@ -479,7 +533,7 @@ private fun ScreenshotsSection() {
                 NeoResources.HOLOMARKET_SS_1,
                 NeoResources.HOLOMARKET_SS_2,
                 NeoResources.HOLOMARKET_SS_3,
-            ).forEach { url ->
+            ).forEachIndexed { index, url ->
                 Box(
                     modifier = Modifier
                         .width(200.px)
@@ -489,8 +543,9 @@ private fun ScreenshotsSection() {
                         .overflow(Overflow.Hidden)
                 ) {
                     Image(
-                        src = url,
-                        modifier = Modifier.fillMaxSize()
+                        url,
+                        "HoloMarket Android app store screenshot ${index + 1}",
+                        Modifier.fillMaxSize()
                     )
                 }
             }
@@ -614,7 +669,7 @@ private fun DownloadSection(tag: String, apkUrl: String) {
                 Text("HoloMarket is open source. Source code available on ")
                 Link(
                     text = "GitHub.",
-                    path = "https://github.com/laetuz/HoloMarket",
+                    path = "https://github.com/neotica/HoloMarket",
                     modifier = Modifier
                         .fontSize(0.8.cssRem)
                         .color(RetroColor.skyBlue)
@@ -636,14 +691,17 @@ private fun DownloadSection(tag: String, apkUrl: String) {
 
 @Composable
 private fun SectionHeading(text: String, accent: Color = RetroColor.skyBlue) {
-    SpanText(
-        text = "\u2726  $text  \u2726",
-        modifier = Modifier
+    H2(
+        attrs = Modifier
+            .margin(0.px)
             .fontSize(1.6.cssRem)
             .fontWeight(FontWeight.Bold)
             .color(accent)
             .textAlign(TextAlign.Center)
             .fillMaxWidth()
             .textShadow(2.px, 2.px, color = Color.rgb(0, 0, 0).copy(alpha = 153))
-    )
+            .toAttrs()
+    ) {
+        Text("\u2726  $text  \u2726")
+    }
 }

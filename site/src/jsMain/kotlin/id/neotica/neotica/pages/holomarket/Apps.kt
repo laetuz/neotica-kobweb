@@ -15,6 +15,7 @@ import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.core.Page
 import com.varabyte.kobweb.core.data.add
@@ -23,8 +24,6 @@ import com.varabyte.kobweb.core.init.InitRouteContext
 import com.varabyte.kobweb.core.layout.Layout
 import com.varabyte.kobweb.core.rememberPageContext
 import com.varabyte.kobweb.silk.components.graphics.Image
-import com.varabyte.kobweb.silk.components.layout.SimpleGrid
-import com.varabyte.kobweb.silk.components.layout.numColumns
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.components.text.SpanText
 import id.neotica.neotica.components.NeoColor
@@ -59,7 +58,7 @@ private const val PAGE_LIMIT = 12
 
 @InitRoute
 fun initAppsPage(ctx: InitRouteContext) {
-    ctx.data.add(NeoLayoutData("HoloMarket \u00B7 All Apps"))
+    ctx.data.add(NeoLayoutData("HoloMarket \u2014 Browse All Android Apps | Neotica"))
 }
 
 @Page
@@ -81,6 +80,17 @@ fun HoloMarketAppsPage() {
 
     LaunchedEffect(Unit) {
         val head = window.document.head ?: return@LaunchedEffect
+        val description = "Browse the HoloMarket catalog of Android apps, games, and tools."
+        val existingDesc = head.querySelector("meta[name='description']")
+        if (existingDesc != null) {
+            existingDesc.setAttribute("content", description)
+        } else {
+            head.appendChild(window.document.createElement("meta").apply {
+                setAttribute("name", "description")
+                setAttribute("content", description)
+            })
+        }
+
         val existing = head.querySelectorAll("meta[property^='og:']")
         for (i in 0 until existing.length) existing.item(i)?.let { head.removeChild(it) }
 
@@ -90,8 +100,8 @@ fun HoloMarketAppsPage() {
                 setAttribute("content", content)
             })
         }
-        injectMeta("og:title", "HoloMarket - All Apps")
-        injectMeta("og:description", "Browse the full HoloMarket catalog of Android apps, games, and tools.")
+        injectMeta("og:title", "HoloMarket \u2014 Browse All Android Apps | Neotica")
+        injectMeta("og:description", description)
         injectMeta("og:type", "website")
         injectMeta("og:url", "https://neotica.id/holomarket/apps")
         injectMeta("og:image", "https://neotica.id/projects/holomarket/ss-holomarket-1.png")
@@ -143,14 +153,14 @@ fun HoloMarketAppsPage() {
         modifier = Modifier
             .retroStarfield()
             .fillMaxSize()
-            .padding(leftRight = 1.5.cssRem, topBottom = 1.2.cssRem)
+            .padding(leftRight = 1.cssRem, topBottom = 0.85.cssRem)
             .overflow(Overflow.Auto)
-            .gap(1.2.cssRem)
+            .gap(0.85.cssRem)
             .fontFamily("VT323", "monospace"),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().gap(0.3.cssRem),
+            modifier = Modifier.fillMaxWidth().gap(0.25.cssRem),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             SpanText(
@@ -171,7 +181,7 @@ fun HoloMarketAppsPage() {
         RainbowDivider()
 
         Row(
-            modifier = Modifier.fillMaxWidth().maxWidth(760.px).gap(0.8.cssRem).flexWrap(FlexWrap.Wrap),
+            modifier = Modifier.fillMaxWidth().maxWidth(760.px).gap(0.65.cssRem).flexWrap(FlexWrap.Wrap),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -179,13 +189,13 @@ fun HoloMarketAppsPage() {
                 path = "/holomarket",
                 modifier = Modifier
                     .retroBevel(RetroColor.steelBlue)
-                    .padding(leftRight = 1.2.cssRem, topBottom = 0.5.cssRem)
+                    .padding(leftRight = 1.cssRem, topBottom = 0.4.cssRem)
                     .cursor(Cursor.Pointer)
             ) {
                 SpanText(
                     text = "\uD83C\uDFE0  HoloMarket home",
                     modifier = Modifier
-                        .fontSize(1.1.cssRem)
+                        .fontSize(1.05.cssRem)
                         .fontWeight(FontWeight.Bold)
                         .color(NeoColor.backgroundPrimary)
                         .textDecorationLine(TextDecorationLine.None)
@@ -195,13 +205,13 @@ fun HoloMarketAppsPage() {
                 path = "/holomarket/upload",
                 modifier = Modifier
                     .retroBevel(RetroColor.babyBlue)
-                    .padding(leftRight = 1.2.cssRem, topBottom = 0.5.cssRem)
+                    .padding(leftRight = 1.cssRem, topBottom = 0.4.cssRem)
                     .cursor(Cursor.Pointer)
             ) {
                 SpanText(
                     text = "\u2B06  Submit an app for review",
                     modifier = Modifier
-                        .fontSize(1.1.cssRem)
+                        .fontSize(1.05.cssRem)
                         .fontWeight(FontWeight.Bold)
                         .color(NeoColor.backgroundPrimary)
                         .textDecorationLine(TextDecorationLine.None)
@@ -210,7 +220,7 @@ fun HoloMarketAppsPage() {
         }
 
         Row(
-            modifier = Modifier.fillMaxWidth().maxWidth(760.px).gap(0.6.cssRem),
+            modifier = Modifier.fillMaxWidth().maxWidth(760.px).gap(0.5.cssRem),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Box(modifier = Modifier.weight(1f)) {
@@ -226,7 +236,7 @@ fun HoloMarketAppsPage() {
             Box(
                 modifier = Modifier
                     .retroBevel(RetroColor.babyBlue)
-                    .padding(leftRight = 1.2.cssRem, topBottom = 0.7.cssRem)
+                    .padding(leftRight = 1.cssRem, topBottom = 0.6.cssRem)
                     .cursor(Cursor.Pointer)
                     .onClick {
                         appliedSearch = searchInput
@@ -235,7 +245,7 @@ fun HoloMarketAppsPage() {
             ) {
                 SpanText(
                     text = "Search",
-                    modifier = Modifier.fontSize(1.1.cssRem).fontWeight(FontWeight.Bold).color(NeoColor.backgroundPrimary)
+                    modifier = Modifier.fontSize(1.05.cssRem).fontWeight(FontWeight.Bold).color(NeoColor.backgroundPrimary)
                 )
             }
         }
@@ -269,11 +279,12 @@ fun HoloMarketAppsPage() {
             )
         }
 
-        SimpleGrid(
-            numColumns = numColumns(base = 1, md = 2, lg = 3),
-            modifier = Modifier.fillMaxWidth().maxWidth(1100.px).gap(1.cssRem)
-        ) {
-            items.forEach { item -> AppCard(item) }
+        if (items.isNotEmpty()) {
+            Column(
+                modifier = Modifier.fillMaxWidth().maxWidth(760.px).gap(0.45.cssRem)
+            ) {
+                items.forEach { item -> AppListRow(item) }
+            }
         }
 
         if (!isLoading && errorMessage == null && items.isNotEmpty()) {
@@ -283,46 +294,56 @@ fun HoloMarketAppsPage() {
 }
 
 @Composable
-private fun AppCard(item: PublicFeedItem) {
-    Column(
+private fun AppListRow(item: PublicFeedItem) {
+    val detailPath = "/holomarket/app/${item.packageName}"
+    val subtitle = item.developer.ifBlank { item.category.replaceFirstChar { it.uppercase() } }
+
+    Row(
         modifier = Modifier
             .fillMaxWidth()
             .backgroundColor(NeoColor.backgroundPrimaryTransparent)
             .border(2.px, LineStyle.Solid, RetroColor.steelBlue.copy(alpha = 90))
             .borderRadius(4.px)
-            .padding(1.cssRem)
-            .gap(0.6.cssRem)
-            .boxShadow(2.px, 2.px, color = Color.rgb(0, 0, 0).copy(alpha = 115))
+            .padding(top = 0.45.cssRem, right = 0.7.cssRem, bottom = 0.45.cssRem, left = 0.6.cssRem)
+            .gap(0.75.cssRem)
+            .boxShadow(2.px, 2.px, color = Color.rgb(0, 0, 0).copy(alpha = 115)),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().gap(0.8.cssRem),
-            verticalAlignment = Alignment.CenterVertically
+        Link(
+            path = detailPath,
+            modifier = Modifier
+                .textDecorationLine(TextDecorationLine.None)
+                .styleModifier { property("flex-shrink", "0") }
         ) {
-            AppIcon(iconUrl = item.iconUrl, size = 56)
-            Column(modifier = Modifier.fillMaxWidth().gap(0.15.cssRem)) {
-                Link(
-                    path = "/holomarket/app/${item.packageName}",
-                    modifier = Modifier.textDecorationLine(TextDecorationLine.None)
-                ) {
-                    SpanText(
-                        text = item.title.ifBlank { item.packageName },
-                        modifier = Modifier.fontSize(1.2.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.cream)
-                    )
-                }
-                if (item.category.isNotBlank()) {
-                    SpanText(
-                        text = item.category.replaceFirstChar { it.uppercase() },
-                        modifier = Modifier.fontSize(0.85.cssRem).color(RetroColor.cyan)
-                    )
-                }
-            }
+            AppIcon(iconUrl = item.iconUrl, size = 44)
         }
 
-        if (item.description.isNotBlank()) {
-            SpanText(
-                text = item.description,
-                modifier = Modifier.fontSize(0.9.cssRem).color(RetroColor.beige).lineHeight(1.4)
-            )
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .minWidth(0.px)
+                .gap(0.05.cssRem)
+        ) {
+            Link(
+                path = detailPath,
+                modifier = Modifier.textDecorationLine(TextDecorationLine.None)
+            ) {
+                SpanText(
+                    text = item.title.ifBlank { item.packageName },
+                    modifier = Modifier
+                        .fontSize(1.15.cssRem)
+                        .fontWeight(FontWeight.Bold)
+                        .color(RetroColor.cream)
+                )
+            }
+            if (subtitle.isNotBlank()) {
+                SpanText(
+                    text = subtitle,
+                    modifier = Modifier
+                        .fontSize(0.92.cssRem)
+                        .color(RetroColor.skyBlue)
+                )
+            }
         }
 
         resolvePublicUrl(item.downloadUrl)?.let { downloadUrl ->
@@ -330,13 +351,14 @@ private fun AppCard(item: PublicFeedItem) {
                 path = downloadUrl,
                 modifier = Modifier
                     .retroBevel(RetroColor.babyBlue)
-                    .padding(leftRight = 1.cssRem, topBottom = 0.4.cssRem)
+                    .padding(leftRight = 0.8.cssRem, topBottom = 0.35.cssRem)
                     .cursor(Cursor.Pointer)
+                    .styleModifier { property("flex-shrink", "0") }
             ) {
                 SpanText(
-                    text = "\u2B07  Download",
+                    text = "\u2B07 Download",
                     modifier = Modifier
-                        .fontSize(1.05.cssRem)
+                        .fontSize(1.cssRem)
                         .fontWeight(FontWeight.Bold)
                         .color(NeoColor.backgroundPrimary)
                         .textDecorationLine(TextDecorationLine.None)
@@ -355,7 +377,8 @@ internal fun AppIcon(iconUrl: String?, size: Int) {
             .border(2.px, LineStyle.Solid, RetroColor.navy)
             .backgroundColor(RetroColor.navy.copy(alpha = 200))
             .borderRadius(6.px)
-            .overflow(Overflow.Hidden),
+            .overflow(Overflow.Hidden)
+            .styleModifier { property("flex-shrink", "0") },
         contentAlignment = Alignment.Center
     ) {
         if (resolved != null) {
@@ -366,7 +389,7 @@ internal fun AppIcon(iconUrl: String?, size: Int) {
         } else {
             SpanText(
                 text = "\uD83D\uDCE6",
-                modifier = Modifier.fontSize(1.4.cssRem)
+                modifier = Modifier.fontSize(1.2.cssRem)
             )
         }
     }
@@ -375,7 +398,7 @@ internal fun AppIcon(iconUrl: String?, size: Int) {
 @Composable
 private fun PaginationFooter(currentPage: Int, totalPages: Int, onPageChange: (Int) -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(topBottom = 1.5.cssRem).gap(0.5.cssRem),
+        modifier = Modifier.fillMaxWidth().padding(topBottom = 0.8.cssRem).gap(0.5.cssRem),
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
