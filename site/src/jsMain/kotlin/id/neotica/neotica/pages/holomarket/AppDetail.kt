@@ -316,7 +316,18 @@ private fun VersionRow(version: PublicAppVersion) {
 private fun injectAppHead(app: PublicAppDetail, packageName: String) {
     val head = window.document.head ?: return
     val canonicalUrl = "https://neotica.id/holomarket/app/$packageName"
+    val description = app.description.ifBlank { "Download ${app.title} APK on HoloMarket for Android." }
     window.document.title = "${app.title.ifBlank { packageName }} \u00B7 HoloMarket"
+
+    val existingDesc = head.querySelector("meta[name='description']")
+    if (existingDesc != null) {
+        existingDesc.setAttribute("content", description)
+    } else {
+        head.appendChild(window.document.createElement("meta").apply {
+            setAttribute("name", "description")
+            setAttribute("content", description)
+        })
+    }
 
     val existing = head.querySelectorAll("meta[property^='og:']")
     for (i in 0 until existing.length) existing.item(i)?.let { head.removeChild(it) }
@@ -328,7 +339,7 @@ private fun injectAppHead(app: PublicAppDetail, packageName: String) {
         })
     }
     injectMeta("og:title", "${app.title} - HoloMarket")
-    injectMeta("og:description", app.description.ifBlank { "Get ${app.title} on HoloMarket." })
+    injectMeta("og:description", description)
     injectMeta("og:type", "website")
     injectMeta("og:url", canonicalUrl)
     resolvePublicUrl(app.iconUrl)?.let { injectMeta("og:image", it) }

@@ -19,6 +19,7 @@ data class PublicFeedItem(
     val description: String = "",
     val category: String = "",
     val categories: List<String> = emptyList(),
+    val developer: String = "",
     @SerialName("icon_url") val iconUrl: String? = null,
     @SerialName("download_url") val downloadUrl: String = "",
 )
