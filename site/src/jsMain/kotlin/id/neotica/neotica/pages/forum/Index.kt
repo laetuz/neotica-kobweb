@@ -248,7 +248,7 @@ fun NeoticaForumIndexPage() {
                         active = selectedTopic == "All",
                         onClick = { selectedTopic = "All" }
                     )
-                    FORUM_TOPICS.forEach { topic ->
+                    forumTopicsWithExtras(allPosts).forEach { topic ->
                         val count = allPosts.count { post ->
                             post.topic.equals(topic, ignoreCase = true) ||
                                 post.tags.any { it.equals(topic, ignoreCase = true) }
@@ -256,7 +256,7 @@ fun NeoticaForumIndexPage() {
                         TopicFilterTab(
                             label = topic,
                             count = count,
-                            active = selectedTopic == topic,
+                            active = selectedTopic.equals(topic, ignoreCase = true),
                             onClick = { selectedTopic = topic }
                         )
                     }

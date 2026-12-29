@@ -81,7 +81,7 @@ Write standard Markdown:
 | `layout` | Yes | Always `.components.layouts.ForumPostLayout` |
 | `title` | Yes | Wrap in `"quotes"` if it contains a colon (`:`) |
 | `summary` | Recommended | 1–2 sentences used for the board excerpt, TL;DR callout, and SEO `<meta name="description">` |
-| `topic` | Yes | `HoloMarket`, `Neoverse`, `MiniDroid`, `Legacy Android`, or `Ecosystem` |
+| `topic` | Yes | Presets: `HoloMarket`, `Neoverse`, `MiniDroid`, `Legacy Android`, `Ecosystem`. Custom single-line topics (letters, digits, spaces, `& + / . _ -`) are also allowed—the `/forum` filter tabs pick up any new topic automatically from the posts. |
 | `tags` | Optional | Comma-separated tags (e.g., `Legacy Android, Engineering`) |
 | `prefix` | Optional | Badge label: `Opinion`, `Devlog`, `Discussion`, `Release`, `Announcement`, or `Guide` |
 | `author` | Optional | Defaults to `Martin` |

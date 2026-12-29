@@ -67,6 +67,19 @@ object ForumTheme {
 
 val FORUM_TOPICS = listOf("HoloMarket", "Neoverse", "MiniDroid", "Legacy Android", "Ecosystem")
 
+/**
+ * Preset topic tabs followed by any custom topics used by posts (case-insensitive, deduped, sorted).
+ * This lets a post with a topic outside [FORUM_TOPICS] get its own filter tab automatically.
+ */
+fun forumTopicsWithExtras(posts: List<ForumPostMeta>): List<String> {
+    val extras = posts.map { it.topic.trim() }
+        .filter { it.isNotEmpty() }
+        .filter { topic -> FORUM_TOPICS.none { it.equals(topic, ignoreCase = true) } }
+        .distinctBy { it.lowercase() }
+        .sortedBy { it.lowercase() }
+    return FORUM_TOPICS + extras
+}
+
 fun topicIconPath(topic: String): String? = when (topic.trim().lowercase()) {
     "holomarket" -> "/projects/holomarket/icon.png"
     "neoverse" -> "/projects/neoverse-logo.png"
