@@ -30,6 +30,8 @@ import id.neotica.neotica.components.retro.retroStarfield
 import id.neotica.neotica.components.retro.retroBevel
 import id.neotica.neotica.utils.Constants
 import id.neotica.neotica.utils.encodeQueryComponent
+import id.neotica.neotica.utils.trackAiDownload
+import id.neotica.neotica.utils.trackAiPageView
 import kotlin.math.roundToInt
 import kotlinx.browser.window
 import kotlinx.coroutines.await
@@ -54,6 +56,9 @@ fun HoloMarketAppDetailPage() {
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(packageName) {
+        if (packageName.isNotBlank()) {
+            trackAiPageView("/holomarket/app/$packageName")
+        }
         isLoading = true
         errorMessage = null
         detail = null
@@ -180,6 +185,7 @@ private fun AppDetailContent(app: PublicAppDetail) {
                     .retroBevel(RetroColor.babyBlue)
                     .padding(leftRight = 1.6.cssRem, topBottom = 0.6.cssRem)
                     .cursor(Cursor.Pointer)
+                    .onClick { trackAiDownload(downloadUrl, "/holomarket/app/${app.packageName}") }
             ) {
                 SpanText(
                     text = "\u2B07  Download" + (if (app.versionName.isNotBlank()) "  (v${app.versionName})" else ""),
@@ -230,7 +236,7 @@ private fun AppDetailContent(app: PublicAppDetail) {
                     .gap(0.8.cssRem)
             ) {
                 app.versions.forEachIndexed { index, version ->
-                    VersionRow(version)
+                    VersionRow(version, app.packageName)
                     if (index < app.versions.size - 1) {
                         Box(
                             modifier = Modifier
@@ -267,7 +273,7 @@ private fun CategoryBadge(label: String) {
 }
 
 @Composable
-private fun VersionRow(version: PublicAppVersion) {
+private fun VersionRow(version: PublicAppVersion, packageName: String) {
     Column(modifier = Modifier.fillMaxWidth().gap(0.2.cssRem)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -285,6 +291,7 @@ private fun VersionRow(version: PublicAppVersion) {
                         .retroBevel(RetroColor.steelBlue)
                         .padding(leftRight = 0.8.cssRem, topBottom = 0.2.cssRem)
                         .cursor(Cursor.Pointer)
+                        .onClick { trackAiDownload(downloadUrl, "/holomarket/app/$packageName") }
                 ) {
                     SpanText(
                         text = "Download",

@@ -2,46 +2,72 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://neotica.id/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
     <loc>https://neotica.id/holomarket</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://neotica.id/holomarket/upload</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://neotica.id/holomarket/apps</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://neotica.id/holomarket/apps</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/holomarket/upload</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/holomarket/guides/best-app-stores-for-old-android</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/holomarket/guides/why-play-store-and-fdroid-fail-on-old-android</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/holomarket/guides/how-to-install-apps-without-play-store</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://neotica.id/minidroid</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://neotica.id/ecosystem</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://neotica.id/neoverse</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
     <loc>https://neotica.id/neoverse/terms-of-service</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://neotica.id/neoverse/privacy-policy</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://neotica.id/contact</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
   </url>
   <url>
     <loc>https://neotica.id/archive/2025</loc>
+    <lastmod>2025-12-31</lastmod>
     <changefreq>yearly</changefreq>
   </url>
 </urlset>

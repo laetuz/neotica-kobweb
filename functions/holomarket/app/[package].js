@@ -72,10 +72,12 @@ export async function onRequestGet(context) {
 
   const appTitle = (typeof app.title === "string" && app.title.trim()) ? app.title.trim() : packageName;
   const developer = typeof app.developer === "string" ? app.developer.trim() : "";
-  const pageTitle = `${appTitle} \u2014 HoloMarket`;
+  const versionName = typeof app.version_name === "string" ? app.version_name.trim() : "";
+  const downloadUrl = resolvePublicUrl(app.download_url);
+  const pageTitle = `${appTitle} \u2014 HoloMarket Legacy Android App Store`;
   const fallbackDesc = developer
-    ? `Download ${appTitle} by ${developer} on HoloMarket for Android.`
-    : `Download ${appTitle} APK on HoloMarket for Android.`;
+    ? `Download ${appTitle} by ${developer} APK on HoloMarket legacy Android app store.`
+    : `Download ${appTitle} APK on HoloMarket legacy Android app store.`;
   const description = cleanDescription(app.description, fallbackDesc);
 
   const iconUrl = resolvePublicUrl(app.icon_url);
@@ -86,11 +88,33 @@ export async function onRequestGet(context) {
   const twitterCard = iconUrl ? "summary" : "summary_large_image";
   const canonicalUrl = `${SITE_ORIGIN}/holomarket/app/${encodeURIComponent(packageName)}`;
 
+  const appJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: appTitle,
+    operatingSystem: "Android",
+    applicationCategory: "Application",
+    url: canonicalUrl,
+    image: imageUrl,
+    description,
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    ...(versionName ? { softwareVersion: versionName } : {}),
+    ...(downloadUrl ? { downloadUrl } : {}),
+    ...(developer ? { author: { "@type": "Organization", name: developer } } : {}),
+    publisher: {
+      "@type": "Organization",
+      name: "HoloMarket Legacy Android App Store by Neotica",
+      url: `${SITE_ORIGIN}/holomarket`,
+    },
+  };
+  const safeJsonLd = JSON.stringify(appJsonLd).replace(/</g, "\\u003c");
+
   const injectedTags = [
     `<title>${escapeHtml(pageTitle)}</title>`,
     `<meta name="description" content="${escapeHtml(description)}">`,
     `<meta name="theme-color" content="${EMBED_THEME_COLOR}">`,
-    `<meta property="og:site_name" content="HoloMarket \u00B7 Neotica">`,
+    `<meta property="og:site_name" content="HoloMarket \u2014 Legacy Android App Store">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:title" content="${escapeHtml(pageTitle)}">`,
     `<meta property="og:description" content="${escapeHtml(description)}">`,
@@ -101,6 +125,7 @@ export async function onRequestGet(context) {
     `<meta name="twitter:description" content="${escapeHtml(description)}">`,
     `<meta name="twitter:image" content="${escapeHtml(imageUrl)}">`,
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">`,
+    `<script type="application/ld+json" id="holomarket-app-jsonld">${safeJsonLd}</script>`,
   ].join("\n  ");
 
   const rewriter = new HTMLRewriter()

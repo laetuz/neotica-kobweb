@@ -32,8 +32,11 @@ import id.neotica.neotica.components.retro.RainbowDivider
 import id.neotica.neotica.components.retro.RetroColor
 import id.neotica.neotica.components.retro.retroStarfield
 import id.neotica.neotica.components.retro.retroBevel
+import id.neotica.neotica.pages.holomarket.guides.injectHoloMarketSeoHead
 import id.neotica.neotica.utils.Constants
 import id.neotica.neotica.utils.encodeQueryComponent
+import id.neotica.neotica.utils.trackAiDownload
+import id.neotica.neotica.utils.trackAiPageView
 import kotlinx.browser.window
 import kotlinx.coroutines.await
 import org.jetbrains.compose.web.attributes.placeholder
@@ -79,38 +82,13 @@ fun HoloMarketAppsPage() {
     var errorMessage by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
-        val head = window.document.head ?: return@LaunchedEffect
-        val description = "Browse the HoloMarket catalog of Android apps, games, and tools."
-        val existingDesc = head.querySelector("meta[name='description']")
-        if (existingDesc != null) {
-            existingDesc.setAttribute("content", description)
-        } else {
-            head.appendChild(window.document.createElement("meta").apply {
-                setAttribute("name", "description")
-                setAttribute("content", description)
-            })
-        }
-
-        val existing = head.querySelectorAll("meta[property^='og:']")
-        for (i in 0 until existing.length) existing.item(i)?.let { head.removeChild(it) }
-
-        fun injectMeta(property: String, content: String) {
-            head.appendChild(window.document.createElement("meta").apply {
-                setAttribute("property", property)
-                setAttribute("content", content)
-            })
-        }
-        injectMeta("og:title", "HoloMarket \u2014 Browse All Android Apps | Neotica")
-        injectMeta("og:description", description)
-        injectMeta("og:type", "website")
-        injectMeta("og:url", "https://neotica.id/holomarket/apps")
-        injectMeta("og:image", "https://neotica.id/projects/holomarket/ss-holomarket-1.png")
-
-        head.querySelector("link[rel='canonical']")?.let { head.removeChild(it) }
-        head.appendChild(window.document.createElement("link").apply {
-            setAttribute("rel", "canonical")
-            setAttribute("href", "https://neotica.id/holomarket/apps")
-        })
+        injectHoloMarketSeoHead(
+            title = "HoloMarket \u2014 Browse All Android Apps | Neotica",
+            description = "Browse the HoloMarket catalog of Android apps, games, and tools.",
+            canonicalUrl = "https://neotica.id/holomarket/apps",
+            ogType = "website",
+        )
+        trackAiPageView("/holomarket/apps")
     }
 
     LaunchedEffect(page, appliedSearch, retryTick) {
@@ -354,6 +332,7 @@ private fun AppListRow(item: PublicFeedItem) {
                     .padding(leftRight = 0.8.cssRem, topBottom = 0.35.cssRem)
                     .cursor(Cursor.Pointer)
                     .styleModifier { property("flex-shrink", "0") }
+                    .onClick { trackAiDownload(downloadUrl, "/holomarket/apps") }
             ) {
                 SpanText(
                     text = "\u2B07 Download",
