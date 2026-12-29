@@ -1,5 +1,6 @@
 ---
 layout: .components.layouts.ForumPostLayout
+routeOverride: why-we-targeted-android-1-5-for-holomarket
 title: "Why We Targeted Android 1.5 (minSdkVersion 3) Instead of Modern Jetpack"
 summary: "Modern Android templates assume API 24+, 40 MB APKs, and TLS 1.3. Here is why HoloMarket deliberately stayed at minSdkVersion 3 and 649 KB."
 topic: HoloMarket

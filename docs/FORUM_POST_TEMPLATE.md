@@ -6,14 +6,16 @@ You can publish a new post to `https://neotica.id/forum/<your-slug>` simply by a
 Place your Markdown file in:
 
 ```text
-site/src/jsMain/resources/markdown/forum/<your-post-slug>.md
+site/src/jsMain/resources/markdown/forum/<YourPostTitle>.md
 ```
 
-Use lowercase kebab-case for the filename (for example `why-holo-ui-aged-well.md`). Kobweb automatically publishes it at:
+**Important:** Use **PascalCase** with letters and digits only—**no hyphens (`-`) or spaces** in the `.md` filename (for example `WhyHoloUiAgedWell.md`), because Kobweb uses the filename as a Kotlin function name during compilation. Kobweb automatically converts PascalCase to a clean kebab-case URL:
 
 ```text
-https://neotica.id/forum/why-holo-ui-aged-well
+WhyHoloUiAgedWell.md  ->  https://neotica.id/forum/why-holo-ui-aged-well
 ```
+
+*(If you want a custom URL slug—such as hyphens between numbers like `1-5`—add `routeOverride: your-custom-slug` in the frontmatter.)*
 
 It is automatically added to:
 - The `/forum` board index (sorted by `sticky` first, then newest `date`)
