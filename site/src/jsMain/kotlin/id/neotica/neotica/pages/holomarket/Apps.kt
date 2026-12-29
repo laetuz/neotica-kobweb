@@ -32,7 +32,7 @@ import id.neotica.neotica.components.retro.RainbowDivider
 import id.neotica.neotica.components.retro.RetroColor
 import id.neotica.neotica.components.retro.retroStarfield
 import id.neotica.neotica.components.retro.retroBevel
-import id.neotica.neotica.pages.holomarket.guides.injectHoloMarketSeoHead
+import id.neotica.neotica.pages.guides.injectHoloMarketSeoHead
 import id.neotica.neotica.utils.Constants
 import id.neotica.neotica.utils.encodeQueryComponent
 import id.neotica.neotica.utils.trackAiDownload

@@ -1,4 +1,4 @@
-package id.neotica.neotica.pages.holomarket.guides
+package id.neotica.neotica.pages.guides
 
 import androidx.compose.runtime.Composable
 import com.varabyte.kobweb.compose.foundation.layout.Box
@@ -32,7 +32,7 @@ fun initWhyStoresFailGuide(ctx: InitRouteContext) {
     ctx.data.add(NeoLayoutData(SEO_TITLE))
 }
 
-@Page(routeOverride = "/holomarket/guides/why-play-store-and-fdroid-fail-on-old-android")
+@Page(routeOverride = "/guides/why-play-store-and-fdroid-fail-on-old-android")
 @Layout(".components.layouts.NeoPageLayout")
 @Composable
 fun WhyPlayStoreAndFdroidFailPage() {

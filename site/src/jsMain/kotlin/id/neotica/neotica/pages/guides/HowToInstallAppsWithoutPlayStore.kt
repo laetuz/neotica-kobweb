@@ -1,4 +1,4 @@
-package id.neotica.neotica.pages.holomarket.guides
+package id.neotica.neotica.pages.guides
 
 import androidx.compose.runtime.Composable
 import com.varabyte.kobweb.compose.css.FontWeight
@@ -88,7 +88,7 @@ fun initHowToInstallGuide(ctx: InitRouteContext) {
     ctx.data.add(NeoLayoutData(SEO_TITLE))
 }
 
-@Page(routeOverride = "/holomarket/guides/how-to-install-apps-without-play-store")
+@Page(routeOverride = "/guides/how-to-install-apps-without-play-store")
 @Layout(".components.layouts.NeoPageLayout")
 @Composable
 fun HowToInstallAppsWithoutPlayStorePage() {
