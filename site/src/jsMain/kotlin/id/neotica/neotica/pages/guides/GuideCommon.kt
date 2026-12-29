@@ -1,4 +1,4 @@
-package id.neotica.neotica.pages.holomarket.guides
+package id.neotica.neotica.pages.guides
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,23 +53,27 @@ internal object HoloMarketGuideInfo {
     const val GITHUB_URL = "https://github.com/neotica/HoloMarket"
     const val OG_IMAGE_URL = "https://neotica.id/projects/holomarket/ss-holomarket-1.png"
 
-    const val ROUTE_BEST_STORES = "/holomarket/guides/best-app-stores-for-old-android"
-    const val ROUTE_WHY_STORES_FAIL = "/holomarket/guides/why-play-store-and-fdroid-fail-on-old-android"
-    const val ROUTE_HOW_TO_INSTALL = "/holomarket/guides/how-to-install-apps-without-play-store"
+    const val ROUTE_GUIDES_INDEX = "/guides"
+    const val ROUTE_BEST_STORES = "/guides/best-app-stores-for-old-android"
+    const val ROUTE_WHY_STORES_FAIL = "/guides/why-play-store-and-fdroid-fail-on-old-android"
+    const val ROUTE_HOW_TO_INSTALL = "/guides/how-to-install-apps-without-play-store"
 
     val allGuides = listOf(
         GuideSummary(
             path = ROUTE_BEST_STORES,
+            topic = "HoloMarket",
             title = "Best App Stores for Old Android Phones (Android 1.5 to 4.4 KitKat)",
             shortSummary = "Compare HoloMarket, Appteka, F-Droid, Aurora Store, APKPure, Aptoide, and Uptodown by minimum SDK, Play Services independence, and legacy TLS compatibility."
         ),
         GuideSummary(
             path = ROUTE_WHY_STORES_FAIL,
+            topic = "HoloMarket",
             title = "Why Google Play Store, F-Droid & Aurora Store Fail on Old Android (And How to Fix It)",
             shortSummary = "Understand expired root CA certificates (DST Root CA X3), TLS 1.0/1.1 deprecation, Google Play Services cutoffs, and how HoloMarket bypasses them."
         ),
         GuideSummary(
             path = ROUTE_HOW_TO_INSTALL,
+            topic = "HoloMarket",
             title = "How to Install Apps on an Old Android Phone Without Google Play Store",
             shortSummary = "Step-by-step sideloading instructions for Android 1.5 Cupcake through 4.4 KitKat, plus answers to common legacy Android FAQ questions."
         ),
@@ -78,6 +82,7 @@ internal object HoloMarketGuideInfo {
 
 internal data class GuideSummary(
     val path: String,
+    val topic: String,
     val title: String,
     val shortSummary: String,
 )
@@ -88,6 +93,7 @@ internal fun injectHoloMarketSeoHead(
     canonicalUrl: String,
     ogType: String = "article",
     imageUrl: String = HoloMarketGuideInfo.OG_IMAGE_URL,
+    siteName: String = "HoloMarket \u2014 Legacy Android App Store",
     jsonLdId: String? = null,
     jsonLdContent: String? = null,
 ) {
@@ -127,7 +133,7 @@ internal fun injectHoloMarketSeoHead(
         })
     }
 
-    injectProp("og:site_name", "HoloMarket \u2014 Legacy Android App Store")
+    injectProp("og:site_name", siteName)
     injectProp("og:title", title)
     injectProp("og:description", description)
     injectProp("og:type", ogType)
@@ -238,8 +244,8 @@ internal fun HoloMarketGuideShell(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Link(
-                                text = "\u2190 HoloMarket legacy Android app store",
-                                path = "/holomarket",
+                                text = "\u2190 Official Neotica Guides",
+                                path = HoloMarketGuideInfo.ROUTE_GUIDES_INDEX,
                                 modifier = Modifier
                                     .fontSize(1.05.cssRem)
                                     .color(RetroColor.skyBlue)
@@ -249,9 +255,13 @@ internal fun HoloMarketGuideShell(
                                 text = "/",
                                 modifier = Modifier.fontSize(1.05.cssRem).color(RetroColor.steelBlue)
                             )
-                            SpanText(
-                                text = "Guides",
-                                modifier = Modifier.fontSize(1.05.cssRem).color(RetroColor.cream)
+                            Link(
+                                text = "HoloMarket",
+                                path = "/holomarket",
+                                modifier = Modifier
+                                    .fontSize(1.05.cssRem)
+                                    .color(RetroColor.cream)
+                                    .textDecorationLine(TextDecorationLine.None)
                             )
                         }
                     }
@@ -457,6 +467,11 @@ private fun GuideDownloadCtaCard(currentPath: String) {
                     modifier = Modifier.fontSize(1.cssRem).color(RetroColor.skyBlue)
                 )
                 Link(
+                    text = "Read devlogs & opinions on Neotica Forum",
+                    path = "/forum",
+                    modifier = Modifier.fontSize(1.cssRem).color(RetroColor.babyBlue)
+                )
+                Link(
                     text = "Inspect HoloMarket source code on GitHub",
                     path = HoloMarketGuideInfo.GITHUB_URL,
                     modifier = Modifier.fontSize(1.cssRem).color(RetroColor.skyBlue)
@@ -476,7 +491,7 @@ private fun RelatedGuidesSection(currentPath: String) {
     val others = HoloMarketGuideInfo.allGuides.filterNot { it.path == currentPath }
     Section(attrs = Modifier.fillMaxWidth().toAttrs()) {
         Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
-            GuideH2("More HoloMarket Legacy Android Guides")
+            GuideH2("More Official Neotica Guides")
             others.forEach { guide ->
                 Box(
                     modifier = Modifier

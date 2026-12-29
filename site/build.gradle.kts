@@ -1,4 +1,5 @@
 import com.varabyte.kobweb.gradle.application.util.configAsKobwebApplication
+import com.varabyte.kobwebx.gradle.markdown.MarkdownEntry
 import kotlinx.html.link
 import kotlinx.html.meta
 
@@ -34,6 +35,82 @@ kobweb {
                 )
                 meta(name = "twitter:card", content = "summary_large_image")
             }
+        }
+    }
+
+    markdown {
+        process.set { markdownEntries ->
+            val forumPosts = markdownEntries
+                .filter { it.route.startsWith("/forum/") }
+                .sortedWith(
+                    compareByDescending<MarkdownEntry> {
+                        it.frontMatter["sticky"]?.singleOrNull()?.equals("true", ignoreCase = true) == true
+                    }.thenByDescending {
+                        it.frontMatter["date"]?.singleOrNull().orEmpty()
+                    }.thenBy { it.route }
+                )
+
+            fun String.ktEscape(): String =
+                replace("\\", "\\\\")
+                    .replace("\"", "\\\"")
+                    .replace("\$", "\\\$")
+                    .replace("\r", "")
+                    .replace("\n", "\\n")
+
+            fun String.jsonEscape(): String =
+                replace("\\", "\\\\")
+                    .replace("\"", "\\\"")
+                    .replace("\r", "")
+                    .replace("\n", "\\n")
+
+            generateKotlin("id/neotica/neotica/pages/forum/GeneratedForumIndex.kt", buildString {
+                appendLine("package id.neotica.neotica.pages.forum")
+                appendLine()
+                appendLine("val GENERATED_FORUM_POSTS: List<ForumPostMeta> = listOf(")
+                forumPosts.forEach { entry ->
+                    val fm = entry.frontMatter
+                    val title = fm["title"]?.singleOrNull() ?: entry.route.substringAfterLast("/")
+                    val summary = fm["summary"]?.singleOrNull().orEmpty()
+                    val topic = fm["topic"]?.singleOrNull() ?: "Ecosystem"
+                    val tags = fm["tags"].orEmpty()
+                        .flatMap { it.split(",") }
+                        .map { it.trim() }
+                        .filter { it.isNotEmpty() }
+                    val prefix = fm["prefix"]?.singleOrNull() ?: "Discussion"
+                    val author = fm["author"]?.singleOrNull() ?: "Martin"
+                    val role = fm["role"]?.singleOrNull() ?: "Neotica Maintainer"
+                    val date = fm["date"]?.singleOrNull() ?: "2026-12-29"
+                    val sticky = fm["sticky"]?.singleOrNull()?.equals("true", ignoreCase = true) == true
+                    val tagsLiteral = tags.joinToString(", ") { "\"${it.ktEscape()}\"" }
+
+                    appendLine("    ForumPostMeta(")
+                    appendLine("        route = \"${entry.route.ktEscape()}\",")
+                    appendLine("        title = \"${title.ktEscape()}\",")
+                    appendLine("        summary = \"${summary.ktEscape()}\",")
+                    appendLine("        topic = \"${topic.ktEscape()}\",")
+                    appendLine("        tags = listOf($tagsLiteral),")
+                    appendLine("        prefix = \"${prefix.ktEscape()}\",")
+                    appendLine("        author = \"${author.ktEscape()}\",")
+                    appendLine("        role = \"${role.ktEscape()}\",")
+                    appendLine("        date = \"${date.ktEscape()}\",")
+                    appendLine("        sticky = $sticky,")
+                    appendLine("    ),")
+                }
+                appendLine(")")
+            })
+
+            generatePublicResource("forum-posts.json", buildString {
+                appendLine("[")
+                forumPosts.forEachIndexed { idx, entry ->
+                    val fm = entry.frontMatter
+                    val date = fm["date"]?.singleOrNull() ?: "2026-12-29"
+                    val title = fm["title"]?.singleOrNull().orEmpty()
+                    val topic = fm["topic"]?.singleOrNull() ?: "Ecosystem"
+                    val comma = if (idx < forumPosts.lastIndex) "," else ""
+                    appendLine("  {\"route\":\"${entry.route.jsonEscape()}\",\"date\":\"${date.jsonEscape()}\",\"title\":\"${title.jsonEscape()}\",\"topic\":\"${topic.jsonEscape()}\"}$comma")
+                }
+                appendLine("]")
+            })
         }
     }
 }

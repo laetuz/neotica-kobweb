@@ -52,6 +52,7 @@ fun Modifier.retroStarfield(): Modifier = this
 fun isRetroRoute(path: String = window.location.pathname): Boolean {
     val normalized = path.removeSuffix("/").ifEmpty { "/" }
     return normalized == "/" || normalized.startsWith("/holomarket") ||
+            normalized.startsWith("/guides") ||
             normalized == "/contact" || normalized.startsWith("/orpheum") ||
             normalized == "/auth/reset-password" || normalized.startsWith("/minidroid") ||
             normalized.startsWith("/photobooth")

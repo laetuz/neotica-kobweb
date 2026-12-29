@@ -8,9 +8,11 @@ const STATIC_ENTRIES = [
   { path: "/holomarket", lastmod: "2026-12-29", changefreq: "weekly" },
   { path: "/holomarket/apps", lastmod: "2026-12-29", changefreq: "daily" },
   { path: "/holomarket/upload", lastmod: "2026-12-29", changefreq: "monthly" },
-  { path: "/holomarket/guides/best-app-stores-for-old-android", lastmod: "2026-12-29", changefreq: "monthly" },
-  { path: "/holomarket/guides/why-play-store-and-fdroid-fail-on-old-android", lastmod: "2026-12-29", changefreq: "monthly" },
-  { path: "/holomarket/guides/how-to-install-apps-without-play-store", lastmod: "2026-12-29", changefreq: "monthly" },
+  { path: "/guides", lastmod: "2026-12-29", changefreq: "weekly" },
+  { path: "/guides/best-app-stores-for-old-android", lastmod: "2026-12-29", changefreq: "monthly" },
+  { path: "/guides/why-play-store-and-fdroid-fail-on-old-android", lastmod: "2026-12-29", changefreq: "monthly" },
+  { path: "/guides/how-to-install-apps-without-play-store", lastmod: "2026-12-29", changefreq: "monthly" },
+  { path: "/forum", lastmod: "2026-12-29", changefreq: "weekly" },
   { path: "/minidroid", lastmod: "2026-12-06", changefreq: "monthly" },
   { path: "/ecosystem", lastmod: "2026-12-27", changefreq: "monthly" },
   { path: "/neoverse", lastmod: "2026-12-27", changefreq: "monthly" },
@@ -18,6 +20,14 @@ const STATIC_ENTRIES = [
   { path: "/neoverse/privacy-policy", lastmod: "2026-12-10", changefreq: "yearly" },
   { path: "/contact", lastmod: "2026-12-27", changefreq: "yearly" },
   { path: "/archive/2025", lastmod: "2025-12-31", changefreq: "yearly" },
+];
+
+const FALLBACK_FORUM_ENTRIES = [
+  { route: "/forum/welcome-to-neotica-forum", date: "2026-12-29" },
+  { route: "/forum/why-we-targeted-android-1-5-for-holomarket", date: "2026-12-29" },
+  { route: "/forum/old-android-phones-are-not-ewaste", date: "2026-12-28" },
+  { route: "/forum/building-neoverse-across-android-eras", date: "2026-12-27" },
+  { route: "/forum/why-minidroid-exists", date: "2026-12-26" },
 ];
 
 function escapeXml(value) {
@@ -45,6 +55,28 @@ function toIsoDate(raw) {
     return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
   }
   return null;
+}
+
+async function fetchForumPosts(context) {
+  try {
+    if (context?.env?.ASSETS && context?.request?.url) {
+      const res = await context.env.ASSETS.fetch(new URL("/forum-posts.json", context.request.url));
+      if (res.ok) {
+        const list = await res.json();
+        if (Array.isArray(list) && list.length > 0) {
+          return list
+            .filter((item) => typeof item?.route === "string" && item.route.startsWith("/forum/"))
+            .map((item) => ({
+              route: item.route.trim(),
+              date: toIsoDate(item.date) || "2026-12-29",
+            }));
+        }
+      }
+    }
+  } catch {
+    // Fall back to known forum entries if asset fetch is unavailable
+  }
+  return FALLBACK_FORUM_ENTRIES;
 }
 
 async function fetchFeedApps() {
@@ -82,13 +114,20 @@ async function fetchFeedApps() {
   return apps;
 }
 
-export async function onRequestGet() {
-  const dynamicApps = await fetchFeedApps();
+export async function onRequestGet(context) {
+  const [forumPosts, dynamicApps] = await Promise.all([
+    fetchForumPosts(context),
+    fetchFeedApps(),
+  ]);
 
   const urls = [
     ...STATIC_ENTRIES.map(
       ({ path, lastmod, changefreq }) =>
         `  <url>\n    <loc>${escapeXml(SITE_ORIGIN + path)}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n    <changefreq>${escapeXml(changefreq)}</changefreq>\n  </url>`
+    ),
+    ...forumPosts.map(
+      ({ route, date }) =>
+        `  <url>\n    <loc>${escapeXml(SITE_ORIGIN + route)}</loc>\n    <lastmod>${escapeXml(date)}</lastmod>\n    <changefreq>monthly</changefreq>\n  </url>`
     ),
     ...dynamicApps.map(
       ({ pkg, lastmod }) =>

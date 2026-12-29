@@ -21,18 +21,53 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://neotica.id/holomarket/guides/best-app-stores-for-old-android</loc>
+    <loc>https://neotica.id/guides</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/guides/best-app-stores-for-old-android</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://neotica.id/holomarket/guides/why-play-store-and-fdroid-fail-on-old-android</loc>
+    <loc>https://neotica.id/guides/why-play-store-and-fdroid-fail-on-old-android</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>
-    <loc>https://neotica.id/holomarket/guides/how-to-install-apps-without-play-store</loc>
+    <loc>https://neotica.id/guides/how-to-install-apps-without-play-store</loc>
     <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/forum</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/forum/welcome-to-neotica-forum</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/forum/why-we-targeted-android-1-5-for-holomarket</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/forum/old-android-phones-are-not-ewaste</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/forum/building-neoverse-across-android-eras</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://neotica.id/forum/why-minidroid-exists</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
   </url>
   <url>

@@ -40,8 +40,8 @@ import id.neotica.neotica.components.retro.RainbowDivider
 import id.neotica.neotica.components.retro.RetroColor
 import id.neotica.neotica.components.retro.retroStarfield
 import id.neotica.neotica.components.retro.retroBevel
-import id.neotica.neotica.pages.holomarket.guides.HoloMarketGuideInfo
-import id.neotica.neotica.pages.holomarket.guides.injectHoloMarketSeoHead
+import id.neotica.neotica.pages.guides.HoloMarketGuideInfo
+import id.neotica.neotica.pages.guides.injectHoloMarketSeoHead
 import id.neotica.neotica.utils.Constants
 import id.neotica.neotica.utils.trackAiDownload
 import id.neotica.neotica.utils.trackAiPageView
@@ -775,6 +775,22 @@ private fun GuidesSection() {
                         }
                     }
                 }
+            }
+
+            Column(
+                modifier = Modifier.fillMaxWidth().gap(0.45.cssRem),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Link(
+                    text = "\u2726  Browse all Official Neotica Guides  \u2726",
+                    path = HoloMarketGuideInfo.ROUTE_GUIDES_INDEX,
+                    modifier = Modifier.fontSize(0.95.cssRem).color(RetroColor.skyBlue)
+                )
+                Link(
+                    text = "\u2726  Read Devlogs & Opinions on Neotica Forum  \u2726",
+                    path = "/forum",
+                    modifier = Modifier.fontSize(0.95.cssRem).color(RetroColor.babyBlue)
+                )
             }
         }
     }
