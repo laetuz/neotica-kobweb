@@ -40,7 +40,11 @@ import id.neotica.neotica.components.retro.RainbowDivider
 import id.neotica.neotica.components.retro.RetroColor
 import id.neotica.neotica.components.retro.retroStarfield
 import id.neotica.neotica.components.retro.retroBevel
+import id.neotica.neotica.pages.holomarket.guides.HoloMarketGuideInfo
+import id.neotica.neotica.pages.holomarket.guides.injectHoloMarketSeoHead
 import id.neotica.neotica.utils.Constants
+import id.neotica.neotica.utils.trackAiDownload
+import id.neotica.neotica.utils.trackAiPageView
 import kotlinx.browser.window
 import kotlinx.coroutines.await
 import kotlinx.coroutines.delay
@@ -55,11 +59,50 @@ import org.jetbrains.compose.web.css.percent
 import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.css.textAlign
 import org.jetbrains.compose.web.css.width
+import org.jetbrains.compose.web.dom.Article
 import org.jetbrains.compose.web.dom.H1
 import org.jetbrains.compose.web.dom.H2
+import org.jetbrains.compose.web.dom.Main
+import org.jetbrains.compose.web.dom.P
+import org.jetbrains.compose.web.dom.Section
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 import kotlin.time.Duration.Companion.milliseconds
+
+private const val HOLOMARKET_SEO_TITLE = "HoloMarket \u2014 Legacy Android App Store (Android 1.5\u20134.4+) | Neotica"
+private const val HOLOMARKET_SEO_DESC = "HoloMarket legacy Android app store by Neotica is a free, open-source app store for Android 1.5 Cupcake (minSdkVersion 3) through Android 4.4 KitKat and newer, with zero Google Play Services or modern TLS required."
+
+private val HOLOMARKET_JSON_LD = """
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "HoloMarket",
+  "alternateName": "HoloMarket Legacy Android App Store",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Android 1.5 and up (API 3+)",
+  "url": "https://neotica.id/holomarket",
+  "downloadUrl": "${HoloMarketGuideInfo.LATEST_APK_URL}",
+  "image": "https://neotica.id/projects/holomarket/icon.png",
+  "screenshot": "https://neotica.id/projects/holomarket/ss-holomarket-1.png",
+  "softwareVersion": "${HoloMarketGuideInfo.LATEST_VERSION}",
+  "fileSize": "${HoloMarketGuideInfo.LATEST_APK_SIZE_SCHEMA}",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "HoloMarket is an open-source legacy Android app store supporting Android 1.5 Cupcake (minSdkVersion 3) and newer without requiring Google Play Services or modern TLS 1.2/1.3 root certificates.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Neotica",
+    "url": "https://neotica.id"
+  },
+  "sameAs": [
+    "${HoloMarketGuideInfo.GITHUB_URL}"
+  ]
+}
+""".trimIndent()
 
 @Serializable
 private data class HoloMarketLatest(
@@ -84,15 +127,15 @@ val FeatureCardStyle = CssStyle.base {
 
 @InitRoute
 fun initHoloMarketLanding(ctx: InitRouteContext) {
-    ctx.data.add(NeoLayoutData("HoloMarket \u2014 Official Android App Store for Legacy Devices | Neotica"))
+    ctx.data.add(NeoLayoutData(HOLOMARKET_SEO_TITLE))
 }
 
 @Page(routeOverride = "/holomarket")
 @Layout(".components.layouts.NeoPageLayout")
 @Composable
 fun HoloMarketLandingPage() {
-    var latestVersion by remember { mutableStateOf("") }
-    var downloadUrl by remember { mutableStateOf("") }
+    var latestVersion by remember { mutableStateOf("v${HoloMarketGuideInfo.LATEST_VERSION}") }
+    var downloadUrl by remember { mutableStateOf(HoloMarketGuideInfo.LATEST_APK_URL) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var fetchAttempt by remember { mutableStateOf(0) }
 
@@ -108,149 +151,72 @@ fun HoloMarketLandingPage() {
             } else if (response.status.toInt() == 429) {
                 val retryAfterSeconds = response.headers.get("Retry-After")?.toIntOrNull() ?: 60
                 errorMessage = "Sorry, try again in $retryAfterSeconds seconds"
-            } else {
-                errorMessage = "Sorry, try again in 60 seconds"
             }
         } catch (e: Throwable) {
             console.error("Failed to fetch latest release: ${e.message}", e)
-            errorMessage = "Sorry, try again in 60 seconds"
         }
     }
 
     LaunchedEffect(Unit) {
-        val head = window.document.head ?: return@LaunchedEffect
-        val seoTitle = "HoloMarket \u2014 Official Android App Store for Legacy Devices | Neotica"
-        val seoDescription = "HoloMarket is Neotica's free, open-source Android app store for legacy and modern devices (Android 1.5+). Browse and download curated Android APKs."
-
-        val existingDesc = head.querySelector("meta[name='description']")
-        if (existingDesc != null) {
-            existingDesc.setAttribute("content", seoDescription)
-        } else {
-            head.appendChild(window.document.createElement("meta").apply {
-                setAttribute("name", "description")
-                setAttribute("content", seoDescription)
-            })
-        }
-
-        val existing = head.querySelectorAll("meta[property^='og:']")
-        for (i in 0 until existing.length) {
-            existing.item(i)?.let { head.removeChild(it) }
-        }
-
-        fun injectMeta(property: String, content: String) {
-            val el = window.document.createElement("meta").apply {
-                setAttribute("property", property)
-                setAttribute("content", content)
-            }
-            head.appendChild(el)
-        }
-        injectMeta("og:title", seoTitle)
-        injectMeta("og:description", seoDescription)
-        injectMeta("og:type", "website")
-        injectMeta("og:url", "https://neotica.id/holomarket")
-        injectMeta("og:image", "https://neotica.id/projects/holomarket/ss-holomarket-1.png")
-
-        val existingCanonical = head.querySelector("link[rel='canonical']")
-        existingCanonical?.let { head.removeChild(it) }
-        head.appendChild(
-            window.document.createElement("link").apply {
-                setAttribute("rel", "canonical")
-                setAttribute("href", "https://neotica.id/holomarket")
-            }
+        injectHoloMarketSeoHead(
+            title = HOLOMARKET_SEO_TITLE,
+            description = HOLOMARKET_SEO_DESC,
+            canonicalUrl = "https://neotica.id/holomarket",
+            ogType = "website",
+            imageUrl = HoloMarketGuideInfo.OG_IMAGE_URL,
+            jsonLdId = "holomarket-jsonld",
+            jsonLdContent = HOLOMARKET_JSON_LD,
         )
-
-        head.querySelector("script#holomarket-jsonld")?.let { head.removeChild(it) }
-        head.appendChild(
-            window.document.createElement("script").apply {
-                setAttribute("type", "application/ld+json")
-                setAttribute("id", "holomarket-jsonld")
-                textContent = """
-                    {
-                      "@context": "https://schema.org",
-                      "@type": "SoftwareApplication",
-                      "name": "HoloMarket",
-                      "alternateName": "HoloMarket by Neotica",
-                      "url": "https://neotica.id/holomarket",
-                      "image": "https://neotica.id/projects/holomarket/icon.png",
-                      "screenshot": "https://neotica.id/projects/holomarket/ss-holomarket-1.png",
-                      "applicationCategory": "UtilitiesApplication",
-                      "operatingSystem": "Android 1.5+",
-                      "description": "HoloMarket is Neotica's free, open-source Android app store for legacy and modern devices (Android 1.5+). Browse and download curated Android APKs.",
-                      "offers": {
-                        "@type": "Offer",
-                        "price": "0",
-                        "priceCurrency": "USD"
-                      },
-                      "author": {
-                        "@type": "Organization",
-                        "name": "Neotica",
-                        "url": "https://neotica.id"
-                      },
-                      "sameAs": [
-                        "https://github.com/neotica/HoloMarket"
-                      ]
-                    }
-                """.trimIndent()
-            }
-        )
+        trackAiPageView("/holomarket")
     }
 
-    Column(
-        modifier = Modifier
+    Main(
+        attrs = Modifier
             .retroStarfield()
             .fillMaxSize()
             .padding(leftRight = 2.cssRem, topBottom = 1.cssRem)
             .overflow(Overflow.Auto)
-            .gap(1.5.cssRem)
-            .fontFamily("VT323", "monospace"),
-        horizontalAlignment = Alignment.CenterHorizontally
+            .fontFamily("VT323", "monospace")
+            .toAttrs()
     ) {
-        ErrorBanner(
-            message = errorMessage,
-            onDismiss = { errorMessage = null },
-            onRetry = { fetchAttempt++ }
-        )
-
-        HeroSection()
-
-        RainbowDivider()
-
-        if (latestVersion.isNotBlank() && downloadUrl.isNotBlank()) {
-            DownloadSection(latestVersion, downloadUrl)
-        } else if (errorMessage == null) {
-            Box(
-                modifier = Modifier
-                    .padding(bottom = 2.cssRem)
-                    .fillMaxWidth()
-                    .maxWidth(700.px)
+        Article(attrs = Modifier.fillMaxWidth().toAttrs()) {
+            Column(
+                modifier = Modifier.fillMaxWidth().gap(1.5.cssRem),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                SpanText(
-                    text = "Checking for the latest version...",
-                    modifier = Modifier
-                        .fontSize(0.9.cssRem)
-                        .color(RetroColor.skyBlue)
-                        .textAlign(TextAlign.Center)
-                        .fillMaxWidth()
+                ErrorBanner(
+                    message = errorMessage,
+                    onDismiss = { errorMessage = null },
+                    onRetry = { fetchAttempt++ }
                 )
+
+                HeroSection()
+
+                RainbowDivider()
+
+                DownloadSection(latestVersion, downloadUrl)
+
+                RainbowDivider()
+
+                ScreenshotsSection()
+
+                RainbowDivider()
+
+                DescriptionSection()
+
+                RainbowDivider()
+
+                FeatureSection()
+
+                RainbowDivider()
+
+                RequirementsSection()
+
+                RainbowDivider()
+
+                GuidesSection()
             }
         }
-
-        RainbowDivider()
-
-        ScreenshotsSection()
-
-        RainbowDivider()
-
-        DescriptionSection()
-
-        RainbowDivider()
-
-        FeatureSection()
-
-        RainbowDivider()
-
-        RequirementsSection()
-
     }
 }
 
@@ -358,82 +324,115 @@ private fun HeroSection() {
         }
 
         SpanText(
-            text = "Discover great apps for your Android device",
+            text = "HoloMarket legacy Android app store for Android 1.5\u20134.4+",
             modifier = Modifier
                 .fontSize(1.2.cssRem)
                 .color(RetroColor.cream)
                 .textAlign(TextAlign.Center)
         )
 
-        NeoText(
-            text = "A marketplace featuring a curated collection of applications, games, and tools. Lightweight, fast, and built for every Android phone and tablet; brought to you by Neotica.",
-            modifier = Modifier
+        P(
+            attrs = Modifier
+                .margin(top = 0.5.cssRem, right = 0.cssRem, bottom = 0.cssRem, left = 0.cssRem)
                 .fontSize(0.95.cssRem)
+                .color(NeoColor.white)
                 .textAlign(TextAlign.Center)
                 .lineHeight(1.6)
-                .maxWidth(600.px)
-                .margin(top = 0.5.cssRem)
-        )
+                .maxWidth(620.px)
+                .toAttrs()
+        ) {
+            Text("HoloMarket is Neotica's free, open-source legacy Android app store supporting Android 1.5 Cupcake (minSdkVersion 3) through modern Android in a ${HoloMarketGuideInfo.LATEST_APK_SIZE} APK\u2014with zero Google Play Services or modern TLS 1.2/1.3 certificates required.")
+        }
     }
 }
 
 @Composable
 private fun DescriptionSection() {
-    Column(
-        modifier = Modifier.fillMaxWidth().gap(1.cssRem).maxWidth(700.px),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        SectionHeading("Introducing HoloMarket", accent = RetroColor.skyBlue)
+    Section(attrs = Modifier.fillMaxWidth().maxWidth(700.px).toAttrs()) {
+        Column(
+            modifier = Modifier.fillMaxWidth().gap(1.cssRem),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            SectionHeading("Introducing HoloMarket", accent = RetroColor.skyBlue)
 
-        NeoText(
-            text = "There are millions of Android devices out there, and every one of them deserves access to great software. Neotica presents to you HoloMarket. It is a brand new app store that brings you a hand-picked selection of the finest applications the Android ecosystem has to offer.",
-            modifier = Modifier.fontSize(0.95.cssRem).lineHeight(1.7).textAlign(TextAlign.Center)
-        )
+            P(
+                attrs = Modifier
+                    .margin(0.px)
+                    .fontSize(0.95.cssRem)
+                    .color(NeoColor.white)
+                    .lineHeight(1.7)
+                    .textAlign(TextAlign.Center)
+                    .toAttrs()
+            ) {
+                Text("HoloMarket is an open-source legacy Android app store built by Neotica to keep vintage Android phones and tablets usable after official store shutdowns. HoloMarket runs natively on Android 1.5 Cupcake (minSdkVersion 3) through Android 4.4 KitKat and newer, using a legacy-compatible HTTP/JSON transport with zero Google Play Services dependency.")
+            }
 
-        NeoText(
-            text = "Whether you are rocking the latest Android 4.0 Ice Cream Sandwich handset or holding onto your 1.5 Cupcake device, HoloMarket is designed to work seamlessly across the board. With a decluttered minimalist Holo UI, easy to navigate, and ready to download. Just that simple.",
-            modifier = Modifier.fontSize(0.95.cssRem).lineHeight(1.7).textAlign(TextAlign.Center)
-        )
+            P(
+                attrs = Modifier
+                    .margin(0.px)
+                    .fontSize(0.95.cssRem)
+                    .color(NeoColor.white)
+                    .lineHeight(1.7)
+                    .textAlign(TextAlign.Center)
+                    .toAttrs()
+            ) {
+                Text("Whether you are using an Android 4.0 Ice Cream Sandwich handset, Android 2.3 Gingerbread phone, or an original Android 1.5 Cupcake device, HoloMarket brings a curated catalog of tested applications, games, and tools in a decluttered Holo UI.")
+            }
+        }
     }
 }
 
 @Composable
 private fun FeatureSection() {
-    Column(
-        modifier = Modifier.fillMaxWidth().gap(1.cssRem).maxWidth(700.px),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        SectionHeading("Features", accent = RetroColor.babyBlue)
+    Section(attrs = Modifier.fillMaxWidth().maxWidth(700.px).toAttrs()) {
+        Column(
+            modifier = Modifier.fillMaxWidth().gap(1.cssRem),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            SectionHeading("Features", accent = RetroColor.babyBlue)
 
-        Column(modifier = Modifier.fillMaxWidth().gap(1.cssRem)) {
-            FeatureCard(
-                "OVER 1000+ Applications!!",
-                "We manage a lot of legacy applications in our ecosystem! We have more than 1000s of applications within our database, more than 100 are personally tested and used by our CEO to pass our quality checking. We will add review systems in the future to include You as our quality tester as well."
-            )
-            FeatureCard(
-                "Browse by Category",
-                "Explore apps sorted into APPLICATION, GAME, and SIMULATOR categories with paginated feeds. Find exactly what you need without endless scrolling."
-            )
-            FeatureCard(
-                "Featured Carousel",
-                "A showcase of highlighted apps on the home screen. Discover great software you might have otherwise missed."
-            )
-            FeatureCard(
-                "Search",
-                "Find apps by keyword across the entire catalog. Fast client-side filtering with server-side pagination for larger result sets."
-            )
-            FeatureCard(
-                "App Detail & Version History",
-                "View full app descriptions, ratings (upcoming), and a complete version history with changelogs. Download any previous version you need."
-            )
-            FeatureCard(
-                "One-Tap Download & Install",
-                "APK downloads with a progress bar via DownloadTask. Auto-launches the system package installer when the download completes."
-            )
-            FeatureCard(
-                "Account & Sync",
-                "Register, log in, and persist your session with JWT tokens stored in SharedPreferences. Your username is fetched from the API and cached locally."
-            )
+            P(
+                attrs = Modifier
+                    .margin(0.px)
+                    .fontSize(0.95.cssRem)
+                    .color(RetroColor.beige)
+                    .lineHeight(1.6)
+                    .textAlign(TextAlign.Center)
+                    .toAttrs()
+            ) {
+                Text("HoloMarket legacy Android app store combines a curated catalog of over 1,000 applications with category feeds, keyword search, version history, and one-tap APK installation directly on vintage Android hardware.")
+            }
+
+            Column(modifier = Modifier.fillMaxWidth().gap(1.cssRem)) {
+                FeatureCard(
+                    "OVER 1000+ Applications!!",
+                    "We manage a lot of legacy applications in our ecosystem! We have more than 1000s of applications within our database, more than 100 are personally tested and used by our CEO to pass our quality checking. We will add review systems in the future to include You as our quality tester as well."
+                )
+                FeatureCard(
+                    "Browse by Category",
+                    "Explore apps sorted into APPLICATION, GAME, and SIMULATOR categories with paginated feeds. Find exactly what you need without endless scrolling."
+                )
+                FeatureCard(
+                    "Featured Carousel",
+                    "A showcase of highlighted apps on the home screen. Discover great software you might have otherwise missed."
+                )
+                FeatureCard(
+                    "Search",
+                    "Find apps by keyword across the entire catalog. Fast client-side filtering with server-side pagination for larger result sets."
+                )
+                FeatureCard(
+                    "App Detail & Version History",
+                    "View full app descriptions, ratings (upcoming), and a complete version history with changelogs. Download any previous version you need."
+                )
+                FeatureCard(
+                    "One-Tap Download & Install",
+                    "APK downloads with a progress bar via DownloadTask. Auto-launches the system package installer when the download completes."
+                )
+                FeatureCard(
+                    "Account & Sync",
+                    "Register, log in, and persist your session with JWT tokens stored in SharedPreferences. Your username is fetched from the API and cached locally."
+                )
+            }
         }
     }
 }
@@ -462,27 +461,42 @@ private fun FeatureCard(title: String, description: String) {
 
 @Composable
 private fun RequirementsSection() {
-    Column(
-        modifier = Modifier.fillMaxWidth().gap(1.cssRem).maxWidth(700.px),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        SectionHeading("Compatibility", accent = RetroColor.royalBlue)
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .backgroundColor(NeoColor.backgroundPrimaryTransparent)
-                .border(2.px, LineStyle.Solid, RetroColor.steelBlue.copy(alpha = 80))
-                .borderRadius(4.px)
-                .padding(1.2.cssRem)
-                .boxShadow(2.px, 2.px, color = Color.rgb(0, 0, 0).copy(alpha = 115))
+    Section(attrs = Modifier.fillMaxWidth().maxWidth(700.px).toAttrs()) {
+        Column(
+            modifier = Modifier.fillMaxWidth().gap(1.cssRem),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Column(modifier = Modifier.gap(0.5.cssRem).fillMaxWidth()) {
-                RequirementRow("Android Version", "1.5 (Cupcake) and up", 0)
-                RequirementRow("Minimum SDK", "3", 1)
-                RequirementRow("Target SDK", "21+", 2)
-                RequirementRow("Network", "HTTP connection (no TLS required)", 3)
-                RequirementRow("Storage", "Less than 5 MB for the app", 4)
+            SectionHeading("Compatibility", accent = RetroColor.royalBlue)
+
+            P(
+                attrs = Modifier
+                    .margin(0.px)
+                    .fontSize(0.95.cssRem)
+                    .color(RetroColor.beige)
+                    .lineHeight(1.6)
+                    .textAlign(TextAlign.Center)
+                    .toAttrs()
+            ) {
+                Text("HoloMarket targets minSdkVersion 3 (Android 1.5 Cupcake) and runs without Google Play Services or modern TLS 1.2/1.3 root certificates. HoloMarket v${HoloMarketGuideInfo.LATEST_VERSION} installs from a ${HoloMarketGuideInfo.LATEST_APK_SIZE} APK on both vintage and modern Android devices.")
+            }
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .backgroundColor(NeoColor.backgroundPrimaryTransparent)
+                    .border(2.px, LineStyle.Solid, RetroColor.steelBlue.copy(alpha = 80))
+                    .borderRadius(4.px)
+                    .padding(1.2.cssRem)
+                    .boxShadow(2.px, 2.px, color = Color.rgb(0, 0, 0).copy(alpha = 115))
+            ) {
+                Column(modifier = Modifier.gap(0.5.cssRem).fillMaxWidth()) {
+                    RequirementRow("Android Version", "1.5 (Cupcake) and up", 0)
+                    RequirementRow("Minimum SDK", "minSdkVersion 3 (API 3)", 1)
+                    RequirementRow("Target SDK", "21+", 2)
+                    RequirementRow("Google Play Services", "Not required", 3)
+                    RequirementRow("Network", "Legacy-compatible HTTP/JSON (no TLS 1.2/1.3 required)", 4)
+                    RequirementRow("APK Size", "${HoloMarketGuideInfo.LATEST_APK_SIZE} (v${HoloMarketGuideInfo.LATEST_VERSION})", 5)
+                }
             }
         }
     }
@@ -514,39 +528,41 @@ private fun RequirementRow(label: String, value: String, index: Int) {
 
 @Composable
 private fun ScreenshotsSection() {
-    Column(
-        modifier = Modifier.fillMaxWidth().gap(1.cssRem).maxWidth(700.px),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        SectionHeading("Screenshots", accent = RetroColor.steelBlue)
-
-        SpanText(
-            text = "HoloMarket running on Android 2.2 (GingerBread)",
-            modifier = Modifier.fontSize(0.8.cssRem).color(RetroColor.skyBlue)
-        )
-
-        Row(
+    Section(attrs = Modifier.fillMaxWidth().maxWidth(700.px).toAttrs()) {
+        Column(
             modifier = Modifier.fillMaxWidth().gap(1.cssRem),
-            horizontalArrangement = Arrangement.Center
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            listOf(
-                NeoResources.HOLOMARKET_SS_1,
-                NeoResources.HOLOMARKET_SS_2,
-                NeoResources.HOLOMARKET_SS_3,
-            ).forEachIndexed { index, url ->
-                Box(
-                    modifier = Modifier
-                        .width(200.px)
-                        .backgroundColor(NeoColor.backgroundPrimaryTransparent)
-                        .border(1.px, LineStyle.Solid, NeoColor.colorPrimary.copy(alpha = 25))
-                        .borderRadius(8.px)
-                        .overflow(Overflow.Hidden)
-                ) {
-                    Image(
-                        url,
-                        "HoloMarket Android app store screenshot ${index + 1}",
-                        Modifier.fillMaxSize()
-                    )
+            SectionHeading("Screenshots", accent = RetroColor.steelBlue)
+
+            SpanText(
+                text = "HoloMarket legacy Android app store running on Android 2.3 (Gingerbread)",
+                modifier = Modifier.fontSize(0.85.cssRem).color(RetroColor.skyBlue).textAlign(TextAlign.Center)
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth().gap(1.cssRem),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                listOf(
+                    NeoResources.HOLOMARKET_SS_1,
+                    NeoResources.HOLOMARKET_SS_2,
+                    NeoResources.HOLOMARKET_SS_3,
+                ).forEachIndexed { index, url ->
+                    Box(
+                        modifier = Modifier
+                            .width(200.px)
+                            .backgroundColor(NeoColor.backgroundPrimaryTransparent)
+                            .border(1.px, LineStyle.Solid, NeoColor.colorPrimary.copy(alpha = 25))
+                            .borderRadius(8.px)
+                            .overflow(Overflow.Hidden)
+                    ) {
+                        Image(
+                            url,
+                            "HoloMarket legacy Android app store screenshot ${index + 1}",
+                            Modifier.fillMaxSize()
+                        )
+                    }
                 }
             }
         }
@@ -555,146 +571,211 @@ private fun ScreenshotsSection() {
 
 @Composable
 private fun DownloadSection(tag: String, apkUrl: String) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .gap(1.cssRem)
-            .maxWidth(700.px),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        SectionHeading("Get HoloMarket", accent = RetroColor.skyBlue)
-
-        NeoText(
-            text = "Download the APK and sideload it onto your Android device. It is free, always will be.",
-            modifier = Modifier.fontSize(0.95.cssRem).textAlign(TextAlign.Center)
-        )
-
-        Box(
-            modifier = Modifier
-                .backgroundColor(RetroColor.babyBlue)
-                .border(2.px, LineStyle.Solid, RetroColor.navy)
-                .borderRadius(4.px)
-                .padding(leftRight = 2.cssRem, topBottom = 0.8.cssRem)
-                .margin(top = 0.5.cssRem)
-                .cursor(Cursor.Pointer)
-                .boxShadow(
-                    BoxShadow.of(0.px, 1.px, 0.px, 1.px, NeoColor.white.copy(alpha = 200), inset = true),
-                    BoxShadow.of(0.px, (-1).px, 0.px, 1.px, Color.rgb(0, 0, 0).copy(alpha = 120), inset = true),
-                    BoxShadow.of(3.px, 3.px, 0.px, 0.px, Color.rgb(0, 0, 0).copy(alpha = 127)),
-                )
-                .onClick { window.open(apkUrl, "_blank") }
-        ) {
-            SpanText(
-                text = "DOWNLOAD HOLOMARKET $tag",
-                modifier = Modifier
-                    .fontSize(1.3.cssRem)
-                    .fontWeight(FontWeight.Bold)
-                    .color(NeoColor.backgroundPrimary)
-            )
-        }
-
-        NeoText(
-            text = "$tag \u00B7 Requires Android 1.5+",
-            modifier = Modifier.fontSize(0.8.cssRem).color(NeoColor.white.copy(alpha = 153))
-        )
-
-        Link(
-            path = "/holomarket/apps",
-            modifier = Modifier
-                .retroBevel(RetroColor.steelBlue)
-                .padding(leftRight = 2.cssRem, topBottom = 0.6.cssRem)
-                .margin(top = 0.8.cssRem)
-                .cursor(Cursor.Pointer)
-        ) {
-            SpanText(
-                text = "\uD83D\uDCE6  Browse all apps",
-                modifier = Modifier
-                    .fontSize(1.1.cssRem)
-                    .fontWeight(FontWeight.Bold)
-                    .color(NeoColor.backgroundPrimary)
-                    .textDecorationLine(TextDecorationLine.None)
-            )
-        }
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .backgroundColor(NeoColor.backgroundPrimaryTransparent)
-                .border(1.px, LineStyle.Solid, NeoColor.colorPrimary.copy(alpha = 25))
-                .borderRadius(8.px)
-                .padding(1.cssRem)
-                .margin(top = 1.cssRem)
-        ) {
-            Column(modifier = Modifier.gap(0.3.cssRem)) {
-                NeoText(
-                    text = "Installation Instructions",
-                    modifier = Modifier.fontSize(0.9.cssRem).fontWeight(FontWeight.Bold)
-                )
-                NeoText(
-                    text = "1. Download the APK file above to your device.",
-                    modifier = Modifier.fontSize(0.85.cssRem)
-                )
-                NeoText(
-                    text = "2. Open Settings, go to Applications, and check 'Unknown sources'.",
-                    modifier = Modifier.fontSize(0.85.cssRem)
-                )
-                NeoText(
-                    text = "3. Open the downloaded APK and follow the on-screen prompts to install.",
-                    modifier = Modifier.fontSize(0.85.cssRem)
-                )
-                NeoText(
-                    text = "4. Launch HoloMarket and start exploring.",
-                    modifier = Modifier.fontSize(0.85.cssRem)
-                )
-            }
-        }
-
+    Section(attrs = Modifier.fillMaxWidth().maxWidth(700.px).toAttrs()) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .margin(top = 0.5.cssRem)
-                .gap(0.6.cssRem),
+                .gap(1.cssRem),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Span(
-                attrs = {
-                    style {
-                        fontSize(0.8.cssRem)
-                        color(NeoColor.white)
-                        textAlign("center")
-                        width(100.percent)
-                    }
-                }
+            SectionHeading("Get HoloMarket", accent = RetroColor.skyBlue)
+
+            P(
+                attrs = Modifier
+                    .margin(0.px)
+                    .fontSize(0.95.cssRem)
+                    .color(NeoColor.white)
+                    .textAlign(TextAlign.Center)
+                    .lineHeight(1.6)
+                    .toAttrs()
             ) {
-                Text("HoloMarket is open source. Source code available on ")
-                Link(
-                    text = "GitHub.",
-                    path = "https://github.com/neotica/HoloMarket",
-                    modifier = Modifier
-                        .fontSize(0.8.cssRem)
-                        .color(RetroColor.skyBlue)
-                )
+                Text("Download the HoloMarket legacy Android app store APK ($tag, ${HoloMarketGuideInfo.LATEST_APK_SIZE}) and sideload it onto any Android 1.5 Cupcake through 4.4 KitKat or newer device. HoloMarket is free and open source.")
             }
 
             Link(
-                text = "\u2726  Submit an app for review  \u2726",
-                path = "/holomarket/upload",
+                path = apkUrl,
                 modifier = Modifier
-                    .fontSize(0.85.cssRem)
-                    .color(RetroColor.babyBlue)
-                    .textAlign(TextAlign.Center)
-                    .fillMaxWidth()
+                    .backgroundColor(RetroColor.babyBlue)
+                    .border(2.px, LineStyle.Solid, RetroColor.navy)
+                    .borderRadius(4.px)
+                    .padding(leftRight = 2.cssRem, topBottom = 0.8.cssRem)
+                    .margin(top = 0.5.cssRem)
+                    .cursor(Cursor.Pointer)
+                    .boxShadow(
+                        BoxShadow.of(0.px, 1.px, 0.px, 1.px, NeoColor.white.copy(alpha = 200), inset = true),
+                        BoxShadow.of(0.px, (-1).px, 0.px, 1.px, Color.rgb(0, 0, 0).copy(alpha = 120), inset = true),
+                        BoxShadow.of(3.px, 3.px, 0.px, 0.px, Color.rgb(0, 0, 0).copy(alpha = 127)),
+                    )
+                    .onClick { trackAiDownload(apkUrl, "/holomarket") }
+            ) {
+                SpanText(
+                    text = "DOWNLOAD HOLOMARKET $tag",
+                    modifier = Modifier
+                        .fontSize(1.3.cssRem)
+                        .fontWeight(FontWeight.Bold)
+                        .color(NeoColor.backgroundPrimary)
+                        .textDecorationLine(TextDecorationLine.None)
+                )
+            }
+
+            NeoText(
+                text = "$tag \u00B7 ${HoloMarketGuideInfo.LATEST_APK_SIZE} \u00B7 Requires Android 1.5+ (minSdkVersion 3)",
+                modifier = Modifier.fontSize(0.8.cssRem).color(NeoColor.white.copy(alpha = 153))
             )
 
             Link(
-                text = "\u2726  Join the Neotica Discord community  \u2726",
-                path = Constants.DISCORD_INVITE_URL,
+                path = "/holomarket/apps",
                 modifier = Modifier
-                    .fontSize(0.85.cssRem)
-                    .color(RetroColor.skyBlue)
-                    .textAlign(TextAlign.Center)
+                    .retroBevel(RetroColor.steelBlue)
+                    .padding(leftRight = 2.cssRem, topBottom = 0.6.cssRem)
+                    .margin(top = 0.8.cssRem)
+                    .cursor(Cursor.Pointer)
+            ) {
+                SpanText(
+                    text = "\uD83D\uDCE6  Browse all apps",
+                    modifier = Modifier
+                        .fontSize(1.1.cssRem)
+                        .fontWeight(FontWeight.Bold)
+                        .color(NeoColor.backgroundPrimary)
+                        .textDecorationLine(TextDecorationLine.None)
+                )
+            }
+
+            Box(
+                modifier = Modifier
                     .fillMaxWidth()
-            )
+                    .backgroundColor(NeoColor.backgroundPrimaryTransparent)
+                    .border(1.px, LineStyle.Solid, NeoColor.colorPrimary.copy(alpha = 25))
+                    .borderRadius(8.px)
+                    .padding(1.cssRem)
+                    .margin(top = 1.cssRem)
+            ) {
+                Column(modifier = Modifier.gap(0.3.cssRem)) {
+                    NeoText(
+                        text = "Installation Instructions",
+                        modifier = Modifier.fontSize(0.9.cssRem).fontWeight(FontWeight.Bold)
+                    )
+                    NeoText(
+                        text = "1. Download the APK file above to your device.",
+                        modifier = Modifier.fontSize(0.85.cssRem)
+                    )
+                    NeoText(
+                        text = "2. Open Settings, go to Applications (Android 1.5\u20132.3) or Security (Android 4.0+), and check 'Unknown sources'.",
+                        modifier = Modifier.fontSize(0.85.cssRem)
+                    )
+                    NeoText(
+                        text = "3. Open the downloaded APK and follow the on-screen prompts to install.",
+                        modifier = Modifier.fontSize(0.85.cssRem)
+                    )
+                    NeoText(
+                        text = "4. Launch HoloMarket and start exploring.",
+                        modifier = Modifier.fontSize(0.85.cssRem)
+                    )
+                    Link(
+                        text = "Read full step-by-step legacy Android installation guide \u2192",
+                        path = HoloMarketGuideInfo.ROUTE_HOW_TO_INSTALL,
+                        modifier = Modifier
+                            .margin(top = 0.35.cssRem)
+                            .fontSize(0.85.cssRem)
+                            .color(RetroColor.skyBlue)
+                    )
+                }
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .margin(top = 0.5.cssRem)
+                    .gap(0.6.cssRem),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Span(
+                    attrs = {
+                        style {
+                            fontSize(0.8.cssRem)
+                            color(NeoColor.white)
+                            textAlign("center")
+                            width(100.percent)
+                        }
+                    }
+                ) {
+                    Text("HoloMarket is open source. Source code available on ")
+                    Link(
+                        text = "GitHub.",
+                        path = HoloMarketGuideInfo.GITHUB_URL,
+                        modifier = Modifier
+                            .fontSize(0.8.cssRem)
+                            .color(RetroColor.skyBlue)
+                    )
+                }
+
+                Link(
+                    text = "\u2726  Submit an app for review  \u2726",
+                    path = "/holomarket/upload",
+                    modifier = Modifier
+                        .fontSize(0.85.cssRem)
+                        .color(RetroColor.babyBlue)
+                        .textAlign(TextAlign.Center)
+                        .fillMaxWidth()
+                )
+
+                Link(
+                    text = "\u2726  Join the Neotica Discord community  \u2726",
+                    path = Constants.DISCORD_INVITE_URL,
+                    modifier = Modifier
+                        .fontSize(0.85.cssRem)
+                        .color(RetroColor.skyBlue)
+                        .textAlign(TextAlign.Center)
+                        .fillMaxWidth()
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun GuidesSection() {
+    Section(attrs = Modifier.fillMaxWidth().maxWidth(700.px).toAttrs()) {
+        Column(
+            modifier = Modifier.fillMaxWidth().gap(1.cssRem),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            SectionHeading("Legacy Android Guides", accent = RetroColor.babyBlue)
+
+            P(
+                attrs = Modifier
+                    .margin(0.px)
+                    .fontSize(0.95.cssRem)
+                    .color(RetroColor.beige)
+                    .lineHeight(1.6)
+                    .textAlign(TextAlign.Center)
+                    .toAttrs()
+            ) {
+                Text("Explore HoloMarket's technical guides for restoring Android 1.5 Cupcake through Android 4.4 KitKat devices, comparing third-party legacy Android app stores, and sideloading APKs without Google Play Store.")
+            }
+
+            Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
+                HoloMarketGuideInfo.allGuides.forEach { guide ->
+                    Box(
+                        modifier = FeatureCardStyle.toModifier().fillMaxWidth()
+                    ) {
+                        Column(modifier = Modifier.fillMaxWidth().gap(0.35.cssRem)) {
+                            Link(
+                                text = guide.title,
+                                path = guide.path,
+                                modifier = Modifier
+                                    .fontSize(1.1.cssRem)
+                                    .fontWeight(FontWeight.Bold)
+                                    .color(RetroColor.babyBlue)
+                            )
+                            NeoText(
+                                text = guide.shortSummary,
+                                modifier = Modifier.fontSize(0.9.cssRem).lineHeight(1.55)
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
