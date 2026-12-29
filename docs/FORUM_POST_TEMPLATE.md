@@ -36,6 +36,8 @@ author: Martin
 role: Neotica Maintainer
 date: "2026-12-29"
 sticky: false
+image: /forum/your-cover-image.png
+show_cover: true
 ---
 
 Opening paragraph goes here. Avoid adding a top `# H1` heading in the body—the layout already renders `title` as the page `<h1>`.
@@ -47,12 +49,30 @@ Write standard Markdown:
 - Bullet lists and numbered lists
 - **Bold**, *italic*, and `inline code`
 - [Internal links](/holomarket) and external links
-- Tables, blockquotes (`>`), and fenced code blocks
+- Tables, blockquotes (`>`), fenced code blocks, and inline images:
+
+![Alt text describing the screenshot](/forum/your-inline-screenshot.png)
 ```
 
 ---
 
-## 3. Frontmatter Field Reference
+## 3. Adding Images to Forum Posts
+
+1. Upload your image (`.png`, `.jpg`, `.webp`) to:
+   ```text
+   site/src/jsMain/resources/public/forum/<your-image-name>.png
+   ```
+   *(Or reference any existing asset under `resources/public/`, such as `/projects/holomarket/ss-holomarket-1.png`.)*
+2. **Cover image & link preview (`image:` in frontmatter):**
+   - Sets the post's `og:image`, `twitter:image` (for Discord/WhatsApp previews), and `Article` JSON-LD `image`.
+   - Renders as a responsive cover banner at the top of the `#1` post body.
+   - Set `show_cover: false` if you want the image used *only* for link previews without showing a cover banner.
+3. **Inline images inside the body:**
+   Use standard Markdown `![Caption / alt text](/forum/your-image.png)`. Images are automatically styled with `max-width: 100%`, `height: auto`, subtle borders, and rounded corners so they never overflow on mobile.
+
+---
+
+## 4. Frontmatter Field Reference
 
 | Field | Required | Allowed / Recommended Values |
 | --- | --- | --- |
@@ -66,3 +86,5 @@ Write standard Markdown:
 | `role` | Optional | Defaults to `Neotica Maintainer` |
 | `date` | Recommended | ISO date in quotes: `"YYYY-MM-DD"` (controls sort order and `<lastmod>` in sitemap) |
 | `sticky` | Optional | `true` to pin under **Pinned Announcements**, otherwise `false` |
+| `image` | Optional | Cover banner + Discord/WhatsApp `og:image` path (e.g., `/forum/pic.png` or full `https://...`) |
+| `show_cover` | Optional | `true` (default) displays `image` as a banner in the post; `false` uses it for link previews only |

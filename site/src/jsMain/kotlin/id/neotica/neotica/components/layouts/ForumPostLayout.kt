@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.FontWeight
+import com.varabyte.kobweb.compose.css.ObjectFit
 import com.varabyte.kobweb.compose.css.Overflow
 import com.varabyte.kobweb.compose.css.TextAlign
 import com.varabyte.kobweb.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.core.PageContext
 import com.varabyte.kobweb.core.layout.Layout
+import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.components.navigation.UncoloredLinkVariant
 import com.varabyte.kobweb.silk.components.navigation.UndecoratedLinkVariant
@@ -200,6 +202,18 @@ val ForumMarkdownStyle = CssStyle {
                 property("border-top", "1px solid #2E376B")
             }
     }
+    cssRule("img") {
+        Modifier
+            .display(DisplayStyle.Block)
+            .borderRadius(4.px)
+            .border(1.px, LineStyle.Solid, ForumTheme.border)
+            .margin(top = 14.px, right = 0.px, bottom = 14.px, left = 0.px)
+            .styleModifier {
+                property("max-width", "100%")
+                property("height", "auto")
+                property("box-shadow", "0 2px 8px rgba(0, 0, 0, 0.35)")
+            }
+    }
 }
 
 private fun escapeJson(value: String): String =
@@ -207,6 +221,16 @@ private fun escapeJson(value: String): String =
         .replace("\"", "\\\"")
         .replace("\r", "")
         .replace("\n", " ")
+
+private fun resolveAbsoluteImageUrl(raw: String): String {
+    val trimmed = raw.trim()
+    return when {
+        trimmed.isEmpty() -> HoloMarketGuideInfo.OG_IMAGE_URL
+        trimmed.startsWith("http://") || trimmed.startsWith("https://") -> trimmed
+        trimmed.startsWith("/") -> "https://neotica.id$trimmed"
+        else -> "https://neotica.id/$trimmed"
+    }
+}
 
 @Layout
 @Composable
@@ -225,10 +249,13 @@ fun ForumPostLayout(ctx: PageContext, content: @Composable () -> Unit) {
     val role = fm?.get("role")?.singleOrNull() ?: "Neotica Maintainer"
     val dateIso = fm?.get("date")?.singleOrNull() ?: "2026-12-29"
     val sticky = fm?.get("sticky")?.singleOrNull()?.equals("true", ignoreCase = true) == true
+    val coverImage = fm?.get("image")?.singleOrNull()?.trim().orEmpty()
+    val showCover = !fm?.get("show_cover")?.singleOrNull().equals("false", ignoreCase = true)
 
     val seoTitle = "$title \u2014 Neotica Forum"
     val seoDescription = summary.ifBlank { "$title \u2014 posted in $topic on the Neotica Ecosystem Forum." }
     val canonicalUrl = "https://neotica.id$path"
+    val ogImageUrl = resolveAbsoluteImageUrl(coverImage)
 
     val articleJsonLd = """
         {
@@ -236,6 +263,7 @@ fun ForumPostLayout(ctx: PageContext, content: @Composable () -> Unit) {
           "@type": "Article",
           "headline": "${escapeJson(title)}",
           "description": "${escapeJson(seoDescription)}",
+          "image": "${escapeJson(ogImageUrl)}",
           "datePublished": "${escapeJson(dateIso)}",
           "dateModified": "${escapeJson(dateIso)}",
           "articleSection": "${escapeJson(topic)}",
@@ -258,6 +286,7 @@ fun ForumPostLayout(ctx: PageContext, content: @Composable () -> Unit) {
             description = seoDescription,
             canonicalUrl = canonicalUrl,
             ogType = "article",
+            imageUrl = ogImageUrl,
             siteName = "Neotica Forum",
             jsonLdId = "neotica-forum-article-jsonld",
             jsonLdContent = articleJsonLd,
@@ -443,6 +472,28 @@ fun ForumPostLayout(ctx: PageContext, content: @Composable () -> Unit) {
                                 .minWidth(0.px)
                                 .padding(top = 18.px, right = 22.px, bottom = 18.px, left = 22.px)
                         ) {
+                            if (coverImage.isNotBlank() && showCover) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .margin(bottom = 16.px)
+                                        .borderRadius(4.px)
+                                        .border(1.px, LineStyle.Solid, ForumTheme.border)
+                                        .overflow(Overflow.Hidden)
+                                        .styleModifier { property("box-shadow", "0 2px 8px rgba(0, 0, 0, 0.35)") }
+                                ) {
+                                    Image(
+                                        src = coverImage,
+                                        alt = title,
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .maxHeight(420.px)
+                                            .objectFit(ObjectFit.Cover)
+                                            .display(DisplayStyle.Block)
+                                    )
+                                }
+                            }
+
                             if (summary.isNotBlank()) {
                                 Box(
                                     modifier = Modifier
