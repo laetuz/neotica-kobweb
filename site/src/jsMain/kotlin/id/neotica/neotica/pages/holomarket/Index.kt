@@ -48,9 +48,7 @@ import id.neotica.neotica.utils.trackAiPageView
 import kotlinx.browser.window
 import kotlinx.coroutines.await
 import kotlinx.coroutines.delay
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonElement
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.color
 import org.jetbrains.compose.web.css.cssRem
@@ -69,8 +67,8 @@ import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 import kotlin.time.Duration.Companion.milliseconds
 
-private const val HOLOMARKET_SEO_TITLE = "HoloMarket \u2014 Legacy Android App Store (Android 1.5\u20134.4+) | Neotica"
-private const val HOLOMARKET_SEO_DESC = "HoloMarket legacy Android app store by Neotica is a free, open-source app store for Android 1.5 Cupcake (minSdkVersion 3) through Android 4.4 KitKat and newer, with zero Google Play Services or modern TLS required."
+private const val HOLOMARKET_SEO_TITLE = "HoloMarket \u2014 Legacy Android App Store (Android 1.5\u20134.4+)"
+private const val HOLOMARKET_SEO_DESC = "HoloMarket is a legacy Android app store for Android 1.5 Cupcake through Android 4.4 KitKat and newer, with zero Google Play Services or modern TLS required."
 
 private val HOLOMARKET_JSON_LD = """
 {
@@ -92,7 +90,7 @@ private val HOLOMARKET_JSON_LD = """
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "HoloMarket is an open-source legacy Android app store supporting Android 1.5 Cupcake (minSdkVersion 3) and newer without requiring Google Play Services or modern TLS 1.2/1.3 root certificates.",
+  "description": "HoloMarket is a legacy Android app store for Android 1.5 Cupcake through Android 4.4 KitKat and newer, with zero Google Play Services or modern TLS required.",
   "publisher": {
     "@type": "Organization",
     "name": "Neotica",
@@ -105,16 +103,6 @@ private val HOLOMARKET_JSON_LD = """
 """.trimIndent()
 
 @Serializable
-private data class HoloMarketLatest(
-    @SerialName("version_name") val versionName: String = "",
-    @SerialName("version_code") val versionCode: Int = 0,
-    @SerialName("file_url") val fileUrl: String = "",
-    @SerialName("changelog") val changelog: String = "",
-    @SerialName("min_sdk") val minSdk: Int = 0,
-    @SerialName("max_sdk") val maxSdk: Int = 0,
-    @SerialName("created_at") val createdAt: JsonElement? = null,
-)
-
 val FeatureCardStyle = CssStyle.base {
     Modifier
         .backgroundColor(NeoColor.backgroundPrimaryTransparent)
@@ -163,7 +151,8 @@ fun HoloMarketLandingPage() {
             description = HOLOMARKET_SEO_DESC,
             canonicalUrl = "https://neotica.id/holomarket",
             ogType = "website",
-            imageUrl = HoloMarketGuideInfo.OG_IMAGE_URL,
+            imageUrl = HoloMarketGuideInfo.LANDING_OG_IMAGE_URL,
+            imageAlt = HoloMarketGuideInfo.LANDING_OG_IMAGE_ALT,
             jsonLdId = "holomarket-jsonld",
             jsonLdContent = HOLOMARKET_JSON_LD,
         )
@@ -410,7 +399,7 @@ private fun FeatureSection() {
                 )
                 FeatureCard(
                     "Browse by Category",
-                    "Explore apps sorted into APPLICATION, GAME, and SIMULATOR categories with paginated feeds. Find exactly what you need without endless scrolling."
+                    "Explore apps sorted into Applications, Games, Tools, Personalization, Launchers, Live Wallpapers, Music & Audio, Communication, Productivity, and Browsers with paginated category feeds. Find exactly what you need without endless scrolling."
                 )
                 FeatureCard(
                     "Featured Carousel",

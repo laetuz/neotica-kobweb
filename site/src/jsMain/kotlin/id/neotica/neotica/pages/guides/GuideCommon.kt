@@ -51,7 +51,13 @@ internal object HoloMarketGuideInfo {
     const val LATEST_APK_SIZE_SCHEMA = "649KB"
     const val LATEST_APK_URL = "https://github.com/neotica/HoloMarket/releases/download/v1.6.1/HoloMarket-v1.6.1.apk"
     const val GITHUB_URL = "https://github.com/neotica/HoloMarket"
-    const val OG_IMAGE_URL = "https://neotica.id/projects/holomarket/ss-holomarket-1.png"
+    const val OG_IMAGE_URL = "https://neotica.id/projects/holomarket/og-catalog.png"
+    const val OG_IMAGE_WIDTH = "1200"
+    const val OG_IMAGE_HEIGHT = "630"
+    const val OG_IMAGE_ALT = "HoloMarket \u2014 Legacy Android App Store catalog"
+    const val LANDING_OG_IMAGE_URL = "https://neotica.id/projects/holomarket/og-holomarket.png"
+    const val LANDING_OG_IMAGE_ALT = "HoloMarket \u2014 The Legacy Android App Store for Android 1.5 to 4.4+"
+    const val EMBED_THEME_COLOR = "#5D6EE0"
 
     const val ROUTE_GUIDES_INDEX = "/guides"
     const val ROUTE_BEST_STORES = "/guides/best-app-stores-for-old-android"
@@ -93,6 +99,7 @@ internal fun injectHoloMarketSeoHead(
     canonicalUrl: String,
     ogType: String = "article",
     imageUrl: String = HoloMarketGuideInfo.OG_IMAGE_URL,
+    imageAlt: String = HoloMarketGuideInfo.OG_IMAGE_ALT,
     siteName: String = "HoloMarket \u2014 Legacy Android App Store",
     jsonLdId: String? = null,
     jsonLdContent: String? = null,
@@ -139,11 +146,22 @@ internal fun injectHoloMarketSeoHead(
     injectProp("og:type", ogType)
     injectProp("og:url", canonicalUrl)
     injectProp("og:image", imageUrl)
+    injectProp("og:image:width", HoloMarketGuideInfo.OG_IMAGE_WIDTH)
+    injectProp("og:image:height", HoloMarketGuideInfo.OG_IMAGE_HEIGHT)
+    injectProp("og:image:alt", imageAlt)
 
     injectName("twitter:card", "summary_large_image")
     injectName("twitter:title", title)
     injectName("twitter:description", description)
     injectName("twitter:image", imageUrl)
+    injectName("twitter:image:alt", imageAlt)
+
+    val existingTheme = head.querySelector("meta[name='theme-color']")
+    if (existingTheme != null) {
+        existingTheme.setAttribute("content", HoloMarketGuideInfo.EMBED_THEME_COLOR)
+    } else {
+        injectName("theme-color", HoloMarketGuideInfo.EMBED_THEME_COLOR)
+    }
 
     head.querySelector("link[rel='canonical']")?.let { head.removeChild(it) }
     head.appendChild(
