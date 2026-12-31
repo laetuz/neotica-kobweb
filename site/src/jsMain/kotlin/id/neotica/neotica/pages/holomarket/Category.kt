@@ -88,7 +88,7 @@ fun HoloMarketCategoryPage() {
             }
         """.trimIndent()
         injectHoloMarketSeoHead(
-            title = "${category.label} \u2014 HoloMarket Legacy Android App Store | Neotica",
+            title = "${category.label} \u2014 HoloMarket Legacy Android App Store",
             description = description,
             canonicalUrl = canonical,
             ogType = "website",

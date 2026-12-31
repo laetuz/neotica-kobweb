@@ -67,8 +67,8 @@ import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 import kotlin.time.Duration.Companion.milliseconds
 
-private const val HOLOMARKET_SEO_TITLE = "HoloMarket \u2014 Legacy Android App Store (Android 1.5\u20134.4+) | Neotica"
-private const val HOLOMARKET_SEO_DESC = "HoloMarket legacy Android app store by Neotica is a free, open-source app store for Android 1.5 Cupcake (minSdkVersion 3) through Android 4.4 KitKat and newer, with zero Google Play Services or modern TLS required."
+private const val HOLOMARKET_SEO_TITLE = "HoloMarket \u2014 Legacy Android App Store (Android 1.5\u20134.4+)"
+private const val HOLOMARKET_SEO_DESC = "HoloMarket is a legacy Android app store for Android 1.5 Cupcake through Android 4.4 KitKat and newer, with zero Google Play Services or modern TLS required."
 
 private val HOLOMARKET_JSON_LD = """
 {
@@ -90,7 +90,7 @@ private val HOLOMARKET_JSON_LD = """
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "HoloMarket is an open-source legacy Android app store supporting Android 1.5 Cupcake (minSdkVersion 3) and newer without requiring Google Play Services or modern TLS 1.2/1.3 root certificates.",
+  "description": "HoloMarket is a legacy Android app store for Android 1.5 Cupcake through Android 4.4 KitKat and newer, with zero Google Play Services or modern TLS required.",
   "publisher": {
     "@type": "Organization",
     "name": "Neotica",

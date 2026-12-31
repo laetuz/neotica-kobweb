@@ -67,7 +67,7 @@ private const val PROMO_DISMISSED_KEY = "neotica:holoMarketPromoDismissed"
 
 @InitRoute
 fun initAppsPage(ctx: InitRouteContext) {
-    ctx.data.add(NeoLayoutData("HoloMarket \u2014 Browse All Android Apps | Neotica"))
+    ctx.data.add(NeoLayoutData("HoloMarket \u2014 Browse All Android Apps"))
 }
 
 @Page
@@ -75,7 +75,7 @@ fun initAppsPage(ctx: InitRouteContext) {
 @Composable
 fun HoloMarketAppsPage() {
     LaunchedEffect(Unit) {
-        val description = "Browse the HoloMarket catalog of Android apps, games, and tools by category."
+        val description = "Browse the HoloMarket catalog of legacy Android apps and games by categories."
         val jsonLd = """
             {
               "@context": "https://schema.org",
@@ -114,7 +114,7 @@ fun HoloMarketAppsPage() {
             }
         """.trimIndent()
         injectHoloMarketSeoHead(
-            title = "HoloMarket \u2014 Browse All Android Apps | Neotica",
+            title = "HoloMarket \u2014 Browse All Android Apps",
             description = description,
             canonicalUrl = "https://neotica.id/holomarket/apps",
             ogType = "website",

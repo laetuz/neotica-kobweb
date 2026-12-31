@@ -95,7 +95,7 @@ export async function onRequestGet(context) {
   const { label, blurb } = info;
 
   const canonicalUrl = `${SITE_ORIGIN}/holomarket/category/${encodeURIComponent(slug)}`;
-  const pageTitle = `${label} \u2014 HoloMarket Legacy Android App Store | Neotica`;
+  const pageTitle = `${label} \u2014 HoloMarket Legacy Android App Store`;
   const description = `${blurb} Browse ${label.toLowerCase()} APKs for legacy Android on HoloMarket.`;
 
   const categoryJsonLd = {
