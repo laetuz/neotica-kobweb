@@ -34,6 +34,19 @@ data class PublicFeedResponse(
 )
 
 @Serializable
+data class HoloMarketLatest(
+    val title: String = "",
+    @SerialName("icon_url") val iconUrl: String? = null,
+    @SerialName("version_name") val versionName: String = "",
+    @SerialName("version_code") val versionCode: Int = 0,
+    @SerialName("file_url") val fileUrl: String = "",
+    @SerialName("changelog") val changelog: String = "",
+    @SerialName("min_sdk") val minSdk: Int = 0,
+    @SerialName("max_sdk") val maxSdk: Int = 0,
+    @SerialName("created_at") val createdAt: JsonElement? = null,
+)
+
+@Serializable
 data class PublicAppVersion(
     @SerialName("version_name") val versionName: String = "",
     @SerialName("version_code") val versionCode: Int = 0,

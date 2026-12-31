@@ -35,6 +35,7 @@ import id.neotica.neotica.utils.trackAiPageView
 import kotlin.math.roundToInt
 import kotlinx.browser.window
 import kotlinx.coroutines.await
+import org.jetbrains.compose.web.css.FlexWrap
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.css.px
@@ -162,11 +163,25 @@ private fun AppDetailContent(app: PublicAppDetail) {
         }
 
         Row(
-            modifier = Modifier.fillMaxWidth().gap(0.5.cssRem),
+            modifier = Modifier.fillMaxWidth().gap(0.5.cssRem).flexWrap(FlexWrap.Wrap),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (app.category.isNotBlank()) CategoryBadge(app.category)
-            app.categories.forEach { CategoryBadge(it) }
+            (listOf(app.category) + app.categories)
+                .map { it.trim().lowercase() }
+                .filter { it.isNotBlank() }
+                .distinct()
+                .forEach { slug ->
+                    if (HoloMarketCategories.bySlug(slug) != null) {
+                        Link(
+                            path = HoloMarketCategories.routeFor(slug),
+                            modifier = Modifier.textDecorationLine(TextDecorationLine.None)
+                        ) {
+                            CategoryTag(label = HoloMarketCategories.labelFor(slug))
+                        }
+                    } else {
+                        CategoryTag(label = HoloMarketCategories.labelFor(slug))
+                    }
+                }
         }
 
         RainbowDivider()
@@ -252,22 +267,6 @@ private fun AppDetailContent(app: PublicAppDetail) {
         SpanText(
             text = app.packageName,
             modifier = Modifier.fontSize(0.8.cssRem).color(NeoColor.white.copy(alpha = 120))
-        )
-    }
-}
-
-@Composable
-private fun CategoryBadge(label: String) {
-    Box(
-        modifier = Modifier
-            .backgroundColor(RetroColor.steelBlue.copy(alpha = 60))
-            .border(1.px, LineStyle.Solid, RetroColor.skyBlue.copy(alpha = 140))
-            .borderRadius(4.px)
-            .padding(leftRight = 0.6.cssRem, topBottom = 0.15.cssRem)
-    ) {
-        SpanText(
-            text = label.replaceFirstChar { it.uppercase() },
-            modifier = Modifier.fontSize(0.8.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.cream)
         )
     }
 }

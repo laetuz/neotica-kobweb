@@ -48,9 +48,7 @@ import id.neotica.neotica.utils.trackAiPageView
 import kotlinx.browser.window
 import kotlinx.coroutines.await
 import kotlinx.coroutines.delay
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.JsonElement
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.color
 import org.jetbrains.compose.web.css.cssRem
@@ -105,16 +103,6 @@ private val HOLOMARKET_JSON_LD = """
 """.trimIndent()
 
 @Serializable
-private data class HoloMarketLatest(
-    @SerialName("version_name") val versionName: String = "",
-    @SerialName("version_code") val versionCode: Int = 0,
-    @SerialName("file_url") val fileUrl: String = "",
-    @SerialName("changelog") val changelog: String = "",
-    @SerialName("min_sdk") val minSdk: Int = 0,
-    @SerialName("max_sdk") val maxSdk: Int = 0,
-    @SerialName("created_at") val createdAt: JsonElement? = null,
-)
-
 val FeatureCardStyle = CssStyle.base {
     Modifier
         .backgroundColor(NeoColor.backgroundPrimaryTransparent)
@@ -163,7 +151,8 @@ fun HoloMarketLandingPage() {
             description = HOLOMARKET_SEO_DESC,
             canonicalUrl = "https://neotica.id/holomarket",
             ogType = "website",
-            imageUrl = HoloMarketGuideInfo.OG_IMAGE_URL,
+            imageUrl = HoloMarketGuideInfo.LANDING_OG_IMAGE_URL,
+            imageAlt = HoloMarketGuideInfo.LANDING_OG_IMAGE_ALT,
             jsonLdId = "holomarket-jsonld",
             jsonLdContent = HOLOMARKET_JSON_LD,
         )
@@ -410,7 +399,7 @@ private fun FeatureSection() {
                 )
                 FeatureCard(
                     "Browse by Category",
-                    "Explore apps sorted into APPLICATION, GAME, and SIMULATOR categories with paginated feeds. Find exactly what you need without endless scrolling."
+                    "Explore apps sorted into Applications, Games, Tools, Personalization, Launchers, Live Wallpapers, Music & Audio, Communication, Productivity, and Browsers with paginated category feeds. Find exactly what you need without endless scrolling."
                 )
                 FeatureCard(
                     "Featured Carousel",

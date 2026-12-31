@@ -22,6 +22,33 @@ const STATIC_ENTRIES = [
   { path: "/archive/2025", lastmod: "2025-12-31", changefreq: "yearly" },
 ];
 
+const CATEGORY_SLUGS = [
+  "application",
+  "game",
+  "tools",
+  "personalization",
+  "launcher",
+  "live-wallpaper",
+  "music-and-audio",
+  "communication",
+  "productivity",
+  "browsers",
+  "arcade",
+  "casual",
+  "puzzle",
+  "action",
+  "racing",
+  "adventure",
+  "strategy",
+  "card",
+  "simulation",
+  "role-playing",
+  "sports",
+  "music",
+  "utilities",
+  "video-players-and-editors",
+];
+
 const FALLBACK_FORUM_ENTRIES = [
   { route: "/forum/welcome-to-neotica-forum", date: "2026-12-29" },
   { route: "/forum/why-we-targeted-android-1-5-for-holomarket", date: "2026-12-29" },
@@ -124,6 +151,10 @@ export async function onRequestGet(context) {
     ...STATIC_ENTRIES.map(
       ({ path, lastmod, changefreq }) =>
         `  <url>\n    <loc>${escapeXml(SITE_ORIGIN + path)}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n    <changefreq>${escapeXml(changefreq)}</changefreq>\n  </url>`
+    ),
+    ...CATEGORY_SLUGS.map(
+      (slug) =>
+        `  <url>\n    <loc>${escapeXml(`${SITE_ORIGIN}/holomarket/category/${slug}`)}</loc>\n    <lastmod>2026-12-31</lastmod>\n    <changefreq>weekly</changefreq>\n  </url>`
     ),
     ...forumPosts.map(
       ({ route, date }) =>
