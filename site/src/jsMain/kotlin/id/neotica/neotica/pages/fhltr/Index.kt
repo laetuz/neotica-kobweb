@@ -107,52 +107,39 @@ private fun transliterateFhLtr(input: String): String {
     val text = input.lowercase()
     val out = StringBuilder()
     var i = 0
-    var wordStart = true
     while (i < text.length) {
         val ch = text[i]
         when {
             ch.isWhitespace() -> {
                 out.append(ch)
-                wordStart = true
                 i++
             }
             ch == '.' -> {
                 out.append('\uE040')
-                wordStart = true
                 i++
             }
             ch == ',' -> {
                 out.append('\uE041')
-                wordStart = true
                 i++
             }
-            ch.isLetter() && ch == 'n' && i + 1 < text.length && text[i + 1] == 'g' -> {
+            ch == 'n' && i + 1 < text.length && text[i + 1] == 'g' -> {
                 out.append('\uE015')
                 i += 2
-                wordStart = false
             }
             ch in CONSONANTS -> {
                 out.append(CONSONANTS.getValue(ch))
                 i++
+                // Only a consonant base accepts a combining vowel directly after it.
                 if (i < text.length && text[i] in COMBINING_VOWELS) {
                     out.append(COMBINING_VOWELS.getValue(text[i]))
                     i++
                 }
-                wordStart = false
             }
             ch in COMBINING_VOWELS -> {
-                if (wordStart) {
-                    out.append(INITIAL_VOWELS.getValue(ch))
-                    i++
-                    if (i < text.length && text[i] in COMBINING_VOWELS) {
-                        out.append(COMBINING_VOWELS.getValue(text[i]))
-                        i++
-                    }
-                } else {
-                    out.append(COMBINING_VOWELS.getValue(ch))
-                    i++
-                }
-                wordStart = false
+                // Vowels never stack: at word start, or after any vowel/combining mark,
+                // the next vowel is written with its full-size initial-vowel glyph.
+                out.append(INITIAL_VOWELS.getValue(ch))
+                i++
             }
             else -> {
                 i++
@@ -485,10 +472,10 @@ private fun RedesignSection() {
                 )
                 BulletList(
                     listOf(
-                        "Vowels became combining marks that sit above the preceding consonant.",
-                        "Word-initial vowels gained full consonant-sized glyphs.",
+                        "Vowels became marks that attach above a preceding consonant.",
+                        "Word-initial vowels gained full consonant-sized glyphs (A, I, U, E, O).",
                         "The digraph ng became a single glyph, and punctuation was reduced to a period and comma.",
-                        "The script kept its left-to-right direction while stacking vowels into the diacritic zone.",
+                        "The script kept its left-to-right direction and places vowels in the diacritic zone; vowels never stack \u2014 a vowel after any vowel uses its full-size initial-vowel glyph.",
                     )
                 )
             }
@@ -554,10 +541,9 @@ private fun HowItWorksSection() {
             headers = listOf("Rule", "Behaviour"),
             rows = listOf(
                 listOf("Digraph ng", "n + g becomes the single glyph c_ng (U+E015)."),
-                listOf("Mid-word vowels", "Vowels combine above the preceding consonant (v_a\u2013v_u)."),
-                listOf("Word-initial vowels", "A, I, U, E, O use full consonant-sized glyphs (s_a_init\u2013s_o_init)."),
-                listOf("Initial I + vowel", "After s_i_init, the next vowel sits at the top-right in the following mark slot."),
-                listOf("Hiatus", "Mid-word vowel sequences use a floating mark."),
+                listOf("After a consonant", "A vowel immediately after a consonant attaches above it as a combining mark (v_a\u2013v_u)."),
+                listOf("Word-initial vowels", "At the start of a word, A, I, U, E, O use full consonant-sized glyphs (s_a_init\u2013s_o_init)."),
+                listOf("No vowel stacking", "A vowel after any vowel cannot stack \u2014 it uses its full-size initial-vowel glyph (b+a+i \u2192 c_b v_a s_i_init; a+i \u2192 s_a_init s_i_init)."),
                 listOf("Punctuation", ". becomes p_period (U+E040), , becomes p_comma (U+E041)."),
                 listOf("Grid", "100\u00D7100 viewBox, baseline y 86, stroke width 6."),
             )
@@ -686,7 +672,7 @@ private fun SpecimenSection() {
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
         PageHeading("Specimen")
         AnswerBox(
-            "Type a word or phrase in Latin letters below to see it transliterated with the 2016 composition rules and rendered with FHLTR-Regular.ttf. The font maps every FH-LTR glyph to the Private Use Area range U+E000\u2013U+E041."
+            "Type a word or phrase in Latin letters below to see it transliterated with the current FH-LTR composition rules (vowels never stack \u2014 a vowel after any vowel uses its full-size initial-vowel glyph) and rendered with FHLTR-Regular.ttf. The font maps every FH-LTR glyph to the Private Use Area range U+E000\u2013U+E041."
         )
         Row(
             modifier = Modifier.fillMaxWidth().gap(0.55.cssRem).flexWrap(FlexWrap.Wrap),
@@ -788,7 +774,7 @@ private fun DownloadsSection() {
         PageHeading("Downloads & references")
         CardBox(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.fillMaxWidth().gap(0.5.cssRem)) {
-                DownloadLink("FHLTR-Regular.ttf (v2.0, 2016)", "/projects/fh-ltr/FHLTR-Regular.ttf")
+                DownloadLink("FHLTR-Regular.ttf (FH-LTR v0.2.0)", "/projects/fh-ltr/FHLTR-Regular.ttf")
                 DownloadLink("FH-LTR 2016 spec (JSON)", "/projects/fh-ltr/fh-ltr-2016-spec.json")
                 DownloadLink("FH-LTR 2016 spec (Markdown)", "/projects/fh-ltr/FH_LTR_2016_SPEC.md")
                 DownloadLink("FH-LTR font repository on GitHub", FhLtrData.REPO_FONT)
