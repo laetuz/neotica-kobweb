@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.FontWeight
+import com.varabyte.kobweb.compose.css.ObjectFit
 import com.varabyte.kobweb.compose.css.Overflow
 import com.varabyte.kobweb.compose.css.TextAlign
 import com.varabyte.kobweb.compose.css.TextDecorationLine
@@ -16,6 +17,7 @@ import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
 import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.ui.toAttrs
+import com.varabyte.kobweb.silk.components.graphics.Image
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.components.text.SpanText
 import id.neotica.neotica.components.NeoColor
@@ -236,6 +238,7 @@ internal fun HoloMarketGuideShell(
     description: String,
     canonicalPath: String,
     introSummary: String,
+    showHoloMarketBrand: Boolean = true,
     jsonLdId: String? = null,
     jsonLdContent: String? = null,
     content: @Composable () -> Unit,
@@ -308,6 +311,45 @@ internal fun HoloMarketGuideShell(
 
                     Header(attrs = Modifier.fillMaxWidth().toAttrs()) {
                         Column(modifier = Modifier.fillMaxWidth().gap(0.7.cssRem)) {
+                            if (showHoloMarketBrand) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().gap(0.6.cssRem),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(40.px)
+                                            .border(2.px, LineStyle.Solid, RetroColor.navy)
+                                            .backgroundColor(RetroColor.navy.copy(alpha = 200))
+                                            .borderRadius(6.px)
+                                            .overflow(Overflow.Hidden)
+                                            .styleModifier { property("flex-shrink", "0") }
+                                    ) {
+                                        Image(
+                                            src = "/projects/holomarket/icon-128.png",
+                                            alt = "",
+                                            modifier = Modifier.fillMaxSize().objectFit(ObjectFit.Cover)
+                                        )
+                                    }
+                                    Column(modifier = Modifier.gap(0.05.cssRem)) {
+                                        SpanText(
+                                            text = "HOLOMARKET OFFICIAL GUIDE",
+                                            modifier = Modifier
+                                                .fontSize(0.88.cssRem)
+                                                .fontWeight(FontWeight.Bold)
+                                                .color(RetroColor.babyBlue)
+                                                .styleModifier { property("letter-spacing", "1.5px") }
+                                        )
+                                        SpanText(
+                                            text = "Legacy Android App Store",
+                                            modifier = Modifier
+                                                .fontSize(0.9.cssRem)
+                                                .color(RetroColor.skyBlue)
+                                        )
+                                    }
+                                }
+                            }
+
                             H1(
                                 attrs = Modifier
                                     .margin(0.px)
