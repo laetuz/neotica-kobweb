@@ -2,9 +2,11 @@
 
 Generated directly from your handwritten strokes in FH-LTR 2016 Glyph Studio.
 
-- **Script Type**: Left-to-right Abugida (consonant + combining vowel diacritic above)
+- **Script Type**: Left-to-right Abugida (consonant + vowel mark above; vowels never stack)
 - **Grid**: `100x100` viewBox, diacritic zone `y=6..24`, consonant zone `y=34..86`, stroke width `6`
-- **Word-Initial Vowels (AIUEO)**: Any vowel at the start of a word emits its full consonant-sized glyph (`s_a_init` U+E037, `s_i_init` U+E038, `s_u_init` U+E035, `s_e_init` U+E036, `s_o_init` U+E000); a second vowel right after `A/U/E/O` stacks directly **on top** (e.g. *air*, *uang*), **except** after initial `I` (`s_i_init`), where the second vowel sits at the **top-right** in the next floating mark slot (e.g. *ia*, *ion*).
+- **Word-Initial Vowels (AIUEO)**: Any vowel at the start of a word emits its full consonant-sized glyph (`s_a_init` U+E037, `s_i_init` U+E038, `s_u_init` U+E035, `s_e_init` U+E036, `s_o_init` U+E000).
+- **Vowel Attachment**: A vowel immediately after a consonant attaches above it as a combining mark (`v_a`–`v_u`, `U+E030`–`U+E034`).
+- **No Vowel Stacking**: Vowels never stack on another vowel. When a vowel follows an existing vowel (a combining mark or a full-size initial-vowel glyph), it cannot attach as a combining mark and instead emits its full-size initial-vowel glyph. Examples: `b + a + i` → `c_b + v_a + s_i_init`; `a + i` → `s_a_init + s_i_init`; `i + a` → `s_i_init + s_a_init`.
 - **Digraph**: `n + g` → `c_ng` (`U+E015`)
 - **Punctuation**: `.` → `p_period` (`U+E040`), `,` → `p_comma` (`U+E041`)
 

@@ -21,6 +21,7 @@
       "ng": "c_ng"
     },
     "vowel_attachment": "combining_above",
+    "vowel_attachment_context": "after_consonant_only",
     "word_initial_vowel_mode": "full_consonant_glyph",
     "word_initial_vowels": {
       "a": "s_a_init",
@@ -29,11 +30,9 @@
       "e": "s_e_init",
       "o": "s_o_init"
     },
-    "init_vowel_second_vowel_position": {
-      "default": "combining_above",
-      "s_i_init": "top_right_following"
-    },
-    "mid_word_hiatus_mode": "floating_mark",
+    "vowel_stacking": "disallowed",
+    "vowel_after_vowel_mode": "full_initial_vowel_glyph",
+    "mid_word_hiatus_mode": "full_initial_vowel_glyph",
     "punctuation_map": {
       ".": "p_period",
       ",": "p_comma"
