@@ -30,6 +30,9 @@ import com.varabyte.kobweb.silk.components.text.SpanText
 import id.neotica.neotica.components.NeoColor
 import id.neotica.neotica.components.layouts.NeoLayoutData
 import id.neotica.neotica.components.retro.RainbowDivider
+import id.neotica.neotica.components.fhltr.FhLtrText
+import id.neotica.neotica.components.fhltr.ensureFhLtrFont
+import id.neotica.neotica.components.fhltr.transliterateFhLtr
 import id.neotica.neotica.components.retro.RetroColor
 import id.neotica.neotica.components.retro.retroBevel
 import id.neotica.neotica.components.retro.retroStarfield
@@ -54,13 +57,11 @@ import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.css.width
 import org.jetbrains.compose.web.dom.Text
 import org.jetbrains.compose.web.dom.TextInput
-import org.w3c.dom.HTMLStyleElement
 
 private const val SEO_TITLE = "FH-LTR \u2014 A Constructed Writing System from 2012 to NeoticaOS | Neotica"
 private const val SEO_DESCRIPTION = "The history of FH-LTR: a custom writing system for the Latin alphabet drawn in 2012, rewritten for flow in 2016, and now a font powering NeoticaKeyboard and NeoticaOS."
 private const val OG_IMAGE_URL = "https://neotica.id/projects/fh-ltr/og-fh-ltr.png"
 private const val OG_IMAGE_ALT = "FH-LTR \u2014 a constructed script for the Latin alphabet"
-private const val FONT_STYLE_ID = "fh-ltr-font-face"
 private const val KEYBOARD_ANDROID_URL = "https://neotica.id/holomarket/app/id.neotica.keyboard"
 
 private val FH_LTR_JSON_LD = """
@@ -86,69 +87,6 @@ private val FH_LTR_JSON_LD = """
   ]
 }
 """.trimIndent()
-
-private val CONSONANTS = mapOf(
-    'b' to '\uE001', 'c' to '\uE002', 'd' to '\uE003', 'f' to '\uE004',
-    'g' to '\uE006', 'h' to '\uE007', 'j' to '\uE008', 'k' to '\uE00A',
-    'l' to '\uE00B', 'm' to '\uE00C', 'n' to '\uE00D', 'p' to '\uE00E',
-    'q' to '\uE00F', 'r' to '\uE010', 's' to '\uE011', 't' to '\uE012',
-    'v' to '\uE013', 'w' to '\uE014', 'x' to '\uE016', 'y' to '\uE017',
-    'z' to '\uE018',
-)
-
-private val COMBINING_VOWELS = mapOf(
-    'a' to '\uE030', 'e' to '\uE031', 'i' to '\uE032', 'o' to '\uE033', 'u' to '\uE034',
-)
-
-private val INITIAL_VOWELS = mapOf(
-    'a' to '\uE037', 'i' to '\uE038', 'u' to '\uE035', 'e' to '\uE036', 'o' to '\uE000',
-)
-
-private fun transliterateFhLtr(input: String): String {
-    val text = input.lowercase()
-    val out = StringBuilder()
-    var i = 0
-    while (i < text.length) {
-        val ch = text[i]
-        when {
-            ch.isWhitespace() -> {
-                out.append(ch)
-                i++
-            }
-            ch == '.' -> {
-                out.append('\uE040')
-                i++
-            }
-            ch == ',' -> {
-                out.append('\uE041')
-                i++
-            }
-            ch == 'n' && i + 1 < text.length && text[i + 1] == 'g' -> {
-                out.append('\uE015')
-                i += 2
-            }
-            ch in CONSONANTS -> {
-                out.append(CONSONANTS.getValue(ch))
-                i++
-                // Only a consonant base accepts a combining vowel directly after it.
-                if (i < text.length && text[i] in COMBINING_VOWELS) {
-                    out.append(COMBINING_VOWELS.getValue(text[i]))
-                    i++
-                }
-            }
-            ch in COMBINING_VOWELS -> {
-                // Vowels never stack: at word start, or after any vowel/combining mark,
-                // the next vowel is written with its full-size initial-vowel glyph.
-                out.append(INITIAL_VOWELS.getValue(ch))
-                i++
-            }
-            else -> {
-                i++
-            }
-        }
-    }
-    return out.toString()
-}
 
 private data class RepoCard(
     val name: String,
@@ -190,14 +128,7 @@ fun initFhLtrPage(ctx: InitRouteContext) {
 @Composable
 fun FhLtrPage() {
     LaunchedEffect(Unit) {
-        val head = window.document.head
-        if (head != null && window.document.getElementById(FONT_STYLE_ID) == null) {
-            val style = window.document.createElement("style") as HTMLStyleElement
-            style.id = FONT_STYLE_ID
-            style.textContent =
-                "@font-face { font-family: 'FH-LTR'; src: url('/projects/fh-ltr/FHLTR-Regular.ttf') format('truetype'); font-display: swap; }"
-            head.appendChild(style)
-        }
+        ensureFhLtrFont()
         injectHoloMarketSeoHead(
             title = SEO_TITLE,
             description = SEO_DESCRIPTION,
@@ -238,17 +169,6 @@ fun FhLtrPage() {
             DownloadsSection()
         }
     }
-}
-
-@Composable
-private fun FhLtrText(
-    text: String,
-    modifier: Modifier = Modifier,
-) {
-    SpanText(
-        text = text,
-        modifier = modifier.styleModifier { property("font-family", "'FH-LTR', 'VT323', monospace") }
-    )
 }
 
 @Composable
@@ -817,6 +737,7 @@ private fun DownloadsSection() {
                 DownloadLink("FHLTR-Regular.ttf (FH-LTR v0.2.0)", "/projects/fh-ltr/FHLTR-Regular.ttf")
                 DownloadLink("FH-LTR 2016 spec (JSON)", "/projects/fh-ltr/fh-ltr-2016-spec.json")
                 DownloadLink("FH-LTR 2016 spec (Markdown)", "/projects/fh-ltr/FH_LTR_2016_SPEC.md")
+                DownloadLink("Modern Zalan language reference (Clazan & Metrazan)", "/zalan")
                 DownloadLink("FH-LTR font repository on GitHub", FhLtrData.REPO_FONT)
                 DownloadLink("NeoticaKeyboard for Android (HoloMarket)", KEYBOARD_ANDROID_URL)
                 DownloadLink("NeoticaKeyboard repository", FhLtrData.REPO_KEYBOARD)
