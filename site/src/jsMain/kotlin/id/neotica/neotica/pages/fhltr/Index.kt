@@ -61,6 +61,7 @@ private const val SEO_DESCRIPTION = "The history of FH-LTR: a custom writing sys
 private const val OG_IMAGE_URL = "https://neotica.id/projects/fh-ltr/og-fh-ltr.png"
 private const val OG_IMAGE_ALT = "FH-LTR \u2014 a constructed script for the Latin alphabet"
 private const val FONT_STYLE_ID = "fh-ltr-font-face"
+private const val KEYBOARD_ANDROID_URL = "https://neotica.id/holomarket/app/id.neotica.keyboard"
 
 private val FH_LTR_JSON_LD = """
 {
@@ -154,6 +155,7 @@ private data class RepoCard(
     val role: String,
     val description: String,
     val url: String,
+    val androidUrl: String? = null,
 )
 
 private val REPOS = listOf(
@@ -168,6 +170,7 @@ private val REPOS = listOf(
         role = "The keyboard",
         description = "A custom system keyboard that lets you type in FH-LTR on NeoticaOS and Android.",
         url = FhLtrData.REPO_KEYBOARD,
+        androidUrl = KEYBOARD_ANDROID_URL,
     ),
     RepoCard(
         name = "NeoticaOS",
@@ -372,6 +375,22 @@ private fun HeroSection() {
             ) {
                 SpanText(
                     text = "\u2B07 Download FHLTR-Regular.ttf",
+                    modifier = Modifier
+                        .fontSize(1.05.cssRem)
+                        .fontWeight(FontWeight.Bold)
+                        .color(NeoColor.backgroundPrimary)
+                        .textDecorationLine(TextDecorationLine.None)
+                )
+            }
+            Link(
+                path = KEYBOARD_ANDROID_URL,
+                modifier = Modifier
+                    .retroBevel(RetroColor.skyBlue)
+                    .padding(leftRight = 1.1.cssRem, topBottom = 0.45.cssRem)
+                    .cursor(Cursor.Pointer)
+            ) {
+                SpanText(
+                    text = "\u2B07 Get NeoticaKeyboard for Android",
                     modifier = Modifier
                         .fontSize(1.05.cssRem)
                         .fontWeight(FontWeight.Bold)
@@ -756,6 +775,27 @@ private fun TodaySection() {
                             text = repo.description,
                             modifier = Modifier.fontSize(0.98.cssRem).lineHeight(1.45).color(RetroColor.cream)
                         )
+                        repo.androidUrl?.let { url ->
+                            Link(
+                                path = url,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .retroBevel(RetroColor.skyBlue)
+                                    .padding(topBottom = 0.3.cssRem)
+                                    .cursor(Cursor.Pointer)
+                            ) {
+                                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                    SpanText(
+                                        text = "\u2B07 Get for Android on HoloMarket",
+                                        modifier = Modifier
+                                            .fontSize(0.95.cssRem)
+                                            .fontWeight(FontWeight.Bold)
+                                            .color(NeoColor.backgroundPrimary)
+                                            .textDecorationLine(TextDecorationLine.None)
+                                    )
+                                }
+                            }
+                        }
                         Link(
                             text = "Open on GitHub \u2192",
                             path = repo.url,
@@ -778,6 +818,7 @@ private fun DownloadsSection() {
                 DownloadLink("FH-LTR 2016 spec (JSON)", "/projects/fh-ltr/fh-ltr-2016-spec.json")
                 DownloadLink("FH-LTR 2016 spec (Markdown)", "/projects/fh-ltr/FH_LTR_2016_SPEC.md")
                 DownloadLink("FH-LTR font repository on GitHub", FhLtrData.REPO_FONT)
+                DownloadLink("NeoticaKeyboard for Android (HoloMarket)", KEYBOARD_ANDROID_URL)
                 DownloadLink("NeoticaKeyboard repository", FhLtrData.REPO_KEYBOARD)
                 DownloadLink("NeoticaOS repository", FhLtrData.REPO_OS)
             }
