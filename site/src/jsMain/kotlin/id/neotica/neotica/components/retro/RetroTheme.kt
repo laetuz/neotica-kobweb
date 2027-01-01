@@ -55,7 +55,7 @@ fun isRetroRoute(path: String = window.location.pathname): Boolean {
             normalized.startsWith("/guides") ||
             normalized == "/contact" || normalized.startsWith("/orpheum") ||
             normalized == "/auth/reset-password" || normalized.startsWith("/minidroid") ||
-            normalized.startsWith("/photobooth")
+            normalized.startsWith("/photobooth") || normalized == "/fh-ltr"
 }
 
 @Composable
