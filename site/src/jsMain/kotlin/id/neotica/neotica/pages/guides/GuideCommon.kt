@@ -5,6 +5,7 @@ import androidx.compose.runtime.LaunchedEffect
 import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.css.Overflow
+import com.varabyte.kobweb.compose.css.TextAlign
 import com.varabyte.kobweb.compose.css.TextDecorationLine
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
@@ -13,6 +14,7 @@ import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
+import com.varabyte.kobweb.compose.ui.styleModifier
 import com.varabyte.kobweb.compose.ui.toAttrs
 import com.varabyte.kobweb.silk.components.navigation.Link
 import com.varabyte.kobweb.silk.components.text.SpanText
@@ -39,13 +41,19 @@ import org.jetbrains.compose.web.dom.Nav
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Section
 import org.jetbrains.compose.web.dom.Span
+import org.jetbrains.compose.web.dom.Table
 import org.jetbrains.compose.web.dom.TagElement
+import org.jetbrains.compose.web.dom.Tbody
+import org.jetbrains.compose.web.dom.Td
 import org.jetbrains.compose.web.dom.Text
+import org.jetbrains.compose.web.dom.Th
+import org.jetbrains.compose.web.dom.Thead
+import org.jetbrains.compose.web.dom.Tr
 import org.w3c.dom.HTMLElement
 
 internal object HoloMarketGuideInfo {
-    const val LAST_UPDATED_ISO = "2026-12-29"
-    const val LAST_UPDATED_LABEL = "December 29, 2026"
+    const val LAST_UPDATED_ISO = "2027-01-01"
+    const val LAST_UPDATED_LABEL = "January 1, 2027"
     const val LATEST_VERSION = "1.6.1"
     const val LATEST_APK_SIZE = "649 KB"
     const val LATEST_APK_SIZE_SCHEMA = "649KB"
@@ -63,6 +71,8 @@ internal object HoloMarketGuideInfo {
     const val ROUTE_BEST_STORES = "/guides/best-app-stores-for-old-android"
     const val ROUTE_WHY_STORES_FAIL = "/guides/why-play-store-and-fdroid-fail-on-old-android"
     const val ROUTE_HOW_TO_INSTALL = "/guides/how-to-install-apps-without-play-store"
+    const val ROUTE_PUBLISH_CI = "/guides/publish-to-holomarket-from-ci"
+    const val ROUTE_INTENT_API = "/guides/holomarket-external-intent-api"
 
     val allGuides = listOf(
         GuideSummary(
@@ -82,6 +92,18 @@ internal object HoloMarketGuideInfo {
             topic = "HoloMarket",
             title = "How to Install Apps on an Old Android Phone Without Google Play Store",
             shortSummary = "Step-by-step sideloading instructions for Android 1.5 Cupcake through 4.4 KitKat, plus answers to common legacy Android FAQ questions."
+        ),
+        GuideSummary(
+            path = ROUTE_PUBLISH_CI,
+            topic = "HoloMarket",
+            title = "Publishing to HoloMarket from your CI/CD",
+            shortSummary = "Push APKs to HoloMarket from GitHub Actions or any CI with a single curl step. No API keys or secrets; accepted builds become review drafts for owner approval."
+        ),
+        GuideSummary(
+            path = ROUTE_INTENT_API,
+            topic = "HoloMarket",
+            title = "HoloMarket External Intent API",
+            shortSummary = "Open My Apps and App Detail from another Android app using the holomarket://my-apps deep link or OPEN_MY_APPS intent action."
         ),
     )
 }
@@ -414,6 +436,104 @@ internal fun GuideParagraph(text: String) {
             .toAttrs()
     ) {
         Text(text)
+    }
+}
+
+@Composable
+internal fun GuideCodeBlock(code: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .overflow(Overflow.Auto)
+            .backgroundColor(RetroColor.navy.copy(alpha = 190))
+            .border(2.px, LineStyle.Solid, RetroColor.steelBlue.copy(alpha = 120))
+            .borderRadius(4.px)
+            .padding(1.cssRem)
+            .boxShadow(2.px, 2.px, color = Color.rgb(0, 0, 0).copy(alpha = 115))
+    ) {
+        P(
+            attrs = Modifier
+                .margin(0.px)
+                .fontFamily("IBM Plex Mono", "monospace")
+                .fontSize(0.9.cssRem)
+                .lineHeight(1.55)
+                .color(RetroColor.cream)
+                .styleModifier {
+                    property("white-space", "pre")
+                    property("tab-size", "2")
+                }
+                .toAttrs()
+        ) {
+            Text(code)
+        }
+    }
+}
+
+@Composable
+internal fun GuideTable(headers: List<String>, rows: List<List<String>>) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .overflow(Overflow.Auto)
+            .backgroundColor(NeoColor.backgroundPrimaryTransparent)
+            .border(2.px, LineStyle.Solid, RetroColor.steelBlue.copy(alpha = 110))
+            .borderRadius(4.px)
+            .boxShadow(2.px, 2.px, color = Color.rgb(0, 0, 0).copy(alpha = 115))
+    ) {
+        Table(
+            attrs = Modifier
+                .fillMaxWidth()
+                .minWidth(620.px)
+                .styleModifier { property("border-collapse", "collapse") }
+                .toAttrs()
+        ) {
+            Thead {
+                Tr(attrs = Modifier.backgroundColor(RetroColor.navy).toAttrs()) {
+                    headers.forEach { header ->
+                        Th(
+                            attrs = Modifier
+                                .padding(leftRight = 0.75.cssRem, topBottom = 0.65.cssRem)
+                                .textAlign(TextAlign.Left)
+                                .fontSize(1.02.cssRem)
+                                .fontWeight(FontWeight.Bold)
+                                .color(RetroColor.babyBlue)
+                                .borderBottom(2.px, LineStyle.Solid, RetroColor.steelBlue)
+                                .toAttrs()
+                        ) {
+                            Text(header)
+                        }
+                    }
+                }
+            }
+            Tbody {
+                rows.forEachIndexed { index, row ->
+                    val rowBg = if (index % 2 == 0) {
+                        RetroColor.steelBlue.copy(alpha = 20)
+                    } else {
+                        RetroColor.navy.copy(alpha = 30)
+                    }
+                    Tr(attrs = Modifier.backgroundColor(rowBg).toAttrs()) {
+                        row.forEachIndexed { cellIndex, cell ->
+                            Td(
+                                attrs = Modifier
+                                    .padding(leftRight = 0.75.cssRem, topBottom = 0.6.cssRem)
+                                    .fontSize(if (cellIndex == 0) 0.98.cssRem else 0.96.cssRem)
+                                    .fontWeight(if (cellIndex == 0) FontWeight.Bold else FontWeight.Normal)
+                                    .lineHeight(1.4)
+                                    .color(if (cellIndex == 0) RetroColor.cream else RetroColor.beige)
+                                    .borderBottom(1.px, LineStyle.Solid, RetroColor.steelBlue.copy(alpha = 55))
+                                    .styleModifier {
+                                        if (cellIndex > 0) property("overflow-wrap", "anywhere")
+                                    }
+                                    .toAttrs()
+                            ) {
+                                Text(cell)
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
