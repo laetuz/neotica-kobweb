@@ -12,6 +12,8 @@ const STATIC_ENTRIES = [
   { path: "/guides/best-app-stores-for-old-android", lastmod: "2026-12-29", changefreq: "monthly" },
   { path: "/guides/why-play-store-and-fdroid-fail-on-old-android", lastmod: "2026-12-29", changefreq: "monthly" },
   { path: "/guides/how-to-install-apps-without-play-store", lastmod: "2026-12-29", changefreq: "monthly" },
+  { path: "/guides/publish-to-holomarket-from-ci", lastmod: "2027-01-01", changefreq: "monthly" },
+  { path: "/guides/holomarket-external-intent-api", lastmod: "2027-01-01", changefreq: "monthly" },
   { path: "/forum", lastmod: "2026-12-29", changefreq: "weekly" },
   { path: "/minidroid", lastmod: "2026-12-06", changefreq: "monthly" },
   { path: "/ecosystem", lastmod: "2026-12-27", changefreq: "monthly" },
