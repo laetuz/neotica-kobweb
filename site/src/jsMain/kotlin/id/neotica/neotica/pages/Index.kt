@@ -128,6 +128,18 @@ fun HomePage() {
                 path = "/holomarket",
                 background = RetroColor.royalBlue
             )
+            BevelButtonLink(
+                emoji = "\uD83D\uDC7E",
+                label = " MiniDroid",
+                path = "/minidroid",
+                background = RetroColor.cyan
+            )
+            BevelButtonLink(
+                emoji = "\u2728",
+                label = " NeoticaOS",
+                path = "/ecosystem#neoticaos",
+                background = RetroColor.babyBlue
+            )
         }
 
         RainbowDivider()

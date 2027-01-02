@@ -13,6 +13,14 @@ internal data class EcoLink(
     val url: String,
 )
 
+internal data class EcoPlatformApp(
+    val name: String,
+    val category: String,
+    val summary: String,
+    val linkLabel: String,
+    val linkUrl: String,
+)
+
 internal data class EcoProduct(
     val id: String,
     val name: String,
@@ -50,6 +58,22 @@ internal object EcosystemContent {
         "The present-day Indonesian B2B entity operates independently and maintains no formal operational ties to the defunct Neotica Corporation consumer division."
     const val FOOTER_NOTICE_PREFIX =
         "\u00A9 2005\u20132015 Neotica Corporation (Palo Alto, CA). Archival Consumer Ecosystem Portal. For enterprise software inquiries, visit "
+
+    const val PLATFORM_HEADLINE = "NeoticaOS & Platform"
+    const val PLATFORM_SUBHEADLINE = "Open-source firmware & system software"
+    const val NEOTICA_SYSTEMS_DESC =
+        "Neotica Systems is the firmware and platform arm of the Neotica ecosystem. It builds NeoticaOS, the preinstalled system apps, emoji and font infrastructure, and the low-level libraries that power the fleet \u2014 all open source on GitHub."
+    const val NEOTICAOS_TAGLINE = "Custom AOSP firmware with modern internet, fonts, and apps."
+    const val NEOTICAOS_DESC =
+        "NeoticaOS rebuilds classic AOSP Donut 1.6 and Froyo 2.2 for the Neotica ecosystem. Both releases ship NeoticaSetup, NeoticaKeyboard, HoloMarket, and Neoverse out of the box, plus a modern root-CA store, modern emoji and FH-LTR fonts, and over-the-air firmware updates through MiniDroid."
+    const val NEOTICAOS_PLATFORMS =
+        "NeoticaOS 1.6 (Donut) \u00B7 NeoticaOS 2.2 (Froyo) \u00B7 MiniDroid (Android & macOS)"
+
+    val neoticaOsLinks = listOf(
+        EcoLink("Releases", "https://github.com/neotica-systems/NeoticaOS/releases"),
+        EcoLink("Source", "https://github.com/neotica-systems/NeoticaOS"),
+        EcoLink("Neotica Systems on GitHub", "https://github.com/neotica-systems"),
+    )
 
     val products = listOf(
         EcoProduct(
@@ -135,6 +159,51 @@ internal object EcosystemContent {
                 EcoLink("GitHub", "https://github.com/neotica/MiniDroid")
             ),
             lore = null
+        ),
+    )
+
+    val platformApps = listOf(
+        EcoPlatformApp(
+            name = "NeoticaKeyboard",
+            category = "Input \u00B7 System app",
+            summary = "Neotica Indigo keyboard with the full Emoji 18 catalog on modern Android, a legacy Emoji 17 fallback on older OS versions, and FH-LTR support. Preinstalled in NeoticaOS and available on HoloMarket.",
+            linkLabel = "HoloMarket",
+            linkUrl = "/holomarket/app/id.neotica.keyboard"
+        ),
+        EcoPlatformApp(
+            name = "NeoticaSetup",
+            category = "Onboarding \u00B7 System app",
+            summary = "First-boot setup wizard and Neotica Account onboarding, preinstalled in NeoticaOS so a fresh device boots straight into the ecosystem.",
+            linkLabel = "GitHub",
+            linkUrl = "https://github.com/neotica-systems/NeoticaSetup"
+        ),
+        EcoPlatformApp(
+            name = "NeoticaEmoji",
+            category = "Fonts & Emoji \u00B7 Library",
+            summary = "Dual-mode Color and Monochrome Emoji 18.0 engine with 1,923 catalog entries, ZWJ sequences, flags, keycaps, and skin tones \u2014 bundled into NeoticaOS and NeoticaKeyboard.",
+            linkLabel = "GitHub",
+            linkUrl = "https://github.com/neotica-systems/NeoticaEmoji"
+        ),
+        EcoPlatformApp(
+            name = "NeoticaUI",
+            category = "Design \u00B7 Shared assets",
+            summary = "Shared Neotica UI components, icons, status-bar art, lockscreen layouts, and the FH-LTR typeface used across NeoticaOS releases.",
+            linkLabel = "GitHub",
+            linkUrl = "https://github.com/neotica-systems/NeoticaUI"
+        ),
+        EcoPlatformApp(
+            name = "NeoticaCore",
+            category = "Native core \u00B7 Library",
+            summary = "Memory-safe #![no_std] Rust core compiled as an ARMv5TE static library, providing TLS 1.3 primitives, X.509 verification, emoji parsing, and audio resampling for legacy firmware.",
+            linkLabel = "GitHub",
+            linkUrl = "https://github.com/neotica-systems/NeoticaCore"
+        ),
+        EcoPlatformApp(
+            name = "NeoticaClock",
+            category = "Clock \u00B7 In development",
+            summary = "A standalone Clock app for the Neotica Retro Ecosystem, ported from AOSP Froyo DeskClock (id.neotica.clock) for classic and modern Android devices.",
+            linkLabel = "GitHub",
+            linkUrl = "https://github.com/neotica-systems/NeoticaClock"
         ),
     )
 
