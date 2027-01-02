@@ -1,11 +1,16 @@
 package id.neotica.neotica.pages.guides
 
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import com.varabyte.kobweb.compose.css.Cursor
 import com.varabyte.kobweb.compose.css.FontWeight
 import com.varabyte.kobweb.compose.css.Overflow
 import com.varabyte.kobweb.compose.css.TextAlign
+import com.varabyte.kobweb.compose.css.TextDecorationLine
+import com.varabyte.kobweb.compose.foundation.layout.Arrangement
 import com.varabyte.kobweb.compose.foundation.layout.Box
 import com.varabyte.kobweb.compose.foundation.layout.Column
+import com.varabyte.kobweb.compose.foundation.layout.Row
+import com.varabyte.kobweb.compose.ui.Alignment
 import com.varabyte.kobweb.compose.ui.Modifier
 import com.varabyte.kobweb.compose.ui.graphics.Color
 import com.varabyte.kobweb.compose.ui.modifiers.*
@@ -17,12 +22,16 @@ import com.varabyte.kobweb.core.init.InitRoute
 import com.varabyte.kobweb.core.init.InitRouteContext
 import com.varabyte.kobweb.core.layout.Layout
 import com.varabyte.kobweb.silk.components.navigation.Link
+import com.varabyte.kobweb.silk.components.text.SpanText
 import id.neotica.neotica.components.NeoColor
 import id.neotica.neotica.components.layouts.NeoLayoutData
 import id.neotica.neotica.components.retro.RetroColor
+import id.neotica.neotica.components.retro.retroBevel
+import org.jetbrains.compose.web.css.FlexWrap
 import org.jetbrains.compose.web.css.LineStyle
 import org.jetbrains.compose.web.css.cssRem
 import org.jetbrains.compose.web.css.px
+import org.jetbrains.compose.web.dom.A
 import org.jetbrains.compose.web.dom.Li
 import org.jetbrains.compose.web.dom.Ol
 import org.jetbrains.compose.web.dom.P
@@ -38,6 +47,23 @@ import org.jetbrains.compose.web.dom.Ul
 private const val PAGE_TITLE = "Publishing to HoloMarket from your CI/CD"
 private const val SEO_TITLE = "Publishing to HoloMarket from CI/CD (GitHub Actions) | HoloMarket Legacy Android App Store"
 private const val SEO_DESCRIPTION = "Push APKs to HoloMarket from GitHub Actions or any CI with a single curl step. No API keys or secrets. Every accepted build becomes a review draft in HoloMarket's moderation queue."
+
+private const val AGENT_MARKDOWN_PATH = "/projects/holomarket/developer-publishing.md"
+private const val AGENT_MARKDOWN_GITHUB_URL = "https://github.com/neotica/HoloMarket/blob/main/docs/developer-publishing.md"
+
+private val AGENT_PROMPT = """
+Read the HoloMarket publishing guide and wire HoloMarket release publishing into this repository's CI.
+
+- Find where the release APK is built and what its output path is.
+- Add a step that uploads the release APK to https://public.neotica.id/publish on tag pushes, following the guide's curl step.
+- Do not add any API keys, tokens, or secrets.
+- Make sure versionCode is bumped when needed so the new build is newer than the published version.
+- Show me the diff and explain how to test it.
+""".trim()
+
+private val AGENT_FETCH_PROMPT = """
+Configure HoloMarket publishing in fetch mode instead of uploading the APK file: send repository and tag (no file field), since this repository publishes a public GitHub release. Follow the HoloMarket publishing guide and do not add any secrets.
+""".trim()
 
 private const val ENDPOINT_CODE = """
 POST https://<public-host>/publish      (e.g. https://public.neotica.id/publish)
@@ -133,12 +159,92 @@ fun PublishToHoloMarketFromCiPage() {
         seoTitle = SEO_TITLE,
         description = SEO_DESCRIPTION,
         canonicalPath = HoloMarketGuideInfo.ROUTE_PUBLISH_CI,
-        introSummary = "Push APKs to HoloMarket from GitHub Actions or any CI with a single curl step. Every accepted build becomes a review draft in HoloMarket's moderation queue; a HoloMarket owner approves it to publish. No API keys or secrets are required.",
+        introSummary = "Push APKs to HoloMarket from GitHub Actions or any CI. Two ways: let your coding agent add the workflow with the one-click markdown guide and suggested prompts (recommended), or follow the manual curl walkthrough below. No API keys or secrets are required, and a HoloMarket owner approves every draft.",
         jsonLdId = "holomarket-publish-ci-faq-jsonld",
         jsonLdContent = CI_FAQ_JSON_LD,
     ) {
         GuideSection {
-            GuideH2("Endpoint")
+            GuideH2("Way 1 \u00B7 Agentic (recommended)")
+            GuideAnswerBox(
+                "Download the HoloMarket agent instructions markdown from the HoloMarket repository, paste it to your coding agent with the prompt below, and your agent will add the publishing step to your CI workflow. No API keys or secrets are required, and nothing goes live until a HoloMarket owner reviews and approves the moderation draft."
+            )
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .backgroundColor(NeoColor.backgroundPrimaryTransparent)
+                    .border(2.px, LineStyle.Solid, RetroColor.steelBlue.copy(alpha = 100))
+                    .borderRadius(4.px)
+                    .padding(1.1.cssRem)
+                    .boxShadow(2.px, 2.px, color = Color.rgb(0, 0, 0).copy(alpha = 115))
+            ) {
+                Column(modifier = Modifier.fillMaxWidth().gap(0.65.cssRem)) {
+                    SpanText(
+                        text = "One-click agent instructions",
+                        modifier = Modifier.fontSize(1.22.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.babyBlue)
+                    )
+                    SpanText(
+                        text = "Download the markdown file, then paste it to your coding agent together with a prompt below. Mirrored from HoloMarket's docs/developer-publishing.md.",
+                        modifier = Modifier.fontSize(1.02.cssRem).lineHeight(1.45).color(RetroColor.cream)
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth().gap(0.65.cssRem).flexWrap(FlexWrap.Wrap),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        A(
+                            href = AGENT_MARKDOWN_PATH,
+                            attrs = Modifier
+                                .retroBevel(RetroColor.babyBlue)
+                                .padding(leftRight = 1.1.cssRem, topBottom = 0.45.cssRem)
+                                .cursor(Cursor.Pointer)
+                                .toAttrs { attr("download", "developer-publishing.md") }
+                        ) {
+                            SpanText(
+                                text = "\u2B07 Download agent instructions (.md)",
+                                modifier = Modifier
+                                    .fontSize(1.05.cssRem)
+                                    .fontWeight(FontWeight.Bold)
+                                    .color(NeoColor.backgroundPrimary)
+                                    .textDecorationLine(TextDecorationLine.None)
+                            )
+                        }
+                        Link(
+                            text = "View source on GitHub \u2197",
+                            path = AGENT_MARKDOWN_GITHUB_URL,
+                            modifier = Modifier
+                                .fontSize(1.cssRem)
+                                .fontWeight(FontWeight.Bold)
+                                .color(RetroColor.skyBlue)
+                        )
+                    }
+                }
+            }
+            GuideH3("Suggested prompt")
+            CopyablePrompt(AGENT_PROMPT)
+            GuideH3("Optional prompt: fetch mode (public repos)")
+            CopyablePrompt(AGENT_FETCH_PROMPT)
+            GuideH3("What your agent will do")
+            GuideBulletList(
+                listOf(
+                    "Find your release APK output path and current versionCode.",
+                    "Add a tag-triggered step that uploads the APK to https://public.neotica.id/publish using the guide's curl step.",
+                    "Keep the workflow free of API keys, tokens, and secrets.",
+                    "Bump versionCode when needed so the build is newer than the published version.",
+                )
+            )
+            GuideParagraph(
+                "After your agent finishes, push a tag and check the CI logs for HTTP 202 (draft created) or 200 (no-op). A HoloMarket owner reviews the draft before anything is published. Prefer to wire the curl step yourself? See Way 2 below."
+            )
+        }
+
+        GuideSection {
+            GuideH2("Way 2 \u00B7 Manual setup")
+            GuideAnswerBox(
+                "Prefer to add the step yourself? Follow the manual walkthrough below: the endpoint, the GitHub Actions curl step, how drafts and no-ops work, all fields, responses, and troubleshooting."
+            )
+        }
+
+        GuideSection {
+            GuideH2("Manual: Endpoint")
             GuideAnswerBox(
                 "The HoloMarket publish endpoint accepts APKs over a single public multipart POST. No authentication, secrets, or enrollment are needed. Requests are rate-limited to 10 per minute per IP, and the maximum APK size is 100 MB."
             )
@@ -344,6 +450,75 @@ fun PublishToHoloMarketFromCiPage() {
                 Text(".")
             }
         }
+    }
+}
+
+@Composable
+private fun GuideBulletList(items: List<String>) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .backgroundColor(NeoColor.backgroundPrimaryTransparent)
+            .border(2.px, LineStyle.Solid, RetroColor.steelBlue.copy(alpha = 95))
+            .borderRadius(4.px)
+            .padding(1.1.cssRem)
+    ) {
+        Ul(
+            attrs = Modifier
+                .margin(0.px)
+                .padding(left = 1.4.cssRem)
+                .fontSize(1.04.cssRem)
+                .lineHeight(1.6)
+                .color(RetroColor.cream)
+                .toAttrs()
+        ) {
+            items.forEach { item ->
+                Li(attrs = Modifier.margin(bottom = 0.45.cssRem).toAttrs()) {
+                    Text(item)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CopyablePrompt(code: String) {
+    var copied by remember { mutableStateOf(false) }
+    Column(modifier = Modifier.fillMaxWidth().gap(0.4.cssRem)) {
+        GuideCodeBlock(code)
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .retroBevel(if (copied) RetroColor.skyBlue else RetroColor.steelBlue)
+                    .padding(leftRight = 0.8.cssRem, topBottom = 0.3.cssRem)
+                    .cursor(Cursor.Pointer)
+                    .onClick {
+                        copyToClipboard(code) { copied = true }
+                    }
+            ) {
+                SpanText(
+                    text = if (copied) "Copied!" else "Copy prompt",
+                    modifier = Modifier
+                        .fontSize(0.95.cssRem)
+                        .fontWeight(FontWeight.Bold)
+                        .color(NeoColor.backgroundPrimary)
+                )
+            }
+        }
+    }
+}
+
+private fun copyToClipboard(text: String, onCopied: () -> Unit) {
+    try {
+        val nav: dynamic = js("window.navigator")
+        if (nav.clipboard != null) {
+            nav.clipboard.writeText(text).then({ onCopied() })
+        }
+    } catch (_: Throwable) {
     }
 }
 
