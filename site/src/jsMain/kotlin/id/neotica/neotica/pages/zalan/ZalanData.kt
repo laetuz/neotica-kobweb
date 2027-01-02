@@ -6,7 +6,11 @@ internal data class ZalanEntry(
     val clazan: String,
     val metrazan: String,
     val note: String = "",
-)
+) {
+    /** True when both registers use the exact same word, so one FH-LTR preview serves both. */
+    val isShared: Boolean
+        get() = clazan == metrazan
+}
 
 internal data class ZalanNumber(val value: String, val clazan: String, val metrazan: String)
 
