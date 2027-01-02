@@ -54,7 +54,7 @@ fun EcosystemHubPage() {
         document.title = EcosystemContent.META_TITLE
         injectEcosystemHead(
             title = EcosystemContent.META_TITLE,
-            description = "Explore the Neotica Android ecosystem: HoloMarket, Neoverse, Orpheum, and MiniDroid. Engineered for performance across generations of Android hardware.",
+            description = "Explore the Neotica Android ecosystem: HoloMarket, Neoverse, Orpheum, MiniDroid, NeoticaOS, and the Neotica Systems apps and libraries. Engineered for performance across generations of Android hardware.",
             canonicalUrl = "https://neotica.id/ecosystem"
         )
     }
@@ -80,6 +80,7 @@ fun EcosystemHubPage() {
                 .gap(24.px)
         ) {
             EcosystemProductCards()
+            EcosystemPlatformSection()
             EcosystemNeoserverCallout()
         }
 
@@ -171,7 +172,7 @@ private fun EcosystemHeroStage() {
 }
 
 @Composable
-private fun ProductIcon(name: String, iconUrl: String?) {
+private fun ProductIcon(name: String, iconUrl: String?, fallbackLabel: String = "MD") {
     if (iconUrl != null) {
         Box(
             modifier = Modifier
@@ -203,7 +204,7 @@ private fun ProductIcon(name: String, iconUrl: String?) {
             contentAlignment = Alignment.Center
         ) {
             SpanText(
-                text = "MD",
+                text = fallbackLabel,
                 modifier = Modifier
                     .fontSize(14.px)
                     .fontWeight(FontWeight.Bold)
@@ -359,6 +360,199 @@ private fun EcosystemProductCards() {
                                 )
                             }
                         }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun EcosystemPlatformSection() {
+    Div(
+        attrs = Modifier
+            .fillMaxWidth()
+            .toAttrs { attr("id", "neoticaos") }
+    ) {
+        Column(modifier = Modifier.fillMaxWidth().gap(14.px)) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 8.px)
+                    .styleModifier { property("border-bottom", "1px solid #3A427A") },
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                SpanText(
+                    text = EcosystemContent.PLATFORM_HEADLINE,
+                    modifier = Modifier
+                        .fontSize(20.px)
+                        .fontWeight(FontWeight.Bold)
+                        .color(EcosystemTheme.textPrimary)
+                )
+                SpanText(
+                    text = EcosystemContent.PLATFORM_SUBHEADLINE,
+                    modifier = Modifier.fontSize(12.px).color(EcosystemTheme.textMuted)
+                )
+            }
+
+            SpanText(
+                text = EcosystemContent.NEOTICA_SYSTEMS_DESC,
+                modifier = Modifier
+                    .fontSize(12.px)
+                    .lineHeight(1.55)
+                    .color(EcosystemTheme.textSecondary)
+            )
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .backgroundColor(EcosystemTheme.surface)
+                    .border(1.px, LineStyle.Solid, EcosystemTheme.border)
+                    .borderRadius(4.px)
+                    .padding(16.px)
+                    .gap(8.px)
+                    .styleModifier {
+                        property("border-top", "3px solid #5D6EE0")
+                        property("box-shadow", "0 2px 6px rgba(0,0,0,0.24)")
+                    }
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().gap(12.px),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ProductIcon(name = "NeoticaOS", iconUrl = null, fallbackLabel = "OS")
+
+                    Column(modifier = Modifier.weight(1f).gap(2.px)) {
+                        SpanText(
+                            text = "NeoticaOS",
+                            modifier = Modifier
+                                .fontSize(18.px)
+                                .fontWeight(FontWeight.Bold)
+                                .color(EcosystemTheme.textPrimary)
+                        )
+                        SpanText(
+                            text = "System Firmware \u00B7 Neotica Systems",
+                            modifier = Modifier
+                                .fontSize(11.px)
+                                .fontWeight(FontWeight.Bold)
+                                .color(EcosystemTheme.primaryBright)
+                        )
+                    }
+                }
+
+                SpanText(
+                    text = EcosystemContent.NEOTICAOS_TAGLINE,
+                    modifier = Modifier
+                        .fontSize(13.px)
+                        .fontWeight(FontWeight.Bold)
+                        .color(RetroColor.babyBlue)
+                )
+
+                SpanText(
+                    text = EcosystemContent.NEOTICAOS_DESC,
+                    modifier = Modifier
+                        .fontSize(12.px)
+                        .lineHeight(1.55)
+                        .color(EcosystemTheme.textSecondary)
+                )
+
+                SpanText(
+                    text = "Platforms: ${EcosystemContent.NEOTICAOS_PLATFORMS}",
+                    modifier = Modifier.fontSize(11.px).color(EcosystemTheme.textMuted)
+                )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .margin(top = 4.px)
+                        .padding(top = 8.px)
+                        .gap(12.px)
+                        .flexWrap(FlexWrap.Wrap)
+                        .styleModifier { property("border-top", "1px solid #31386A") },
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Link(
+                        path = "/minidroid",
+                        text = "Explore MiniDroid \u00BB",
+                        variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+                        modifier = Modifier
+                            .fontSize(12.px)
+                            .fontWeight(FontWeight.Bold)
+                            .color(EcosystemTheme.primaryBright)
+                    )
+                    EcosystemContent.neoticaOsLinks.forEach { link ->
+                        Link(
+                            path = link.url,
+                            text = link.label,
+                            variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+                            modifier = Modifier.fontSize(12.px).color(EcosystemTheme.textMuted)
+                        )
+                    }
+                }
+            }
+
+            SpanText(
+                text = "System apps & platform libraries",
+                modifier = Modifier
+                    .fontSize(13.px)
+                    .fontWeight(FontWeight.Bold)
+                    .color(EcosystemTheme.textPrimary)
+            )
+
+            SimpleGrid(
+                numColumns = numColumns(base = 1, md = 2),
+                modifier = Modifier.fillMaxWidth().gap(12.px)
+            ) {
+                EcosystemContent.platformApps.forEach { app ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .backgroundColor(EcosystemTheme.surfaceSubtle)
+                            .border(1.px, LineStyle.Solid, EcosystemTheme.borderSubtle)
+                            .borderRadius(4.px)
+                            .padding(12.px)
+                            .gap(5.px)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().gap(8.px),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            SpanText(
+                                text = app.name,
+                                modifier = Modifier
+                                    .fontSize(14.px)
+                                    .fontWeight(FontWeight.Bold)
+                                    .color(EcosystemTheme.textPrimary)
+                            )
+                            SpanText(
+                                text = app.category,
+                                modifier = Modifier
+                                    .fontSize(10.px)
+                                    .fontWeight(FontWeight.Bold)
+                                    .color(EcosystemTheme.primaryBright)
+                            )
+                        }
+
+                        SpanText(
+                            text = app.summary,
+                            modifier = Modifier
+                                .fontSize(12.px)
+                                .lineHeight(1.5)
+                                .color(EcosystemTheme.textSecondary)
+                        )
+
+                        Link(
+                            path = app.linkUrl,
+                            text = "${app.linkLabel} \u00BB",
+                            variant = UndecoratedLinkVariant.then(UncoloredLinkVariant),
+                            modifier = Modifier
+                                .margin(top = 2.px)
+                                .fontSize(12.px)
+                                .fontWeight(FontWeight.Bold)
+                                .color(EcosystemTheme.primaryBright)
+                        )
                     }
                 }
             }
