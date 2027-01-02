@@ -470,8 +470,12 @@ private fun CoreGroup(title: String, entries: List<ZalanEntry>) {
                             modifier = Modifier.fontSize(1.02.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.cream)
                         )
                         Row(modifier = Modifier.fillMaxWidth().gap(0.5.cssRem).flexWrap(FlexWrap.Wrap)) {
-                            Crest("Clazan", entry.clazan, RetroColor.babyBlue)
-                            Crest("Metrazan", entry.metrazan, RetroColor.skyBlue)
+                            if (entry.isShared) {
+                                Crest("Clazan & Metrazan", entry.clazan, RetroColor.cream)
+                            } else {
+                                Crest("Clazan", entry.clazan, RetroColor.babyBlue)
+                                Crest("Metrazan", entry.metrazan, RetroColor.skyBlue)
+                            }
                         }
                         if (entry.note.isNotBlank()) {
                             SpanText(
@@ -499,7 +503,7 @@ private fun DictionarySection() {
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
         PageHeading("Dictionary")
         AnswerBox(
-            "Search the full Modern Zalan lexicon across both registers. Each entry shows the concept, the Clazan and Metrazan words, and FH-LTR glyph renderings of both. Use the category chips to narrow the list."
+            "Search the full Modern Zalan lexicon across both registers. Each entry shows the concept, the Clazan and Metrazan words, and FH-LTR glyph renderings — shared words are previewed once for both registers. Use the category chips to narrow the list."
         )
         Box(modifier = Modifier.fillMaxWidth()) {
             TextInput(
@@ -575,8 +579,12 @@ private fun DictionaryEntryCard(entry: ZalanEntry) {
                 )
             }
             Row(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem).flexWrap(FlexWrap.Wrap)) {
-                Crest("Clazan", entry.clazan, RetroColor.babyBlue)
-                Crest("Metrazan", entry.metrazan, RetroColor.skyBlue)
+                if (entry.isShared) {
+                    Crest("Clazan & Metrazan", entry.clazan, RetroColor.cream)
+                } else {
+                    Crest("Clazan", entry.clazan, RetroColor.babyBlue)
+                    Crest("Metrazan", entry.metrazan, RetroColor.skyBlue)
+                }
             }
             if (entry.note.isNotBlank()) {
                 SpanText(
