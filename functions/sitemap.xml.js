@@ -9,7 +9,7 @@ const STATIC_ENTRIES = [
   { path: "/holomarket/apps", lastmod: "2026-12-29", changefreq: "daily" },
   { path: "/holomarket/upload", lastmod: "2026-12-29", changefreq: "monthly" },
   { path: "/fh-ltr", lastmod: "2027-01-01", changefreq: "monthly" },
-  { path: "/zalan", lastmod: "2027-01-02", changefreq: "monthly" },
+  { path: "/kirsh", lastmod: "2027-01-02", changefreq: "monthly" },
   { path: "/guides", lastmod: "2026-12-29", changefreq: "weekly" },
   { path: "/guides/best-app-stores-for-old-android", lastmod: "2026-12-29", changefreq: "monthly" },
   { path: "/guides/why-play-store-and-fdroid-fail-on-old-android", lastmod: "2026-12-29", changefreq: "monthly" },

@@ -1,43 +1,47 @@
-package id.neotica.neotica.pages.zalan
+package id.neotica.neotica.pages.kirsh
 
-internal data class ZalanEntry(
+internal data class KirshEntry(
     val section: String,
     val concept: String,
-    val clazan: String,
-    val metrazan: String,
+    val kulakirsh: String,
+    val nukirsh: String,
     val note: String = "",
 ) {
     /** True when both registers use the exact same word, so one FH-LTR preview serves both. */
     val isShared: Boolean
-        get() = clazan == metrazan
+        get() = kulakirsh == nukirsh
 }
 
-internal data class ZalanNumber(val value: String, val clazan: String, val metrazan: String)
+internal data class KirshNumber(val value: String, val kulakirsh: String, val nukirsh: String)
 
-internal data class ZalanExample(
+internal data class KirshExample(
     val title: String,
     val english: String,
-    val clazan: String,
-    val metrazan: String,
+    val kulakirsh: String,
+    val nukirsh: String,
 )
 
-internal data class ZalanDialogueTurn(
+internal data class KirshDialogueTurn(
     val speaker: String,
     val english: String,
-    val clazan: String,
-    val metrazan: String,
+    val kulakirsh: String,
+    val nukirsh: String,
 )
 
-internal data class ZalanGrammarRow(val feature: String, val clazan: String, val metrazan: String)
+internal data class KirshGrammarRow(val feature: String, val kulakirsh: String, val nukirsh: String)
 
-internal data class ZalanShiftRow(val source: String, val reflex: String, val example: String)
+internal data class KirshShiftRow(val source: String, val reflex: String, val example: String)
 
-internal object ZalanData {
+internal data class KirshCalendarEntry(val label: String, val kirsh: String)
+
+internal data class KirshFrequency(val concept: String, val kulakirsh: String, val nukirsh: String)
+
+internal object KirshData {
     const val REPO_KEYBOARD_ANDROID = "https://neotica.id/holomarket/app/id.neotica.keyboard"
     const val ROUTE_FH_LTR = "/fh-ltr"
 
-    private fun e(section: String, concept: String, clazan: String, metrazan: String, note: String = "") =
-        ZalanEntry(section, concept, clazan, metrazan, note)
+    private fun e(section: String, concept: String, kulakirsh: String, nukirsh: String, note: String = "") =
+        KirshEntry(section, concept, kulakirsh, nukirsh, note)
 
     val sections = listOf(
         "Core",
@@ -51,14 +55,14 @@ internal object ZalanData {
         "Urban & Tech",
     )
 
-    val entries: List<ZalanEntry> = listOf(
+    val entries: List<KirshEntry> = listOf(
         // Core: time, water, pronouns & particles
         e("Core", "sun, day", "az", "az", "Clipped from azo (< PMP *qajaw)"),
         e("Core", "midday", "za", "za", "From Arabic zawal (zenith/midday); visual mirror of az"),
         e("Core", "night, dark", "lam", "lam", "Malay/PMP malam + Arabic zalam (darkness)"),
         e("Core", "inside, deep", "dalam", "dalam", "Derived from lam (into the dark/deep)"),
         e("Core", "water (general)", "air", "air", "Malay contact form; showcases a-i hiatus"),
-        e("Core", "river", "vir", "vir", "Native Zalan reflex of PMP *wahiR (vair -> vir)"),
+        e("Core", "river", "vir", "vir", "Native Kirsh reflex of PMP *wahiR (vair -> vir)"),
         e("Core", "sea", "sir", "sir", "Aligned onto the -ir water paradigm"),
         e("Core", "I", "ku", "ku", "Single-block pronoun (CV)"),
         e("Core", "you", "ko", "ko", "Single-block pronoun (CV)"),
@@ -70,19 +74,21 @@ internal object ZalanData {
         e("Core", "year, era", "taun", "taun", "a-u hiatus"),
         e("Core", "edge, bank", "tepi", "tepi", "Used with vir and sir"),
         e("Core", "far", "zau", "zau", "Malay jauh with *j -> z (a-u hiatus)"),
+        e("Core", "the Kirsh language", "kirsa", "kirsa", "Native FH-LTR endonym (< Arabic qirsh); only meant \"shark\" in Ancient Kirsa"),
+        e("Core", "shark", "hiu", "hiu", "Everyday word for \"shark\" in both Kulakirsh and Nukirsh (i-u hiatus)"),
 
         // Nouns & People
         e("Nouns & People", "name", "ngazan", "nem", "PMP *ngajan vs. English name"),
         e("Nouns & People", "book", "kitab", "buk", "Arabic kitab vs. English book"),
         e("Nouns & People", "archive", "kitab / patulisan", "arsip", "Native/Arabic vs. Dutch archief"),
         e("Nouns & People", "town", "bandar", "ton", "Malay/Persian port-town vs. English town"),
-        e("Nouns & People", "city", "kota", "siti", "Malay/Sanskrit vs. English city"),
+        e("Nouns & People", "city", "kota", "siti / bor", "Malay/Sanskrit vs. English city / Nordic borg"),
         e("Nouns & People", "house / home", "ruma", "hom", "PMP *Rumaq vs. English home"),
         e("Nouns & People", "road / path", "zalan", "rod", "PMP *zalan vs. English road"),
         e("Nouns & People", "market / shop", "pasar", "mart", "Malay/Persian vs. urban mart"),
         e("Nouns & People", "person / human", "insan", "man", "Arabic insan vs. English man"),
         e("Nouns & People", "friend", "sobat", "pal", "Arabic suhbah vs. English pal"),
-        e("Nouns & People", "news / message", "kabar", "ping", "Arabic khabar vs. tech ping (uses c_ng)"),
+        e("Nouns & People", "news / message", "kabar", "hirwat", "Arabic khabar vs. Nukirsh hir + wat (\"what's heard\")"),
         e("Nouns & People", "tool / device", "alat", "tul", "Arabic alah vs. English tool"),
         e("Nouns & People", "thing / matter", "hal", "ting", "Arabic hal vs. English thing (uses c_ng)"),
         e("Nouns & People", "everything", "kul hal", "al ting", "Compound quantifier + noun"),
@@ -109,12 +115,14 @@ internal object ZalanData {
         e("Verbs", "open / close", "mabuka / matutup", "open / klos", "Malay buka/tutup vs. English open/close"),
         e("Verbs", "start / finish", "mamula / matamat", "stat / fin", "Malay/Arabic mula/tamat vs. English start/finish"),
         e("Verbs", "ask / answer", "matanya / mazavab", "tanya / jawab, ans", "Malay tanya / Arabic jawab vs. English ans"),
-        e("Verbs", "find / lose", "macari / mahilang", "fen / los", "Malay cari/hilang vs. Metrazan fen/los (uses c_f)"),
-        e("Verbs", "help", "matolong", "tolong", "Malay tolong (ma- dropped in Metrazan; uses c_ng)"),
+        e("Verbs", "find / lose", "macari / mahilang", "fen / los", "Malay cari/hilang vs. Nukirsh fen/los (uses c_f)"),
+        e("Verbs", "help", "matolong", "tolong", "Malay tolong (ma- dropped in Nukirsh; uses c_ng)"),
         e("Verbs", "buy / sell", "mabeli / mazual", "bai / sel", "Malay beli/jual (*j -> z) vs. English buy/sell"),
         e("Verbs", "up / down", "atas / bava", "ap / daun", "PMP *bawah (*w -> v) vs. English up/down"),
         e("Verbs", "left / right", "kiri / kanan", "lef / rait", "Malay kiri/kanan vs. English left/right (uses c_f)"),
         e("Verbs", "ahead / front", "depan", "ahed", "Malay depan vs. English ahead"),
+        e("Verbs", "north / south", "utara / salatan", "nor / sut", "Malay vs. Nordic-clipped nor / sut"),
+        e("Verbs", "east / west", "timur / barat", "vos / ves", "Malay vs. Nordic-clipped vos / ves"),
 
         // Modifiers
         e("Modifiers", "new", "baru", "nu", "Malay baru vs. English new"),
@@ -123,7 +131,7 @@ internal object ZalanData {
         e("Modifiers", "big", "besar", "big", "Malay besar vs. English big"),
         e("Modifiers", "small / child", "kecil", "cil", "Malay kecil vs. clipped cil"),
         e("Modifiers", "good", "baik", "gud", "Malay baik (a-i hiatus) vs. English good"),
-        e("Modifiers", "bad", "ruk", "ruk / bad", "Clipped buruk (in Clazan, buruk is stronger, closer to evil)"),
+        e("Modifiers", "bad", "ruk", "ruk / bad", "Clipped buruk (in Kulakirsh, buruk is stronger, closer to evil)"),
         e("Modifiers", "fast", "lazu", "fes", "PMP *laju (*j -> z) vs. English fast (uses c_f)"),
         e("Modifiers", "slow", "lambat", "slo", "Malay lambat vs. English slow"),
         e("Modifiers", "hot", "panas", "hot", "Malay panas vs. English hot"),
@@ -131,14 +139,15 @@ internal object ZalanData {
         e("Modifiers", "near", "kat / dekat", "nir", "Malay dekat / clipped kat vs. English near"),
         e("Modifiers", "bright / lit", "terang", "lit", "Malay terang (uses c_ng) vs. English lit"),
         e("Modifiers", "true / real", "benar", "ril", "Malay benar vs. English real"),
+        e("Modifiers", "smooth / fluent", "lancar", "lanca", "Malay lancar vs. clipped Nukirsh lanca"),
 
         // Function Words
-        e("Function Words", "and", "da", "ye", "Clazan dan clip vs. Metrazan ye (1 block)"),
+        e("Function Words", "and", "da", "ye", "Kulakirsh dan clip vs. Nukirsh ye (1 block)"),
         e("Function Words", "but", "tapi", "bat", "Malay tapi vs. English but"),
         e("Function Words", "or", "atau", "or", "Malay atau (a-u hiatus) vs. English or"),
         e("Function Words", "because", "sabab", "koz", "Arabic sabab vs. English 'cause (uses c_z)"),
         e("Function Words", "no / not", "tak", "no", "Malay tak vs. English no (1 block)"),
-        e("Function Words", "at / in (alt.)", "kat", "di / \u2205", "Malayic dekat -> kat; Metrazan often omits"),
+        e("Function Words", "at / in (alt.)", "kat", "di / \u2205", "Malayic dekat -> kat; Nukirsh often omits"),
         e("Function Words", "from", "dari", "from", "Malay dari vs. English from (uses c_f)"),
         e("Function Words", "to / for", "ke / untuk", "ke / for", "Shared ke (to); English for (uses c_f)"),
         e("Function Words", "with", "dengan", "wit", "Malay dengan (c_ng) vs. English with (c_w)"),
@@ -156,8 +165,8 @@ internal object ZalanData {
         e("Function Words", "how", "bagimana", "giman / hau", "Clipped bagaimana or English how (a-u hiatus)"),
 
         // Pronouns & Greetings
-        e("Pronouns & Greetings", "we (incl. / excl.)", "kita / kami", "ku al", "PMP *kita/*kami vs. Metrazan I + all"),
-        e("Pronouns & Greetings", "you (plural)", "kalian", "ko al", "Malay kalian vs. Metrazan you all"),
+        e("Pronouns & Greetings", "we (incl. / excl.)", "kita / kami", "ku al", "PMP *kita/*kami vs. Nukirsh I + all"),
+        e("Pronouns & Greetings", "you (plural)", "kalian", "ko al", "Malay kalian vs. Nukirsh you all"),
         e("Pronouns & Greetings", "they", "mereka", "de", "Malay mereka vs. English they (1 block)"),
         e("Pronouns & Greetings", "want", "mau", "wan / mau", "Malay mau (a-u hiatus) vs. English want (c_w)"),
         e("Pronouns & Greetings", "can / able", "bisa", "ken", "Malay bisa vs. English can"),
@@ -195,7 +204,7 @@ internal object ZalanData {
         e("Body & Family", "voice / sound", "suara", "vois / son", "Malay/Sanskrit suara vs. English voice / sound"),
         e("Body & Family", "mother", "uma", "ma", "Arabic/Nusantara uma vs. clipped ma (1 block)"),
         e("Body & Family", "father", "aba", "pa", "Arabic/Nusantara aba vs. clipped pa (1 block)"),
-        e("Body & Family", "child", "anak", "cil", "Malay anak vs. Metrazan cil (shared with small)"),
+        e("Body & Family", "child", "anak", "cil", "Malay anak vs. Nukirsh cil (shared with small)"),
         e("Body & Family", "leader / boss", "imam", "bos", "Arabic imam vs. English boss"),
         e("Body & Family", "teacher / expert", "guru", "pro", "Sanskrit/Malay guru vs. urban pro"),
 
@@ -203,129 +212,164 @@ internal object ZalanData {
         e("Urban & Tech", "money", "uang", "kes", "Malay uang (u-a hiatus, c_ng) vs. English cash"),
         e("Urban & Tech", "door / gate", "pintu", "dor", "Malay pintu vs. English door"),
         e("Urban & Tech", "room", "bilik", "rum", "Malay bilik vs. English room"),
-        e("Urban & Tech", "glyph / letter", "hurup", "glip", "Arabic huruf vs. English glyph"),
-        e("Urban & Tech", "paper / screen", "kertas", "skrin", "Arabic qirtas vs. English screen"),
+        e("Urban & Tech", "glyph / letter", "hurup", "run", "Arabic huruf vs. Old Norse run (glyph/code)"),
+        e("Urban & Tech", "story / history", "kisah", "safa / saga", "Arabic qissah vs. safa / Old Norse saga"),
+        e("Urban & Tech", "law / rule / log", "hukum", "log", "Arabic hukm vs. Norse log / tech log"),
+        e("Urban & Tech", "paper", "kertas", "papire / pir", "Arabic qirtas vs. papire / clipped pir"),
+        e("Urban & Tech", "screen", "kertas lam", "pirulam", "Literally pir (paper) + lam (dark/night)"),
+        e("Urban & Tech", "city light", "terang kota", "borlit", "bor (city) + lit (light)"),
+        e("Urban & Tech", "moonlight", "terang bulan", "munlit", "mun (moon) + lit (light)"),
         e("Urban & Tech", "signal / network", "isyarat", "net", "Arabic isharah vs. English net"),
         e("Urban & Tech", "memory", "ingat", "mem", "Malay ingat (uses c_ng) vs. urban mem"),
         e("Urban & Tech", "power / energy", "daya", "pau", "Malay daya vs. clipped power (a-u hiatus)"),
     )
 
     val numbers = listOf(
-        ZalanNumber("0", "kosong", "nol"),
-        ZalanNumber("1", "satu", "van"),
-        ZalanNumber("2", "dua", "tu"),
-        ZalanNumber("3", "tiga", "tri"),
-        ZalanNumber("4", "ampat", "por"),
-        ZalanNumber("5", "lima", "lim"),
-        ZalanNumber("6", "anam", "sik"),
-        ZalanNumber("7", "tuzu", "sev"),
-        ZalanNumber("8", "lapan", "et"),
-        ZalanNumber("9", "sembilan", "nain"),
-        ZalanNumber("10", "sepulu", "ten"),
+        KirshNumber("0", "kosong", "nol"),
+        KirshNumber("1", "satu", "van"),
+        KirshNumber("2", "dua", "tu"),
+        KirshNumber("3", "tiga", "tri"),
+        KirshNumber("4", "ampat", "por"),
+        KirshNumber("5", "lima", "lim"),
+        KirshNumber("6", "anam", "sik"),
+        KirshNumber("7", "tuzu", "sev"),
+        KirshNumber("8", "lapan", "et"),
+        KirshNumber("9", "sembilan", "nain"),
+        KirshNumber("10", "sepulu", "ten"),
+    )
+
+    val days = listOf(
+        KirshCalendarEntry("Monday", "yiaz"),
+        KirshCalendarEntry("Tuesday", "riyaz"),
+        KirshCalendarEntry("Wednesday", "sanaz"),
+        KirshCalendarEntry("Thursday", "seyaz"),
+        KirshCalendarEntry("Friday", "wuyaz"),
+        KirshCalendarEntry("Saturday", "liyaz"),
+        KirshCalendarEntry("Sunday", "kiyaz"),
+    )
+
+    val months = listOf(
+        KirshCalendarEntry("January", "munyi"),
+        KirshCalendarEntry("February", "munri"),
+        KirshCalendarEntry("March", "munsan"),
+        KirshCalendarEntry("April", "munse"),
+        KirshCalendarEntry("May", "munwu"),
+        KirshCalendarEntry("June", "munyu"),
+        KirshCalendarEntry("July", "munki"),
+        KirshCalendarEntry("August", "munpa"),
+        KirshCalendarEntry("September", "munji"),
+        KirshCalendarEntry("October", "munsi"),
+        KirshCalendarEntry("November", "munsiyi"),
+        KirshCalendarEntry("December", "munsire"),
+    )
+
+    val frequencies = listOf(
+        KirshFrequency("daily", "kul az", "azli"),
+        KirshFrequency("monthly", "kul bulan", "munli"),
     )
 
     val examples = listOf(
-        ZalanExample(
+        KirshExample(
             title = "Writing a new name in the archive / book",
             english = "I am writing a new name in the book.",
-            clazan = "ku manulis ngazan baru dalam kitab.",
-            metrazan = "ku tulis nu nem di arsip.",
+            kulakirsh = "ku manulis ngazan baru dalam kitab.",
+            nukirsh = "ku tulis nu nem di arsip.",
         ),
-        ZalanExample(
+        KirshExample(
             title = "Stars in the sky written in the old era",
             english = "The stars in the sky were written in the old era.",
-            clazan = "bintang di langit nitulis kat taun tua.",
-            metrazan = "bintang langit ditulis ol taun.",
+            kulakirsh = "bintang di langit nitulis kat taun tua.",
+            nukirsh = "bintang langit ditulis ol taun.",
         ),
-        ZalanExample(
+        KirshExample(
             title = "Hearing the sea, seeing a new day",
             english = "Hearing the sea, and I see a new day.",
-            clazan = "ko madengar sir, da ku maliat az baru.",
-            metrazan = "ko hir sir, ye ku si nu az.",
+            kulakirsh = "ko madengar sir, da ku maliat az baru.",
+            nukirsh = "ko hir sir, ye ku si nu az.",
         ),
-        ZalanExample(
+        KirshExample(
             title = "Walking by the river from midday until dark",
             english = "At midday, I walk the river bank until night.",
-            clazan = "di saat za, ku malako tepi vir sampai lam.",
-            metrazan = "za ni, ku go tepi vir til lam.",
+            kulakirsh = "di saat za, ku malako tepi vir sampai lam.",
+            nukirsh = "za ni, ku go tepi vir til lam.",
         ),
-        ZalanExample(
+        KirshExample(
             title = "Seeing everything in the old town",
             english = "I see everything in the old town.",
-            clazan = "ku maliat kul hal kat bandar tua.",
-            metrazan = "ku si al ting di ol ton.",
+            kulakirsh = "ku maliat kul hal kat bandar tua.",
+            nukirsh = "ku si al ting di ol ton.",
         ),
-        ZalanExample(
+        KirshExample(
             title = "Waiting for a friend at the market because night is coming",
             english = "I wait for a friend at the market, because night is coming.",
-            clazan = "ku mananti sobat kat pasar, sabab lam madatang.",
-            metrazan = "ku hol pal di mart, koz lam kam.",
+            kulakirsh = "ku mananti sobat kat pasar, sabab lam madatang.",
+            nukirsh = "ku hol pal di mart, koz lam kam.",
         ),
-        ZalanExample(
+        KirshExample(
             title = "Building a good house near the river, not far from town",
             english = "They build a good house near the river, not far from town.",
-            clazan = "sa mabangun ruma baik dekat vir, tak zau kat bandar.",
-            metrazan = "sa mek gud hom nir vir, no zau di ton.",
+            kulakirsh = "sa mabangun ruma baik dekat vir, tak zau kat bandar.",
+            nukirsh = "sa mek gud hom nir vir, no zau di ton.",
         ),
-        ZalanExample(
+        KirshExample(
             title = "Rain coming to the city; open the door and come inside",
             english = "Rain is coming to the city; open the door and come inside the house.",
-            clazan = "uzan madatang kat kota, mabuka pintu da madatang dalam ruma.",
-            metrazan = "ren kam di siti, open dor ye kam dalam hom.",
+            kulakirsh = "uzan madatang kat kota, mabuka pintu da madatang dalam ruma.",
+            nukirsh = "ren kam di siti, open dor ye kam dalam hom.",
         ),
-        ZalanExample(
+        KirshExample(
             title = "The voice of the wind and the light of the moon in the dark",
             english = "The voice of the wind and the light of the moon in the dark.",
-            clazan = "suara angin da terang bulan dalam lam.",
-            metrazan = "vois win ye lit mun dalam lam.",
+            kulakirsh = "suara angin da terang bulan dalam lam.",
+            nukirsh = "vois win ye lit mun dalam lam.",
         ),
     )
 
     val dialogue = listOf(
-        ZalanDialogueTurn(
+        KirshDialogueTurn(
             speaker = "A",
             english = "Hi, where are you going now?",
-            clazan = "salam, ko mau malako di mana kini.",
-            metrazan = "hai, ko wan go wer nau.",
+            kulakirsh = "salam, ko mau malako di mana kini.",
+            nukirsh = "hai, ko wan go wer nau.",
         ),
-        ZalanDialogueTurn(
+        KirshDialogueTurn(
             speaker = "B",
             english = "I want to go to the market with my friend, after that eat.",
-            clazan = "ku mau malako ke pasar dengan sobat ku, sasuda itu mamakan.",
-            metrazan = "ku wan go ke mart wit ku pal, suda tu it.",
+            kulakirsh = "ku mau malako ke pasar dengan sobat ku, sasuda itu mamakan.",
+            nukirsh = "ku wan go ke mart wit ku pal, suda tu it.",
         ),
-        ZalanDialogueTurn(
+        KirshDialogueTurn(
             speaker = "A",
             english = "Okay, hold on, I want to come.",
-            clazan = "baik, mananti saat, ku mau madatang.",
-            metrazan = "ok, holap, ku wan kam.",
+            kulakirsh = "baik, mananti saat, ku mau madatang.",
+            nukirsh = "ok, holap, ku wan kam.",
         ),
-        ZalanDialogueTurn(
+        KirshDialogueTurn(
             speaker = "B",
             english = "Thanks, we go fast before rain.",
-            clazan = "sukur, kita malako lazu sabelum uzan.",
-            metrazan = "tengs, ku al go fes blum ren.",
+            kulakirsh = "sukur, kita malako lazu sabelum uzan.",
+            nukirsh = "tengs, ku al go fes blum ren.",
         ),
     )
 
     val grammarRows = listOf(
-        ZalanGrammarRow("Modifier order", "Noun + Adjective (ngazan baru, taun tua)", "Adjective + Noun (nu nem, ol taun, ol ton)"),
-        ZalanGrammarRow("Active voice", "Prefix ma- (manulis, madengar, maliat, malako)", "Bare verb stem (tulis, hir, si, go)"),
-        ZalanGrammarRow("Passive voice", "Prefix ni- (nitulis)", "Prefix di- (ditulis)"),
-        ZalanGrammarRow(
+        KirshGrammarRow("Modifier order", "Noun + Adjective (ngazan baru, taun tua)", "Adjective + Noun (nu nem, ol taun, ol ton)"),
+        KirshGrammarRow("Active voice", "Prefix ma- (manulis, madengar, maliat, malako)", "Bare verb stem (tulis, hir, si, go)"),
+        KirshGrammarRow("Passive voice", "Prefix ni- (nitulis)", "Prefix di- (ditulis)"),
+        KirshGrammarRow(
             "Locative prepositions",
             "di (in/at), kat (at/in, avoids double di), dalam (inside/deep)",
             "di (in/at), often omitted in rapid phrases (bintang langit, za ni)",
         ),
-        ZalanGrammarRow("Possession", "Noun + Pronoun (ruma ku, kitab ko)", "Pronoun + Noun (ku hom, ko buk)"),
-        ZalanGrammarRow("Word order", "SVO", "SVO"),
+        KirshGrammarRow("Possession", "Noun + Pronoun (ruma ku, kitab ko)", "Pronoun + Noun (ku hom, ko buk)"),
+        KirshGrammarRow("Word order", "SVO", "SVO"),
     )
 
     val soundShifts = listOf(
-        ZalanShiftRow("PMP *q", "\u2205 (dropped)", "*qajaw -> azo -> az (sun/day); *taqun -> taun (year); *Rumaq -> ruma (house)"),
-        ZalanShiftRow("PMP *w", "v", "*wahiR -> vair -> vir (river)"),
-        ZalanShiftRow("PMP *j, *z", "z", "*ngajan -> ngazan (name); *laju -> lazu (fast); *tujuq -> tuzu (seven)"),
-        ZalanShiftRow("PMP *ng", "ng", "*langit -> langit (sky); *bangun -> mabangun (build)"),
-        ZalanShiftRow("PMP *-aw", "-o", "*lakaw -> malako (walk/go); *qajaw -> azo -> az"),
+        KirshShiftRow("PMP *q", "\u2205 (dropped)", "*qajaw -> azo -> az (sun/day); *taqun -> taun (year); *Rumaq -> ruma (house)"),
+        KirshShiftRow("PMP *w", "v", "*wahiR -> vair -> vir (river)"),
+        KirshShiftRow("PMP *j, *z", "z", "*ngajan -> ngazan (name); *laju -> lazu (fast); *tujuq -> tuzu (seven)"),
+        KirshShiftRow("PMP *ng", "ng", "*langit -> langit (sky); *bangun -> mabangun (build)"),
+        KirshShiftRow("PMP *-aw", "-o", "*lakaw -> malako (walk/go); *qajaw -> azo -> az"),
     )
 }

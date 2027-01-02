@@ -1,1 +1,3 @@
 /holomarket/guides/* /guides/:splat 301
+/zalan /kirsh 301
+/projects/zalan/* /projects/kirsh/:splat 301

@@ -1,4 +1,4 @@
-package id.neotica.neotica.pages.zalan
+package id.neotica.neotica.pages.kirsh
 
 import androidx.compose.runtime.*
 import com.varabyte.kobweb.compose.css.Cursor
@@ -53,20 +53,20 @@ import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.css.width
 import org.jetbrains.compose.web.dom.TextInput
 
-private const val SEO_TITLE = "Modern Zalan \u2014 Clazan & Metrazan in FH-LTR | Neotica Systems"
-private const val SEO_DESCRIPTION = "Modern Zalan is a constructed Austronesian language written in the FH-LTR 2016 abugida, with two living registers: Clazan and Metrazan. Browse grammar, sound shifts, dictionary, and parallel sentences."
-private const val OG_IMAGE_URL = "https://neotica.id/projects/zalan/og-zalan.png"
-private const val OG_IMAGE_ALT = "Modern Zalan \u2014 Clazan & Metrazan written in FH-LTR"
+private const val SEO_TITLE = "Kirsh (Kirsa) \u2014 Kulakirsh & Nukirsh in FH-LTR | Neotica Systems"
+private const val SEO_DESCRIPTION = "Kirsh (Kirsa) is a constructed Nusantaran language family written in the FH-LTR 2016 abugida, with two living modern registers: Kulakirsh (Kulakirsa) and Nukirsh (Nukirsa). Explore its mythic origin, grammar, sound shifts, dictionary, calendar, and parallel sentences."
+private const val OG_IMAGE_URL = "https://neotica.id/projects/kirsh/og-kirsh.png"
+private const val OG_IMAGE_ALT = "Kirsh \u2014 Kulakirsh & Nukirsh written in FH-LTR"
 
-private val ZALAN_JSON_LD = """
+private val KIRSH_JSON_LD = """
 {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
-  "name": "Modern Zalan",
-  "alternateName": ["Clazan", "Metrazan"],
-  "description": "A constructed Austronesian language written in the FH-LTR 2016 abugida with two living registers: Clazan and Metrazan.",
-  "inLanguage": "zalan",
-  "url": "https://neotica.id/zalan",
+  "name": "Kirsh",
+  "alternateName": ["Kirsa", "Kulakirsh", "Nukirsh"],
+  "description": "Kirsh (Kirsa) is a constructed Nusantaran language family written in the FH-LTR 2016 abugida with two living modern registers: Kulakirsh (Kulakirsa) and Nukirsh (Nukirsa).",
+  "inLanguage": "kirsh",
+  "url": "https://neotica.id/kirsh",
   "author": {
     "@type": "Organization",
     "name": "Neotica Systems"
@@ -80,28 +80,28 @@ private val ZALAN_JSON_LD = """
 """.trimIndent()
 
 @InitRoute
-fun initZalanPage(ctx: InitRouteContext) {
-    ctx.data.add(NeoLayoutData(SEO_TITLE, "/zalan"))
+fun initKirshPage(ctx: InitRouteContext) {
+    ctx.data.add(NeoLayoutData(SEO_TITLE, "/kirsh"))
 }
 
-@Page(routeOverride = "/zalan")
+@Page(routeOverride = "/kirsh")
 @Layout(".components.layouts.NeoPageLayout")
 @Composable
-fun ZalanPage() {
+fun KirshPage() {
     LaunchedEffect(Unit) {
         ensureFhLtrFont()
         injectHoloMarketSeoHead(
             title = SEO_TITLE,
             description = SEO_DESCRIPTION,
-            canonicalUrl = "https://neotica.id/zalan",
+            canonicalUrl = "https://neotica.id/kirsh",
             ogType = "article",
             imageUrl = OG_IMAGE_URL,
             imageAlt = OG_IMAGE_ALT,
             siteName = "Neotica Systems",
-            jsonLdId = "zalan-jsonld",
-            jsonLdContent = ZALAN_JSON_LD,
+            jsonLdId = "kirsh-jsonld",
+            jsonLdContent = KIRSH_JSON_LD,
         )
-        trackAiPageView("/zalan")
+        trackAiPageView("/kirsh")
     }
 
     Column(
@@ -285,7 +285,7 @@ private fun HeroSection() {
                 .styleModifier { property("letter-spacing", "1.5px") }
         )
         SpanText(
-            text = "MODERN ZALAN",
+            text = "KIRSH",
             modifier = Modifier
                 .fontSize(3.2.cssRem)
                 .fontWeight(FontWeight.Bold)
@@ -302,12 +302,12 @@ private fun HeroSection() {
                 .boxShadow(3.px, 3.px, color = Color.rgb(0, 0, 0).copy(alpha = 140))
         ) {
             FhLtrText(
-                text = transliterateFhLtr("zalan"),
+                text = transliterateFhLtr("kirsa"),
                 modifier = Modifier.fontSize(2.4.cssRem).color(RetroColor.navy)
             )
         }
         SpanText(
-            text = "Two living registers of Modern Zalan \u2014 Clazan & Metrazan \u2014 written in the FH-LTR 2016 abugida (v0.2.1) and designed for FHLTR-Regular.ttf and NeoticaKeyboard.",
+            text = "Two living registers of Kirsh (Kirsa) \u2014 Kulakirsh & Nukirsh \u2014 written in the FH-LTR 2016 abugida (v0.2.1) and designed for FHLTR-Regular.ttf and NeoticaKeyboard.",
             modifier = Modifier
                 .fontSize(1.12.cssRem)
                 .lineHeight(1.55)
@@ -320,8 +320,8 @@ private fun HeroSection() {
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            SpanText("Clazan", Modifier.fontSize(0.95.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.cream))
-            SpanText("Metrazan", Modifier.fontSize(0.95.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.cream))
+            SpanText("Kulakirsh", Modifier.fontSize(0.95.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.cream))
+            SpanText("Nukirsh", Modifier.fontSize(0.95.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.cream))
             SpanText("FH-LTR v0.2.1", Modifier.fontSize(0.95.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.cream))
             SpanText("18 core consonants", Modifier.fontSize(0.95.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.cream))
         }
@@ -347,7 +347,7 @@ private fun HeroSection() {
                 )
             }
             Link(
-                path = ZalanData.REPO_KEYBOARD_ANDROID,
+                path = KirshData.REPO_KEYBOARD_ANDROID,
                 modifier = Modifier
                     .retroBevel(RetroColor.skyBlue)
                     .padding(leftRight = 1.1.cssRem, topBottom = 0.45.cssRem)
@@ -369,24 +369,31 @@ private fun HeroSection() {
 @Composable
 private fun OverviewSection() {
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
-        PageHeading("Overview & alternate-history split")
+        PageHeading("Overview & mythic origin")
         AnswerBox(
-            "Modern Zalan descends from an Austronesian (Proto-Malayo-Polynesian) branch that retained the angular FH-LTR abugida into the modern era. Over centuries of maritime trade, religious scholarship, and urbanization, it diverged into two mutually intelligible sociolects: Clazan and Metrazan."
+            "Kirsh (native FH-LTR endonym: kirsa; Kirsh is the Westernized exonym) is the language of several Nusantaran lineages bound by an ancestral myth: that they are descended from sharks. Much like classical imperial descent myths, their exact homeland, the first carving of the angular FH-LTR script, and the ancient routes that carried Arab, Mandarin, and Nordic traces into their speech are intentionally left shrouded in mystery."
         )
+        BodyText("What survives in legend is a three-stage lineage:")
         SimpleGrid(
-            numColumns = numColumns(base = 1, md = 2),
+            numColumns = numColumns(base = 1, md = 3),
             modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)
         ) {
             CardBox(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.fillMaxWidth().gap(0.5.cssRem)) {
-                    SubHeading("Clazan (Classic Modern Zalan)")
-                    BodyText("Spoken in the countryside, traditional towns, conservative communities, and archival or literary settings. Grounded in Nusantara and Arabic vocabulary, preserving verbal voice prefixes (ma- / ni-) and head-initial noun phrases.")
+                    SubHeading("Ancient Kirsh (Kirsa)")
+                    BodyText("Said to be the primordial tongue spoken by their shark-like ancestor\u2014the only era in which kirsa itself meant \"shark\" (modern speakers use hiu).")
                 }
             }
             CardBox(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.fillMaxWidth().gap(0.5.cssRem)) {
-                    SubHeading("Metrazan (Metropolitan Zalan)")
-                    BodyText("Spoken in bustling urban centers, transit hubs, and fast-paced digital chat. Prioritizes typing and speaking speed by dropping prefixes, compressing words to 1\u20132 FH-LTR glyph blocks, adopting adjective-first order, and borrowing efficient roots from English, Dutch, Malay, and Arabic.")
+                    SubHeading("Kulakirsh (Kulakirsa \u2014 Classic Modern Kirsh)")
+                    BodyText("Preserved in quieter countryside and conservative communities. Grounded in Nusantara and Arabic cadence (kula = lineage/clan, echoing kul \"all\"), keeping verbal voice prefixes (ma- / ni-) and noun-first modifiers.")
+                }
+            }
+            CardBox(modifier = Modifier.fillMaxWidth()) {
+                Column(modifier = Modifier.fillMaxWidth().gap(0.5.cssRem)) {
+                    SubHeading("Nukirsh (Nukirsa \u2014 Urban Kirsh)")
+                    BodyText("Spoken in fast-paced city life and modern screens (pirulam). Drops prefixes, flips to adjective-first order (nu + kirsa), and compresses speech by adopting the most efficient roots from every tongue it touches.")
                 }
             }
         }
@@ -398,7 +405,7 @@ private fun PhonologySection() {
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
         PageHeading("Phonology & FH-LTR orthography")
         AnswerBox(
-            "Zalan uses the 18 core FH-LTR consonants (b c d g h j k l m n ng p r s t v y z) plus f and w in Metrazan loanwords, with five vowels (a e i o u). Syllables follow (C)V(C): bare consonants serve cleanly as syllable-final codas without a vowel-killer mark."
+            "Kirsh uses the 18 core FH-LTR consonants (b c d g h j k l m n ng p r s t v y z) plus f and w in Nukirsh loanwords, with five vowels (a e i o u). Syllables follow (C)V(C): bare consonants serve cleanly as syllable-final codas without a vowel-killer mark."
         )
         CardBox(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.fillMaxWidth().gap(0.55.cssRem)) {
@@ -414,10 +421,10 @@ private fun PhonologySection() {
                 )
             }
         }
-        SubHeading("Historical sound shifts (PMP -> Zalan)")
+        SubHeading("Historical sound shifts (PMP -> Kirsh)")
         GuideTable(
-            headers = listOf("PMP Source", "Zalan Reflex", "Example"),
-            rows = ZalanData.soundShifts.map { listOf(it.source, it.reflex, it.example) },
+            headers = listOf("PMP Source", "Kirsh Reflex", "Example"),
+            rows = KirshData.soundShifts.map { listOf(it.source, it.reflex, it.example) },
         )
     }
 }
@@ -425,26 +432,26 @@ private fun PhonologySection() {
 @Composable
 private fun GrammarSection() {
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
-        PageHeading("Grammar contrast: Clazan vs. Metrazan")
+        PageHeading("Grammar contrast: Kulakirsh vs. Nukirsh")
         AnswerBox(
-            "Clazan preserves older Austronesian/Arabic grammar: modifiers follow nouns, active verbs take ma-, passives take ni-, and possession is noun + pronoun. Metrazan streamlines the same ideas for speed: modifiers come first, active verbs are bare stems, passives take di-, and possession is pronoun + noun. Both registers keep SVO word order."
+            "Kulakirsh preserves older Austronesian/Arabic grammar: modifiers follow nouns, active verbs take ma-, passives take ni-, and possession is noun + pronoun. Nukirsh streamlines the same ideas for speed: modifiers come first, active verbs are bare stems, passives take di-, and possession is pronoun + noun. Both registers keep SVO word order."
         )
         GuideTable(
-            headers = listOf("Feature", "Clazan (c)", "Metrazan (m)"),
-            rows = ZalanData.grammarRows.map { listOf(it.feature, it.clazan, it.metrazan) },
+            headers = listOf("Feature", "Kulakirsh (Kulakirsa)", "Nukirsh (Nukirsa)"),
+            rows = KirshData.grammarRows.map { listOf(it.feature, it.kulakirsh, it.nukirsh) },
         )
     }
 }
 
 @Composable
 private fun CoreSection() {
-    val core = ZalanData.entries.filter { it.section == "Core" }
+    val core = KirshData.entries.filter { it.section == "Core" }
     val timeWords = core.take(4)
     val waterWords = core.drop(4).take(3)
     val particles = core.drop(7)
 
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
-        PageHeading("Shared Modern Zalan core")
+        PageHeading("Shared Kirsh core")
         AnswerBox(
             "Both registers share these core anchors, keeping countryside and city speech mutually intelligible: the Time & Depth triad, the Water triad, and core pronouns, particles, and everyday nouns."
         )
@@ -455,7 +462,7 @@ private fun CoreSection() {
 }
 
 @Composable
-private fun CoreGroup(title: String, entries: List<ZalanEntry>) {
+private fun CoreGroup(title: String, entries: List<KirshEntry>) {
     Column(modifier = Modifier.fillMaxWidth().gap(0.5.cssRem)) {
         SubHeading(title)
         SimpleGrid(
@@ -471,10 +478,10 @@ private fun CoreGroup(title: String, entries: List<ZalanEntry>) {
                         )
                         Row(modifier = Modifier.fillMaxWidth().gap(0.5.cssRem).flexWrap(FlexWrap.Wrap)) {
                             if (entry.isShared) {
-                                Crest("Clazan & Metrazan", entry.clazan, RetroColor.cream)
+                                Crest("Kulakirsh & Nukirsh", entry.kulakirsh, RetroColor.cream)
                             } else {
-                                Crest("Clazan", entry.clazan, RetroColor.babyBlue)
-                                Crest("Metrazan", entry.metrazan, RetroColor.skyBlue)
+                                Crest("Kulakirsh", entry.kulakirsh, RetroColor.babyBlue)
+                                Crest("Nukirsh", entry.nukirsh, RetroColor.skyBlue)
                             }
                         }
                         if (entry.note.isNotBlank()) {
@@ -494,24 +501,24 @@ private fun CoreGroup(title: String, entries: List<ZalanEntry>) {
 private fun DictionarySection() {
     var query by remember { mutableStateOf("") }
     var selectedSection by remember { mutableStateOf("All") }
-    val filtered = ZalanData.entries.filter { entry ->
+    val filtered = KirshData.entries.filter { entry ->
         (selectedSection == "All" || entry.section == selectedSection) &&
-                (query.isBlank() || listOf(entry.concept, entry.clazan, entry.metrazan, entry.note)
+                (query.isBlank() || listOf(entry.concept, entry.kulakirsh, entry.nukirsh, entry.note)
                     .any { it.contains(query.trim(), ignoreCase = true) })
     }
 
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
         PageHeading("Dictionary")
         AnswerBox(
-            "Search the full Modern Zalan lexicon across both registers. Each entry shows the concept, the Clazan and Metrazan words, and FH-LTR glyph renderings — shared words are previewed once for both registers. Use the category chips to narrow the list."
+            "Search the full Kirsh lexicon across both registers. Each entry shows the concept, the Kulakirsh and Nukirsh words, and FH-LTR glyph renderings — shared words are previewed once for both registers. Use the category chips to narrow the list."
         )
         Box(modifier = Modifier.fillMaxWidth()) {
             TextInput(
                 value = query,
                 attrs = {
-                    placeholder("Search concept, Clazan, Metrazan, or note...")
+                    placeholder("Search concept, Kulakirsh, Nukirsh, or note...")
                     onInput { query = it.value }
-                    style { zalanFieldStyle() }
+                    style { kirshFieldStyle() }
                 }
             )
         }
@@ -519,14 +526,14 @@ private fun DictionarySection() {
             modifier = Modifier.fillMaxWidth().gap(0.35.cssRem).flexWrap(FlexWrap.Wrap),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Chip("All (${ZalanData.entries.size})", selectedSection == "All") { selectedSection = "All" }
-            ZalanData.sections.forEach { section ->
-                val count = ZalanData.entries.count { it.section == section }
+            Chip("All (${KirshData.entries.size})", selectedSection == "All") { selectedSection = "All" }
+            KirshData.sections.forEach { section ->
+                val count = KirshData.entries.count { it.section == section }
                 Chip("$section ($count)", selectedSection == section) { selectedSection = section }
             }
         }
         SpanText(
-            text = "Showing ${filtered.size} of ${ZalanData.entries.size} entries",
+            text = "Showing ${filtered.size} of ${KirshData.entries.size} entries",
             modifier = Modifier.fontSize(0.9.cssRem).color(RetroColor.skyBlue)
         )
         if (filtered.isEmpty()) {
@@ -543,7 +550,7 @@ private fun DictionarySection() {
             numColumns = numColumns(base = 2, sm = 3, md = 4),
             modifier = Modifier.fillMaxWidth().gap(0.55.cssRem)
         ) {
-            ZalanData.numbers.forEach { num ->
+            KirshData.numbers.forEach { num ->
                 CardBox(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.fillMaxWidth().gap(0.2.cssRem)) {
                         SpanText(
@@ -551,8 +558,52 @@ private fun DictionarySection() {
                             modifier = Modifier.fontSize(1.25.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.babyBlue)
                         )
                         Row(modifier = Modifier.fillMaxWidth().gap(0.55.cssRem).flexWrap(FlexWrap.Wrap)) {
-                            Crest("Clazan", num.clazan, RetroColor.cream)
-                            Crest("Metrazan", num.metrazan, RetroColor.cream)
+                            Crest("Kulakirsh", num.kulakirsh, RetroColor.cream)
+                            Crest("Nukirsh", num.nukirsh, RetroColor.cream)
+                        }
+                    }
+                }
+            }
+        }
+        SubHeading("Calendar: Days, Months & Frequency")
+        BodyText("Mandarin-numbered maritime calendar shared across Kulakirsh and Nukirsh.")
+        SubHeading("Days")
+        SimpleGrid(
+            numColumns = numColumns(base = 2, sm = 3, md = 4),
+            modifier = Modifier.fillMaxWidth().gap(0.55.cssRem)
+        ) {
+            KirshData.days.forEach { day ->
+                CardBox(modifier = Modifier.fillMaxWidth()) {
+                    Crest(day.label, day.kirsh, RetroColor.cream)
+                }
+            }
+        }
+        SubHeading("Months")
+        SimpleGrid(
+            numColumns = numColumns(base = 2, sm = 3, md = 4),
+            modifier = Modifier.fillMaxWidth().gap(0.55.cssRem)
+        ) {
+            KirshData.months.forEach { month ->
+                CardBox(modifier = Modifier.fillMaxWidth()) {
+                    Crest(month.label, month.kirsh, RetroColor.cream)
+                }
+            }
+        }
+        SubHeading("Frequency")
+        SimpleGrid(
+            numColumns = numColumns(base = 1, sm = 2),
+            modifier = Modifier.fillMaxWidth().gap(0.55.cssRem)
+        ) {
+            KirshData.frequencies.forEach { freq ->
+                CardBox(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.fillMaxWidth().gap(0.2.cssRem)) {
+                        SpanText(
+                            text = freq.concept.replaceFirstChar { it.uppercase() },
+                            modifier = Modifier.fontSize(1.15.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.babyBlue)
+                        )
+                        Row(modifier = Modifier.fillMaxWidth().gap(0.55.cssRem).flexWrap(FlexWrap.Wrap)) {
+                            Crest("Kulakirsh", freq.kulakirsh, RetroColor.cream)
+                            Crest("Nukirsh", freq.nukirsh, RetroColor.cream)
                         }
                     }
                 }
@@ -562,7 +613,7 @@ private fun DictionarySection() {
 }
 
 @Composable
-private fun DictionaryEntryCard(entry: ZalanEntry) {
+private fun DictionaryEntryCard(entry: KirshEntry) {
     CardBox(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.fillMaxWidth().gap(0.3.cssRem)) {
             Row(
@@ -580,10 +631,10 @@ private fun DictionaryEntryCard(entry: ZalanEntry) {
             }
             Row(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem).flexWrap(FlexWrap.Wrap)) {
                 if (entry.isShared) {
-                    Crest("Clazan & Metrazan", entry.clazan, RetroColor.cream)
+                    Crest("Kulakirsh & Nukirsh", entry.kulakirsh, RetroColor.cream)
                 } else {
-                    Crest("Clazan", entry.clazan, RetroColor.babyBlue)
-                    Crest("Metrazan", entry.metrazan, RetroColor.skyBlue)
+                    Crest("Kulakirsh", entry.kulakirsh, RetroColor.babyBlue)
+                    Crest("Nukirsh", entry.nukirsh, RetroColor.skyBlue)
                 }
             }
             if (entry.note.isNotBlank()) {
@@ -603,8 +654,8 @@ private fun RegisterToggle(register: String, onSelect: (String) -> Unit) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Chip("Both", register == "both") { onSelect("both") }
-        Chip("Clazan", register == "clazan") { onSelect("clazan") }
-        Chip("Metrazan", register == "metrazan") { onSelect("metrazan") }
+        Chip("Kulakirsh", register == "kulakirsh") { onSelect("kulakirsh") }
+        Chip("Nukirsh", register == "nukirsh") { onSelect("nukirsh") }
     }
 }
 
@@ -641,10 +692,10 @@ private fun ExamplesSection() {
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
         PageHeading("Canonical parallel sentences")
         AnswerBox(
-            "The same nine sentences in both registers, each rendered in Latin Zalan and in FH-LTR. Switch the register filter to focus on Clazan or Metrazan, or keep both side by side."
+            "The same nine sentences in both registers, each rendered in Latin Kirsh and in FH-LTR. Switch the register filter to focus on Kulakirsh or Nukirsh, or keep both side by side."
         )
         RegisterToggle(register) { register = it }
-        ZalanData.examples.forEachIndexed { index, example ->
+        KirshData.examples.forEachIndexed { index, example ->
             CardBox(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.fillMaxWidth().gap(0.55.cssRem)) {
                     SpanText(
@@ -652,11 +703,11 @@ private fun ExamplesSection() {
                         modifier = Modifier.fontSize(1.18.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.babyBlue)
                     )
                     BodyText("\u201C${example.english}\u201D")
-                    if (register != "metrazan") {
-                        SentenceBlock("Clazan", example.clazan, RetroColor.cream)
+                    if (register != "nukirsh") {
+                        SentenceBlock("Kulakirsh", example.kulakirsh, RetroColor.cream)
                     }
-                    if (register != "clazan") {
-                        SentenceBlock("Metrazan", example.metrazan, RetroColor.cream)
+                    if (register != "kulakirsh") {
+                        SentenceBlock("Nukirsh", example.nukirsh, RetroColor.cream)
                     }
                 }
             }
@@ -670,10 +721,10 @@ private fun DialogueSection() {
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
         PageHeading("Everyday dialogue sample")
         AnswerBox(
-            "A short conversation showing how Clazan and Metrazan sound in everyday use. Both registers are fully typable in NeoticaKeyboard and render in FH-LTR."
+            "A short conversation showing how Kulakirsh and Nukirsh sound in everyday use. Both registers are fully typable in NeoticaKeyboard and render in FH-LTR."
         )
         RegisterToggle(register) { register = it }
-        ZalanData.dialogue.forEach { turn ->
+        KirshData.dialogue.forEach { turn ->
             CardBox(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.fillMaxWidth().gap(0.45.cssRem)) {
                     SpanText(
@@ -681,11 +732,11 @@ private fun DialogueSection() {
                         modifier = Modifier.fontSize(1.05.cssRem).fontWeight(FontWeight.Bold).color(RetroColor.babyBlue)
                     )
                     BodyText("\u201C${turn.english}\u201D")
-                    if (register != "metrazan") {
-                        SentenceBlock("Clazan", turn.clazan, RetroColor.cream)
+                    if (register != "nukirsh") {
+                        SentenceBlock("Kulakirsh", turn.kulakirsh, RetroColor.cream)
                     }
-                    if (register != "clazan") {
-                        SentenceBlock("Metrazan", turn.metrazan, RetroColor.cream)
+                    if (register != "kulakirsh") {
+                        SentenceBlock("Nukirsh", turn.nukirsh, RetroColor.cream)
                     }
                 }
             }
@@ -696,9 +747,9 @@ private fun DialogueSection() {
 @Composable
 private fun UsageSection() {
     Column(modifier = Modifier.fillMaxWidth().gap(0.85.cssRem)) {
-        PageHeading("How Zalan uses FH-LTR")
+        PageHeading("How Kirsh uses FH-LTR")
         AnswerBox(
-            "Modern Zalan is engineered around FH-LTR 2016 v0.2.1: its sound system maps cleanly to the 18 core consonants and five vowels, its ng digraph uses c_ng, and its vowel sequences follow the no-stacking rule with full-size initial vowel glyphs. Every word and sentence on this page is displayed through FHLTR-Regular.ttf."
+            "Kirsh is engineered around FH-LTR 2016 v0.2.1: its sound system maps cleanly to the 18 core consonants and five vowels, its ng digraph uses c_ng, and its vowel sequences follow the no-stacking rule with full-size initial vowel glyphs. Every word and sentence on this page is displayed through FHLTR-Regular.ttf."
         )
         CardBox(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.fillMaxWidth().gap(0.55.cssRem)) {
@@ -709,7 +760,7 @@ private fun UsageSection() {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Link(
-                        path = ZalanData.REPO_KEYBOARD_ANDROID,
+                        path = KirshData.REPO_KEYBOARD_ANDROID,
                         modifier = Modifier
                             .retroBevel(RetroColor.skyBlue)
                             .padding(leftRight = 1.cssRem, topBottom = 0.4.cssRem)
@@ -725,7 +776,7 @@ private fun UsageSection() {
                         )
                     }
                     Link(
-                        path = ZalanData.ROUTE_FH_LTR,
+                        path = KirshData.ROUTE_FH_LTR,
                         modifier = Modifier
                             .retroBevel(RetroColor.steelBlue)
                             .padding(leftRight = 1.cssRem, topBottom = 0.4.cssRem)
@@ -746,7 +797,7 @@ private fun UsageSection() {
     }
 }
 
-private fun StyleScope.zalanFieldStyle() {
+private fun StyleScope.kirshFieldStyle() {
     padding(10.px)
     width(100.percent)
     fontFamily("VT323", "monospace")
