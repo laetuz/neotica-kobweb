@@ -737,7 +737,7 @@ private fun DownloadsSection() {
                 DownloadLink("FHLTR-Regular.ttf (FH-LTR v0.2.0)", "/projects/fh-ltr/FHLTR-Regular.ttf")
                 DownloadLink("FH-LTR 2016 spec (JSON)", "/projects/fh-ltr/fh-ltr-2016-spec.json")
                 DownloadLink("FH-LTR 2016 spec (Markdown)", "/projects/fh-ltr/FH_LTR_2016_SPEC.md")
-                DownloadLink("Modern Zalan language reference (Clazan & Metrazan)", "/zalan")
+                DownloadLink("Kirsh language reference (Kulakirsh & Nukirsh)", "/kirsh")
                 DownloadLink("FH-LTR font repository on GitHub", FhLtrData.REPO_FONT)
                 DownloadLink("NeoticaKeyboard for Android (HoloMarket)", KEYBOARD_ANDROID_URL)
                 DownloadLink("NeoticaKeyboard repository", FhLtrData.REPO_KEYBOARD)
