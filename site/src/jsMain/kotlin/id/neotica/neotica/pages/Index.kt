@@ -117,12 +117,6 @@ fun HomePage() {
                 background = RetroColor.skyBlue
             )
             BevelButtonLink(
-                emoji = "\uD83C\uDFB5",
-                label = " Stream Orpheum",
-                path = "/orpheum",
-                background = RetroColor.steelBlue
-            )
-            BevelButtonLink(
                 emoji = "\uD83E\uDD16",
                 label = " HoloMarket",
                 path = "/holomarket",
@@ -133,12 +127,6 @@ fun HomePage() {
                 label = " MiniDroid",
                 path = "/minidroid",
                 background = RetroColor.cyan
-            )
-            BevelButtonLink(
-                emoji = "\u2728",
-                label = " NeoticaOS",
-                path = "/ecosystem#neoticaos",
-                background = RetroColor.babyBlue
             )
         }
 
